@@ -1,0 +1,26 @@
+# Python environment & bytecode
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Raw MIT-BIH dataset & regenerated .npz splits (reproducible via processed/prepare_dataset.py)
+mit-bih-arrhythmia-database-1.0.0/
+data/mit-bih-arrhythmia-database-1.0.0
+processed/*.npz
+
+# Firmware build outputs & ST Edge AI temporary workspace
+firmware/ecg_app/build/
+firmware/stedgeai_ws/
+
+# Large precompiled ST Edge AI static libraries & non-STM32N6 target files
+firmware/ecg_app/Middlewares/ST/AI/Lib/
+firmware/ecg_app/Middlewares/ST/AI/Npu/Devices/SR6P3E/
+firmware/ecg_app/Middlewares/ST/AI/Npu/Devices/STM32A9xx/
+firmware/ecg_app/Middlewares/ST/AI/Npu/Devices/STM32H7xx/
+firmware/ecg_app/Middlewares/ST/AI/Npu/Devices/STM32N6xx/ectracer/
+
+# OS / editor artifacts
+.DS_Store
+*.swp
+*~

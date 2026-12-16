@@ -1,0 +1,1041 @@
+{
+    "version": "4.0",
+    "environment": {
+        "generated_model": {
+            "model_files": [
+                {
+                    "name": "ecg_cnn_int8_qdq_OE_3_4_0.onnx",
+                    "signature": "0x7ca11590e0e845e0586322c6e7514b42"
+                }
+            ],
+            "name": "network",
+            "generated_time": "2026-12-16T16:50:44+0530"
+        },
+        "tools": [
+            {
+                "name": "ST.EdgeAI.Core",
+                "version": "4.1.0-20732 33a7f37f5",
+                "arguments": "analyze --model export/ecg_cnn_int8_qdq.onnx --target stm32n6 --st-neural-art profile_default@/opt/ST/STEdgeAI/4.1/Utilities/scripts/N6_scripts/user_neuralart.json --output firmware/stedgeai_analyze --workspace firmware/stedgeai_ws",
+                "environment": [],
+                "input_model": {
+                    "model_files": [
+                        {
+                            "name": "ecg_cnn_int8_qdq.onnx",
+                            "signature": "0x357b8e0ca97b967939bea9e3cd5196aa"
+                        }
+                    ],
+                    "name": "ecg_cnn_int8_qdq",
+                    "type": "onnx",
+                    "size": 87496,
+                    "n_params": 21874
+                }
+            }
+        ],
+        "test_name": "",
+        "network_signature": "0xbce413a6785711cc"
+    },
+    "model_info": {
+        "original_inputs": [
+            {
+                "name": "ecg_beat",
+                "data_format": {
+                    "type": "FLOAT",
+                    "size": 32,
+                    "scale": [],
+                    "zero": [],
+                    "quantizer": "NONE"
+                },
+                "shape": [
+                    1,
+                    1,
+                    1,
+                    256
+                ],
+                "shape_map": [
+                    "BATCH",
+                    "CH",
+                    "H",
+                    "W"
+                ],
+                "c_shape_map": [
+                    "BATCH",
+                    "CH",
+                    "H",
+                    "W"
+                ]
+            }
+        ],
+        "original_outputs": [
+            {
+                "name": "logits",
+                "data_format": {
+                    "type": "FLOAT",
+                    "size": 32,
+                    "scale": [],
+                    "zero": [],
+                    "quantizer": "NONE"
+                },
+                "shape": [
+                    1,
+                    2
+                ],
+                "shape_map": [
+                    "BATCH",
+                    "CH"
+                ],
+                "c_shape_map": [
+                    "BATCH",
+                    "CH"
+                ]
+            }
+        ]
+    },
+    "tensors": {
+        "Constant_0_out_0": {
+            "format": {
+                "params": [
+                    [
+                        8.273778075817972e-05
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S32"
+            }
+        },
+        "Constant_1_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.002243822207674384
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Constant_2_out_0": {
+            "format": {
+                "params": [
+                    [
+                        4.570143937598914e-05
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S32"
+            }
+        },
+        "Constant_3_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.00299674435518682
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Input_4_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.04606129601597786
+                    ],
+                    [
+                        -19
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            },
+            "data_channel_position": "CHFIRST",
+            "data_channel_batch": 1,
+            "user_allocated": false
+        },
+        "Quantize_6_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.04606129601597786
+                    ],
+                    [
+                        -19
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Conv2D_8_weights": {
+            "format": {
+                "params": [
+                    [
+                        0.03570703789591789
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Conv2D_8_bias": {
+            "format": {
+                "params": [
+                    [
+                        0.001644712407141924
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S32"
+            }
+        },
+        "Conv2D_8_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03776595741510391
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "MaxPool_11_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03776595741510391
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Conv2D_14_weights": {
+            "format": {
+                "params": [
+                    [
+                        0.0050131818279623985
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Conv2D_14_bias": {
+            "format": {
+                "params": [
+                    [
+                        0.00018932760576717556
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S32"
+            }
+        },
+        "Conv2D_14_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.042497094720602036
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "MaxPool_17_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.042497094720602036
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Conv2D_20_weights": {
+            "format": {
+                "params": [
+                    [
+                        0.0033060703426599503
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Conv2D_20_bias": {
+            "format": {
+                "params": [
+                    [
+                        0.00014049837773200125
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S32"
+            }
+        },
+        "Conv2D_20_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.02997996285557747
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "MaxPool_23_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.02997996285557747
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Conv2D_26_weights": {
+            "format": {
+                "params": [
+                    [
+                        0.00459533603861928
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Conv2D_26_bias": {
+            "format": {
+                "params": [
+                    [
+                        0.00013776800187770277
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S32"
+            }
+        },
+        "Conv2D_26_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03687359020113945
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "AveragePool_29_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03687359020113945
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Reshape_32_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03687359020113945
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Gemm_35_weights": {
+            "format": {
+                "params": [
+                    [
+                        0.002243822207674384
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Gemm_35_bias": {
+            "format": {
+                "params": [
+                    [
+                        8.273778075817972e-05
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S32"
+            }
+        },
+        "Gemm_35_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.01525036245584488
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Gemm_38_weights": {
+            "format": {
+                "params": [
+                    [
+                        0.00299674435518682
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Gemm_38_bias": {
+            "format": {
+                "params": [
+                    [
+                        4.570143937598914e-05
+                    ],
+                    [
+                        0
+                    ]
+                ],
+                "class": "integer",
+                "type": "S32"
+            }
+        },
+        "Gemm_38_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03956913948059082
+                    ],
+                    [
+                        -13
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Dequantize_5_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.04606129601597786
+                    ],
+                    [
+                        -19
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Dequantize_7_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.04606129601597786
+                    ],
+                    [
+                        -19
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Dequantize_10_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03776595741510391
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Quantize_9_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03776595741510391
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Dequantize_13_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03776595741510391
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Quantize_12_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03776595741510391
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Dequantize_16_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.042497094720602036
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Quantize_15_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.042497094720602036
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Dequantize_19_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.042497094720602036
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Quantize_18_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.042497094720602036
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Dequantize_22_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.02997996285557747
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Quantize_21_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.02997996285557747
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Dequantize_25_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.02997996285557747
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Quantize_24_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.02997996285557747
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Dequantize_28_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03687359020113945
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Quantize_27_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03687359020113945
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Dequantize_31_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03687359020113945
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Quantize_30_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03687359020113945
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Dequantize_34_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03687359020113945
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Quantize_33_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03687359020113945
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Dequantize_37_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.01525036245584488
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Quantize_36_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.01525036245584488
+                    ],
+                    [
+                        -128
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            }
+        },
+        "Quantize_39_out_0": {
+            "format": {
+                "params": [
+                    [
+                        0.03956913948059082
+                    ],
+                    [
+                        -13
+                    ]
+                ],
+                "class": "integer",
+                "type": "S8"
+            },
+            "data_channel_position": "CHFIRST",
+            "data_channel_batch": 1,
+            "user_allocated": false
+        }
+    },
+    "nodes": {
+        "Constant_0": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Constant_1": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Constant_2": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Constant_3": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Quantize_6": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Conv2D_8": {
+            "names": [
+                "_features_features_2_Relu_output_0",
+                "ecg_beat_DequantizeLinear_Output",
+                "ecg_beat_QuantizeLinear_Output"
+            ]
+        },
+        "MaxPool_11": {
+            "names": [
+                "_features_features_3_MaxPool_output_0",
+                "_features_features_2_Relu_output_0_DequantizeLinear_Output",
+                "_features_features_2_Relu_output_0_QuantizeLinear_Output"
+            ]
+        },
+        "Conv2D_14": {
+            "names": [
+                "_features_features_6_Relu_output_0",
+                "_features_features_3_MaxPool_output_0_DequantizeLinear_Output",
+                "_features_features_3_MaxPool_output_0_QuantizeLinear_Output"
+            ]
+        },
+        "MaxPool_17": {
+            "names": [
+                "_features_features_7_MaxPool_output_0",
+                "_features_features_6_Relu_output_0_DequantizeLinear_Output",
+                "_features_features_6_Relu_output_0_QuantizeLinear_Output"
+            ]
+        },
+        "Conv2D_20": {
+            "names": [
+                "_features_features_10_Relu_output_0",
+                "_features_features_7_MaxPool_output_0_DequantizeLinear_Output",
+                "_features_features_7_MaxPool_output_0_QuantizeLinear_Output"
+            ]
+        },
+        "MaxPool_23": {
+            "names": [
+                "_features_features_11_MaxPool_output_0",
+                "_features_features_10_Relu_output_0_DequantizeLinear_Output",
+                "_features_features_10_Relu_output_0_QuantizeLinear_Output"
+            ]
+        },
+        "Conv2D_26": {
+            "names": [
+                "_features_features_14_Relu_output_0",
+                "_features_features_11_MaxPool_output_0_DequantizeLinear_Output",
+                "_features_features_11_MaxPool_output_0_QuantizeLinear_Output"
+            ]
+        },
+        "AveragePool_29": {
+            "names": [
+                "_features_features_15_AveragePool_output_0",
+                "_features_features_14_Relu_output_0_DequantizeLinear_Output",
+                "_features_features_14_Relu_output_0_QuantizeLinear_Output"
+            ]
+        },
+        "Reshape_32": {
+            "names": [
+                "_classifier_classifier_0_Flatten_output_0",
+                "_features_features_15_AveragePool_output_0_DequantizeLinear_Output",
+                "_features_features_15_AveragePool_output_0_QuantizeLinear_Output"
+            ]
+        },
+        "Gemm_35": {
+            "names": [
+                "_classifier_classifier_2_Relu_output_0",
+                "_classifier_classifier_0_Flatten_output_0_DequantizeLinear_Output",
+                "_classifier_classifier_0_Flatten_output_0_QuantizeLinear_Output"
+            ]
+        },
+        "Dequantize_5": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Dequantize_7": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Dequantize_10": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Quantize_9": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Dequantize_13": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Quantize_12": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Dequantize_16": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Quantize_15": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Dequantize_19": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Quantize_18": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Dequantize_22": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Quantize_21": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Dequantize_25": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Quantize_24": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Dequantize_28": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Quantize_27": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Dequantize_31": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Quantize_30": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Dequantize_34": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Quantize_33": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Dequantize_37": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Quantize_36": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Quantize_39": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        }
+    }
+}

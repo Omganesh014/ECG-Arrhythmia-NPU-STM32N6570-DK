@@ -1,0 +1,9 @@
+[submodule "firmware/ecg_app/Drivers/BSP/Components/Common"]
+	path = firmware/ecg_app/Drivers/BSP/Components/Common
+	url = https://github.com/STMicroelectronics/stm32-bsp-common.git
+[submodule "firmware/ecg_app/Drivers/BSP/Components/gt911"]
+	path = firmware/ecg_app/Drivers/BSP/Components/gt911
+	url = https://github.com/STMicroelectronics/stm32-gt911.git
+[submodule "firmware/ecg_app/Drivers/BSP/Components/rk050hr18"]
+	path = firmware/ecg_app/Drivers/BSP/Components/rk050hr18
+	url = https://github.com/STMicroelectronics/stm32-rk050hr18.git
