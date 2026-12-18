@@ -8,17 +8,18 @@
 - **Lead:** Single-lead `MLII` selected by name (`114` uses channel 1; all others use channel 0)
 - **Sampling rate:** 360 Hz (native, no resampling)
 - **Filter:** 4th-order zero-phase Butterworth bandpass `0.5-40.0 Hz` (`sosfiltfilt`)
-- **Beat window:** `256` samples (`-96` to `+160` around R-peak, ~0.711 s), static shape `(1, 256)`
+- **Beat window:** `256` samples (`-96` to `+160` around R-peak, ~0.711 s), stacked as 3-beat context `[prev, cur, next]` with shape `(3, 256)`
+- **R-R interval context (4 features):** standardized `[pre_rr_ms, post_rr_ms, local_mean_rr_ms, pre_rr / local_mean_rr]` computed strictly within each record
 - **Normalization:** Per-beat z-score `(x - mean) / (std + 1e-6)`
-- **Class mapping:** `0 = Normal` (`N, L, R, e, j`), `1 = Abnormal` (`A, a, J, S, V, E, F`); `Q` and non-beat markers dropped
+- **Class mapping (AAMI 3-class + binary):** `0 = N` (`N, L, R, e, j`), `1 = S` (`A, a, J, S`), `2 = V` (`V, E, F`); Binary `Abnormal = {S, V}`; `Q` and non-beat markers dropped
 
 ## Split Summary (Patient-Wise)
 
-| Split | Records | Total Beats | Normal (0) | Abnormal (1) | Abnormal % | Shape |
-|---|---:|---:|---:|---:|---:|---|
-| train | 26 | 59546 | 52663 | 6883 | 11.56% | `(59546, 1, 256)` |
-| val | 9 | 20826 | 19119 | 1707 | 8.20% | `(20826, 1, 256)` |
-| test | 9 | 20305 | 18304 | 2001 | 9.85% | `(20305, 1, 256)` |
+| Split | Records | Total Beats | N (0) | S (1) | V+F (2) | Abnormal % | Context Shape |
+|---|---:|---:|---:|---:|---:|---:|---|
+| train | 26 | 59546 | 52663 | 2020 | 4863 | 11.56% | `(59546, 3, 256)` |
+| val | 9 | 20826 | 19119 | 435 | 1272 | 8.20% | `(20826, 3, 256)` |
+| test | 9 | 20305 | 18304 | 326 | 1675 | 9.85% | `(20305, 3, 256)` |
 
 ## Beat Symbol Counts per Split
 

@@ -4,6 +4,13 @@
     "pre_samples": 96,
     "post_samples": 160,
     "window_len": 256,
+    "context_beats": 3,
+    "rr_feature_names": [
+      "pre_rr_z",
+      "post_rr_z",
+      "local_mean_rr_z",
+      "pre_rr_ratio_z"
+    ],
     "bandpass_hz": [
       0.5,
       40.0
@@ -18,21 +25,23 @@
       "217"
     ],
     "class_map": {
-      "0_Normal": [
+      "0_N": [
         "L",
         "N",
         "R",
         "e",
         "j"
       ],
-      "1_Abnormal": [
+      "1_S": [
         "A",
-        "E",
-        "F",
         "J",
         "S",
-        "V",
         "a"
+      ],
+      "2_V": [
+        "E",
+        "F",
+        "V"
       ],
       "dropped_beat_symbols": [
         "Q"
@@ -76,10 +85,22 @@
         1,
         256
       ],
+      "shape_X_ctx": [
+        59546,
+        3,
+        256
+      ],
+      "shape_rr_feats": [
+        59546,
+        4
+      ],
       "dtype_X": "float32",
       "total_beats": 59546,
       "normal": 52663,
       "abnormal": 6883,
+      "aami_N": 52663,
+      "aami_S": 2020,
+      "aami_V": 4863,
       "abnormal_pct": 11.56,
       "symbols": {
         "A": 1845,
@@ -107,6 +128,9 @@
           "total_kept": 1862,
           "normal": 1859,
           "abnormal": 3,
+          "aami_N": 1859,
+          "aami_S": 3,
+          "aami_V": 0,
           "symbols": {
             "A": 3,
             "N": 1859
@@ -123,6 +147,9 @@
           "total_kept": 2567,
           "normal": 2526,
           "abnormal": 41,
+          "aami_N": 2526,
+          "aami_S": 0,
+          "aami_V": 41,
           "symbols": {
             "N": 2526,
             "V": 41
@@ -138,6 +165,9 @@
           "total_kept": 2027,
           "normal": 1507,
           "abnormal": 520,
+          "aami_N": 1507,
+          "aami_S": 0,
+          "aami_V": 520,
           "symbols": {
             "N": 1507,
             "V": 520
@@ -152,6 +182,9 @@
           "total_kept": 1762,
           "normal": 1739,
           "abnormal": 23,
+          "aami_N": 1739,
+          "aami_S": 4,
+          "aami_V": 19,
           "symbols": {
             "A": 4,
             "F": 2,
@@ -170,6 +203,9 @@
           "total_kept": 2531,
           "normal": 2491,
           "abnormal": 40,
+          "aami_N": 2491,
+          "aami_S": 0,
+          "aami_V": 40,
           "symbols": {
             "F": 2,
             "L": 2491,
@@ -186,6 +222,9 @@
           "total_kept": 2538,
           "normal": 2536,
           "abnormal": 2,
+          "aami_N": 2536,
+          "aami_S": 2,
+          "aami_V": 0,
           "symbols": {
             "A": 2,
             "N": 2536
@@ -201,6 +240,9 @@
           "total_kept": 1879,
           "normal": 1820,
           "abnormal": 59,
+          "aami_N": 1820,
+          "aami_S": 12,
+          "aami_V": 47,
           "symbols": {
             "A": 10,
             "F": 4,
@@ -218,6 +260,9 @@
           "total_kept": 1952,
           "normal": 1952,
           "abnormal": 0,
+          "aami_N": 1952,
+          "aami_S": 0,
+          "aami_V": 0,
           "symbols": {
             "N": 1952
           },
@@ -232,6 +277,9 @@
           "total_kept": 2411,
           "normal": 2301,
           "abnormal": 110,
+          "aami_N": 2301,
+          "aami_S": 1,
+          "aami_V": 109,
           "symbols": {
             "A": 1,
             "N": 2301,
@@ -248,6 +296,9 @@
           "total_kept": 2277,
           "normal": 2165,
           "abnormal": 112,
+          "aami_N": 2165,
+          "aami_S": 96,
+          "aami_V": 16,
           "symbols": {
             "A": 96,
             "R": 2165,
@@ -264,6 +315,9 @@
           "total_kept": 1987,
           "normal": 1543,
           "abnormal": 444,
+          "aami_N": 1543,
+          "aami_S": 0,
+          "aami_V": 444,
           "symbols": {
             "N": 1543,
             "V": 444
@@ -278,6 +332,9 @@
           "total_kept": 2474,
           "normal": 2474,
           "abnormal": 0,
+          "aami_N": 2474,
+          "aami_S": 0,
+          "aami_V": 0,
           "symbols": {
             "N": 2474
           },
@@ -292,6 +349,9 @@
           "total_kept": 1618,
           "normal": 1535,
           "abnormal": 83,
+          "aami_N": 1535,
+          "aami_S": 31,
+          "aami_V": 52,
           "symbols": {
             "A": 2,
             "F": 5,
@@ -311,6 +371,9 @@
           "total_kept": 1963,
           "normal": 1635,
           "abnormal": 328,
+          "aami_N": 1635,
+          "aami_S": 128,
+          "aami_V": 200,
           "symbols": {
             "A": 30,
             "F": 2,
@@ -330,6 +393,9 @@
           "total_kept": 2135,
           "normal": 2060,
           "abnormal": 75,
+          "aami_N": 2060,
+          "aami_S": 55,
+          "aami_V": 20,
           "symbols": {
             "A": 36,
             "F": 1,
@@ -348,6 +414,9 @@
           "total_kept": 2976,
           "normal": 2529,
           "abnormal": 447,
+          "aami_N": 2529,
+          "aami_S": 2,
+          "aami_V": 445,
           "symbols": {
             "F": 1,
             "N": 2529,
@@ -365,6 +434,9 @@
           "total_kept": 2655,
           "normal": 2570,
           "abnormal": 85,
+          "aami_N": 2570,
+          "aami_S": 3,
+          "aami_V": 82,
           "symbols": {
             "A": 3,
             "F": 11,
@@ -382,6 +454,9 @@
           "total_kept": 1859,
           "normal": 1542,
           "abnormal": 317,
+          "aami_N": 1542,
+          "aami_S": 107,
+          "aami_V": 210,
           "symbols": {
             "A": 107,
             "E": 105,
@@ -400,6 +475,9 @@
           "total_kept": 2951,
           "normal": 1585,
           "abnormal": 1366,
+          "aami_N": 1585,
+          "aami_S": 2,
+          "aami_V": 1364,
           "symbols": {
             "F": 372,
             "N": 1585,
@@ -418,6 +496,9 @@
           "total_kept": 2648,
           "normal": 2421,
           "abnormal": 227,
+          "aami_N": 2421,
+          "aami_S": 22,
+          "aami_V": 205,
           "symbols": {
             "E": 1,
             "F": 10,
@@ -436,6 +517,9 @@
           "total_kept": 3362,
           "normal": 3194,
           "abnormal": 168,
+          "aami_N": 3194,
+          "aami_S": 3,
+          "aami_V": 165,
           "symbols": {
             "A": 3,
             "F": 1,
@@ -453,6 +537,9 @@
           "total_kept": 2046,
           "normal": 1952,
           "abnormal": 94,
+          "aami_N": 1952,
+          "aami_S": 94,
+          "aami_V": 0,
           "symbols": {
             "A": 94,
             "N": 1952
@@ -468,6 +555,9 @@
           "total_kept": 2427,
           "normal": 2031,
           "abnormal": 396,
+          "aami_N": 2031,
+          "aami_S": 0,
+          "aami_V": 396,
           "symbols": {
             "N": 2031,
             "V": 396
@@ -482,6 +572,9 @@
           "total_kept": 2604,
           "normal": 2044,
           "abnormal": 560,
+          "aami_N": 2044,
+          "aami_S": 73,
+          "aami_V": 487,
           "symbols": {
             "A": 72,
             "F": 14,
@@ -501,6 +594,9 @@
           "total_kept": 2255,
           "normal": 2254,
           "abnormal": 1,
+          "aami_N": 2254,
+          "aami_S": 0,
+          "aami_V": 1,
           "symbols": {
             "N": 2254,
             "V": 1
@@ -516,6 +612,9 @@
           "total_kept": 1780,
           "normal": 398,
           "abnormal": 1382,
+          "aami_N": 398,
+          "aami_S": 1382,
+          "aami_V": 0,
           "symbols": {
             "A": 1382,
             "R": 397,
@@ -546,10 +645,22 @@
         1,
         256
       ],
+      "shape_X_ctx": [
+        20826,
+        3,
+        256
+      ],
+      "shape_rr_feats": [
+        20826,
+        4
+      ],
       "dtype_X": "float32",
       "total_beats": 20826,
       "normal": 19119,
       "abnormal": 1707,
+      "aami_N": 19119,
+      "aami_S": 435,
+      "aami_V": 1272,
       "abnormal_pct": 8.2,
       "symbols": {
         "A": 435,
@@ -570,6 +681,9 @@
           "total_kept": 2271,
           "normal": 2237,
           "abnormal": 34,
+          "aami_N": 2237,
+          "aami_S": 33,
+          "aami_V": 1,
           "symbols": {
             "A": 33,
             "N": 2237,
@@ -586,6 +700,9 @@
           "total_kept": 2124,
           "normal": 2123,
           "abnormal": 1,
+          "aami_N": 2123,
+          "aami_S": 0,
+          "aami_V": 1,
           "symbols": {
             "L": 2123,
             "V": 1
@@ -600,6 +717,9 @@
           "total_kept": 1534,
           "normal": 1533,
           "abnormal": 1,
+          "aami_N": 1533,
+          "aami_S": 1,
+          "aami_V": 0,
           "symbols": {
             "A": 1,
             "N": 1533
@@ -615,6 +735,9 @@
           "total_kept": 1862,
           "normal": 1860,
           "abnormal": 2,
+          "aami_N": 1860,
+          "aami_S": 1,
+          "aami_V": 1,
           "symbols": {
             "A": 1,
             "N": 1860,
@@ -631,6 +754,9 @@
           "total_kept": 3004,
           "normal": 2620,
           "abnormal": 384,
+          "aami_N": 2620,
+          "aami_S": 383,
+          "aami_V": 1,
           "symbols": {
             "A": 383,
             "N": 2620,
@@ -647,6 +773,9 @@
           "total_kept": 2747,
           "normal": 2747,
           "abnormal": 0,
+          "aami_N": 2747,
+          "aami_S": 0,
+          "aami_V": 0,
           "symbols": {
             "N": 922,
             "R": 1825
@@ -662,6 +791,9 @@
           "total_kept": 2154,
           "normal": 2082,
           "abnormal": 72,
+          "aami_N": 2082,
+          "aami_S": 7,
+          "aami_V": 65,
           "symbols": {
             "A": 7,
             "F": 1,
@@ -678,6 +810,9 @@
           "total_kept": 2053,
           "normal": 1688,
           "abnormal": 365,
+          "aami_N": 1688,
+          "aami_S": 3,
+          "aami_V": 362,
           "symbols": {
             "A": 3,
             "N": 1688,
@@ -693,6 +828,9 @@
           "total_kept": 3077,
           "normal": 2229,
           "abnormal": 848,
+          "aami_N": 2229,
+          "aami_S": 7,
+          "aami_V": 841,
           "symbols": {
             "A": 7,
             "F": 11,
@@ -725,10 +863,22 @@
         1,
         256
       ],
+      "shape_X_ctx": [
+        20305,
+        3,
+        256
+      ],
+      "shape_rr_feats": [
+        20305,
+        4
+      ],
       "dtype_X": "float32",
       "total_beats": 20305,
       "normal": 18304,
       "abnormal": 2001,
+      "aami_N": 18304,
+      "aami_S": 326,
+      "aami_V": 1675,
       "abnormal_pct": 9.85,
       "symbols": {
         "A": 266,
@@ -753,6 +903,9 @@
           "total_kept": 2083,
           "normal": 2081,
           "abnormal": 2,
+          "aami_N": 2081,
+          "aami_S": 2,
+          "aami_V": 0,
           "symbols": {
             "A": 2,
             "N": 2081
@@ -768,6 +921,9 @@
           "total_kept": 1794,
           "normal": 1788,
           "abnormal": 6,
+          "aami_N": 1788,
+          "aami_S": 6,
+          "aami_V": 0,
           "symbols": {
             "N": 1788,
             "a": 6
@@ -783,6 +939,9 @@
           "total_kept": 1517,
           "normal": 1514,
           "abnormal": 3,
+          "aami_N": 1514,
+          "aami_S": 0,
+          "aami_V": 3,
           "symbols": {
             "N": 1514,
             "V": 3
@@ -798,6 +957,9 @@
           "total_kept": 2600,
           "normal": 1742,
           "abnormal": 858,
+          "aami_N": 1742,
+          "aami_S": 30,
+          "aami_V": 828,
           "symbols": {
             "A": 30,
             "F": 2,
@@ -815,6 +977,9 @@
           "total_kept": 3249,
           "normal": 2639,
           "abnormal": 610,
+          "aami_N": 2639,
+          "aami_S": 28,
+          "aami_V": 582,
           "symbols": {
             "A": 25,
             "F": 362,
@@ -833,6 +998,9 @@
           "total_kept": 2258,
           "normal": 2001,
           "abnormal": 257,
+          "aami_N": 2001,
+          "aami_S": 0,
+          "aami_V": 257,
           "symbols": {
             "F": 1,
             "L": 2001,
@@ -850,6 +1018,9 @@
           "total_kept": 2481,
           "normal": 2272,
           "abnormal": 209,
+          "aami_N": 2272,
+          "aami_S": 209,
+          "aami_V": 0,
           "symbols": {
             "A": 208,
             "J": 1,
@@ -867,6 +1038,9 @@
           "total_kept": 1570,
           "normal": 1567,
           "abnormal": 3,
+          "aami_N": 1567,
+          "aami_S": 1,
+          "aami_V": 2,
           "symbols": {
             "A": 1,
             "N": 314,
@@ -884,6 +1058,9 @@
           "total_kept": 2753,
           "normal": 2700,
           "abnormal": 53,
+          "aami_N": 2700,
+          "aami_S": 50,
+          "aami_V": 3,
           "symbols": {
             "J": 50,
             "N": 2700,

@@ -1,11 +1,14 @@
 /**
   * @file main.c
   * @brief ECG Arrhythmia Detection & Alert Prototype on STM32N6570-DK (Neural-ART NPU).
-  *        Replay of pre-recorded MIT-BIH unseen test beats — NOT a medical device.
+  *        Supports AAMI 3-class (N/S/V) inference with 3-beat context + R-R branch,
+  *        physiological R-R pacing on unseen test beats, and live 360 Hz UART DSP+QRS streaming.
+  *        Academic prototype only - NOT a medical device and NOT for clinical diagnosis.
   */
 
 #include <math.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "main.h"
@@ -17,6 +20,7 @@
 #include "npu_cache.h"
 #include "ll_aton_runtime.h"
 #include "demo_beats.h"
+#include "ecg_dsp.h"
 #include "network_weights_ram5.h"
 #include "ui_gfx.h"
 
@@ -27,7 +31,11 @@ LL_ATON_DECLARE_NAMED_NN_INSTANCE_AND_INTERFACE(network)
 #define TRACE_W         760U
 #define TRACE_H         224U
 #define BEAT_PLOT_PTS   128U   /* 256 samples downsampled 2:1 for smooth scrolling strip */
-#define BEAT_STEP_MS    750U
+#define RR_MIN_PACE_MS  300U
+#define RR_MAX_PACE_MS  1800U
+#define RR_DEFAULT_MS   750U
+#define RX_RING_SIZE    2048U
+#define RX_RING_MASK    (RX_RING_SIZE - 1U)
 
 typedef struct {
   uint16_t x;
@@ -47,26 +55,60 @@ static const UiButton s_buttons[4] = {
 UART_HandleTypeDef UartHandle;
 RTC_HandleTypeDef hrtc;
 
-/* Scrolling ECG trace ring buffer (pixel Y values and abnormal color flags) */
+/* Lock-free UART RX ring buffer populated by USART1_IRQHandler */
+static volatile uint8_t  s_rx_ring[RX_RING_SIZE];
+static volatile uint16_t s_rx_head = 0U;
+static volatile uint16_t s_rx_tail = 0U;
+static char              s_rx_line[96];
+static uint32_t          s_rx_line_len = 0U;
+
+/* Scrolling ECG trace ring buffer (pixel Y values and predicted AAMI class 0=N, 1=S, 2=V) */
 static int16_t s_trace_y[TRACE_W];
-static uint8_t s_trace_abn[TRACE_W];
+static uint8_t s_trace_cls[TRACE_W];
+
+/* On-board 0.5-40 Hz DSP + Pan-Tompkins QRS state + staging buffer for live stream */
+static EcgDspState s_dsp;
+static float s_cur_ctx[DEMO_CTX_CH][DEMO_BEAT_LEN];
 
 /* Application state */
 static uint32_t s_beat_idx = 0U;
 static uint32_t s_total_cnt = 0U;
 static uint32_t s_norm_cnt = 0U;
-static uint32_t s_abn_cnt = 0U;
+static uint32_t s_supra_cnt = 0U;
+static uint32_t s_vent_cnt = 0U;
 static uint8_t  s_playing = 1U;
+static uint8_t  s_stream_mode = 0U;
+static uint32_t s_stream_samples = 0U;
+static uint32_t s_stream_beats = 0U;
+static uint32_t s_step_delay_ms = RR_DEFAULT_MS;
+
 static uint8_t  s_alert_latched = 0U;
+static char     s_alert_cls = 'V';
 static uint16_t s_alert_rec = 0U;
 static uint32_t s_alert_beat = 0U;
 static float    s_hr_bpm = 70.0f;
 
-static uint8_t  s_last_pred = 0U;
+static uint8_t  s_last_pred_aami = 0U; /* 0=N, 1=S, 2=V */
 static float    s_last_conf = 0.0f;
 static float    s_last_p_abn = 0.0f;
 static uint32_t s_last_inf_us = 0U;
 static uint8_t  s_ts_ready = 0U;
+
+void USART1_IRQHandler(void)
+{
+  uint32_t isr = USART1->ISR;
+  if (isr & (USART_ISR_ORE | USART_ISR_FE | USART_ISR_NE | USART_ISR_PE)) {
+    USART1->ICR = USART_ICR_ORECF | USART_ICR_FECF | USART_ICR_NECF | USART_ICR_PECF;
+  }
+  while (USART1->ISR & USART_ISR_RXNE_RXFNE) {
+    uint8_t ch = (uint8_t)(USART1->RDR & 0xFFU);
+    uint16_t nxt = (uint16_t)((s_rx_head + 1U) & RX_RING_MASK);
+    if (nxt != s_rx_tail) {
+      s_rx_ring[s_rx_head] = ch;
+      s_rx_head = nxt;
+    }
+  }
+}
 
 static void Error_Loop(void)
 {
@@ -95,6 +137,19 @@ static void system_init_post(void)
   MEMSYSCTL->MSCR |= MEMSYSCTL_MSCR_DCACTIVE_Msk | MEMSYSCTL_MSCR_ICACTIVE_Msk;
 }
 
+static uint32_t s_ram_vtor[256] __attribute__((aligned(1024)));
+
+static void relocate_vtor_to_ram(void)
+{
+  memcpy(s_ram_vtor, (const void *)SCB->VTOR, sizeof(s_ram_vtor));
+  SCB_CleanDCache_by_Addr(s_ram_vtor, (int32_t)sizeof(s_ram_vtor));
+  __DSB();
+  __ISB();
+  SCB->VTOR = (uint32_t)s_ram_vtor;
+  __DSB();
+  __ISB();
+}
+
 static uint32_t get_risaf_max_addr(RISAF_TypeDef *risaf)
 {
   if      ((risaf == RISAF2_S)  || (risaf == RISAF2_NS))  return RISAF2_LIMIT_ADDRESS_SPACE_SIZE;
@@ -108,19 +163,6 @@ static uint32_t get_risaf_max_addr(RISAF_TypeDef *risaf)
   else if ((risaf == RISAF12_S) || (risaf == RISAF12_NS)) return RISAF12_LIMIT_ADDRESS_SPACE_SIZE;
   else if ((risaf == RISAF15_S) || (risaf == RISAF15_NS)) return RISAF15_LIMIT_ADDRESS_SPACE_SIZE;
   return 0U;
-}
-
-static uint32_t s_ram_vtor[256] __attribute__((aligned(1024)));
-
-static void relocate_vtor_to_ram(void)
-{
-  memcpy(s_ram_vtor, (const void *)SCB->VTOR, sizeof(s_ram_vtor));
-  SCB_CleanDCache_by_Addr(s_ram_vtor, (int32_t)sizeof(s_ram_vtor));
-  __DSB();
-  __ISB();
-  SCB->VTOR = (uint32_t)s_ram_vtor;
-  __DSB();
-  __ISB();
 }
 
 static void set_risaf_region(RISAF_TypeDef *risaf, uint32_t region, uint32_t sec_attr)
@@ -144,27 +186,21 @@ static void set_risaf_open(RISAF_TypeDef *risaf)
 
 static void set_clk_sleep_mode(void)
 {
-  /* Keep bus, memory, NPU, and peripheral clocks enabled during CPU __WFE() sleep. */
   volatile uint32_t tmp;
   RCC_S->BUSLPENR = 0xffffffffU;
   RCC_S->BUSLPENSR = 0xffffffffU;
   tmp = RCC_S->BUSLPENR;
-
   RCC_S->MISCLPENR = 0xffffffffU;
   RCC_S->MEMLPENR = 0xffffffffU;
   RCC_S->MEMLPENSR = 0xffffffffU;
-  tmp = RCC_S->MISCLPENR;
   tmp = RCC_S->MEMLPENR;
-
   RCC_S->AHB1LPENR = 0xffffffffU;
   RCC_S->AHB2LPENR = 0xffffffffU;
   RCC_S->AHB3LPENR = 0xffffffffU;
   RCC_S->AHB4LPENR = 0xffffffffU;
   RCC_S->AHB5LPENR = 0xffffffffU;
   RCC_S->AHB5LPENSR = 0xffffffffU;
-  tmp = RCC_S->AHB1LPENR;
   tmp = RCC_S->AHB5LPENR;
-
   RCC_S->APB1LPENR1 = 0xffffffffU;
   RCC_S->APB1LPENSR1 = 0xffffffffU;
   RCC_S->APB1LPENR2 = 0xffffffffU;
@@ -200,7 +236,7 @@ static void NPU_and_RISAF_Config(void)
                                         RIF_ATTRIBUTE_PRIV | RIF_ATTRIBUTE_SEC);
 
   set_risaf_region(RISAF2_S,  RISAF_REGION_1, RIF_ATTRIBUTE_SEC);   /* AXISRAM1 */
-  set_risaf_open(RISAF3_S);   /* AXISRAM2 (LCD framebuffer) */
+  set_risaf_open(RISAF3_S);   /* AXISRAM2 (LCD framebuffer, allows unprivileged LTDC) */
   set_risaf_region(RISAF4_S,  RISAF_REGION_1, RIF_ATTRIBUTE_SEC);   /* NPU MST0 */
   set_risaf_region(RISAF5_S,  RISAF_REGION_1, RIF_ATTRIBUTE_SEC);   /* NPU MST1 */
   set_risaf_region(RISAF6_S,  RISAF_REGION_1, RIF_ATTRIBUTE_SEC);   /* NPURAM3..6 */
@@ -244,6 +280,10 @@ static void UART_Config(void)
   if (HAL_UART_Init(&UartHandle) != HAL_OK) {
     Error_Loop();
   }
+
+  USART1->CR1 |= USART_CR1_RXNEIE_RXFNEIE;
+  HAL_NVIC_SetPriority(USART1_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(USART1_IRQn);
 }
 
 static void uart_print(const char *msg)
@@ -272,16 +312,15 @@ static void reset_trace_buffer(void)
   int16_t mid_y = (int16_t)(TRACE_Y + TRACE_H / 2U);
   for (uint32_t i = 0; i < TRACE_W; i++) {
     s_trace_y[i] = mid_y;
-    s_trace_abn[i] = 0U;
+    s_trace_cls[i] = 0U;
   }
 }
 
-static void push_beat_to_trace(const float *beat, uint8_t is_abn)
+static void push_beat_to_trace(const float *beat, uint8_t pred_aami)
 {
-  /* Shift existing waveform left by BEAT_PLOT_PTS */
   memmove(&s_trace_y[0], &s_trace_y[BEAT_PLOT_PTS],
           (TRACE_W - BEAT_PLOT_PTS) * sizeof(int16_t));
-  memmove(&s_trace_abn[0], &s_trace_abn[BEAT_PLOT_PTS],
+  memmove(&s_trace_cls[0], &s_trace_cls[BEAT_PLOT_PTS],
           (TRACE_W - BEAT_PLOT_PTS) * sizeof(uint8_t));
 
   int16_t base_y = (int16_t)(TRACE_Y + (TRACE_H * 58U) / 100U);
@@ -292,23 +331,33 @@ static void push_beat_to_trace(const float *beat, uint8_t is_abn)
     if (py < (int32_t)(TRACE_Y + 4U)) py = (int32_t)(TRACE_Y + 4U);
     if (py > (int32_t)(TRACE_Y + TRACE_H - 5U)) py = (int32_t)(TRACE_Y + TRACE_H - 5U);
     s_trace_y[TRACE_W - BEAT_PLOT_PTS + k] = (int16_t)py;
-    s_trace_abn[TRACE_W - BEAT_PLOT_PTS + k] = is_abn;
+    s_trace_cls[TRACE_W - BEAT_PLOT_PTS + k] = pred_aami;
   }
 }
 
 static void draw_banner(void)
 {
-  char buf[72];
+  char buf[80];
   if (s_alert_latched) {
     ui_fill_rect(0, 0, UI_WIDTH, 54, COL_DARK_RED);
     ui_draw_rect(0, 0, UI_WIDTH, 54, COL_RED);
-    snprintf(buf, sizeof(buf), "! ARRHYTHMIA ALERT ! REC %u BEAT %lu",
-             (unsigned)s_alert_rec, (unsigned long)s_alert_beat);
+    if (s_stream_mode) {
+      snprintf(buf, sizeof(buf), "! ALERT (%c) ! UART DSP BEAT %lu",
+               s_alert_cls, (unsigned long)s_alert_beat);
+    } else {
+      snprintf(buf, sizeof(buf), "! ALERT (%c) ! REC %u BEAT %lu",
+               s_alert_cls, (unsigned)s_alert_rec, (unsigned long)s_alert_beat);
+    }
     ui_draw_text(20, 18, buf, COL_WHITE, COL_DARK_RED, 2);
+  } else if (s_stream_mode) {
+    ui_fill_rect(0, 0, UI_WIDTH, 54, COL_PANEL);
+    ui_draw_rect(0, 0, UI_WIDTH, 54, COL_CYAN);
+    ui_draw_text(18, 10, "LIVE 360Hz UART STREAM (ON-BOARD DSP+QRS+NPU)", COL_CYAN, COL_PANEL, 2);
+    ui_draw_text(18, 34, "AAMI N/S/V prototype replay - NOT a medical device", COL_GRAY, COL_PANEL, 1);
   } else {
     ui_fill_rect(0, 0, UI_WIDTH, 54, COL_PANEL);
     ui_draw_rect(0, 0, UI_WIDTH, 54, COL_BORDER);
-    ui_draw_text(18, 10, "ECG ARRHYTHMIA NPU MONITOR (STM32N6570-DK)", COL_CYAN, COL_PANEL, 2);
+    ui_draw_text(18, 10, "ECG AAMI N/S/V NPU MONITOR (STM32N6570-DK)", COL_CYAN, COL_PANEL, 2);
     ui_draw_text(18, 34, "Prototype replay of MIT-BIH test beats - NOT a medical device",
                  COL_GRAY, COL_PANEL, 1);
   }
@@ -316,29 +365,44 @@ static void draw_banner(void)
 
 static void draw_status_panel(void)
 {
-  char line[64];
+  char line[72];
   ui_fill_rect(20, 62, 760, 82, COL_PANEL);
   ui_draw_rect(20, 62, 760, 82, COL_BORDER);
 
-  uint16_t pred_col = s_last_pred ? COL_RED : COL_GREEN;
-  snprintf(line, sizeof(line), "%s %4.1f%%",
-           s_last_pred ? "ABNORMAL" : "NORMAL  ", s_last_conf * 100.0f);
-  ui_draw_text(32, 72, line, pred_col, COL_PANEL, 3);
+  uint16_t pred_col = COL_GREEN;
+  const char *pred_lbl = "NORM(N)";
+  if (s_last_pred_aami == 1U) {
+    pred_col = COL_AMBER;
+    pred_lbl = "SUPR(S)";
+  } else if (s_last_pred_aami == 2U) {
+    pred_col = COL_RED;
+    pred_lbl = "VENT(V)";
+  }
 
-  snprintf(line, sizeof(line), "HR: %5.1f BPM   %s",
-           s_hr_bpm, s_playing ? "[PLAYING]" : "[PAUSED] ");
-  ui_draw_text(420, 72, line, COL_WHITE, COL_PANEL, 2);
+  snprintf(line, sizeof(line), "%s %4.1f%%", pred_lbl, s_last_conf * 100.0f);
+  ui_draw_text(28, 72, line, pred_col, COL_PANEL, 3);
 
-  snprintf(line, sizeof(line), "TOT:%3lu  NORM:%3lu  ABN:%3lu",
-           (unsigned long)s_total_cnt, (unsigned long)s_norm_cnt, (unsigned long)s_abn_cnt);
-  ui_draw_text(32, 112, line, COL_WHITE, COL_PANEL, 2);
+  const char *mode_txt = s_stream_mode ? "[STREAM] " : (s_playing ? "[PLAYING]" : "[PAUSED] ");
+  snprintf(line, sizeof(line), "HR:%5.1f BPM %s", s_hr_bpm, mode_txt);
+  ui_draw_text(426, 72, line, COL_WHITE, COL_PANEL, 2);
 
-  uint16_t rec = demo_records[s_beat_idx];
-  char sym = demo_symbols[s_beat_idx];
-  snprintf(line, sizeof(line), "REC:%u B:%3lu/%u TRUE:%c %luus",
-           (unsigned)rec, (unsigned long)(s_beat_idx + 1U),
-           (unsigned)DEMO_NUM_BEATS, sym, (unsigned long)s_last_inf_us);
-  ui_draw_text(390, 112, line, COL_GRAY, COL_PANEL, 2);
+  snprintf(line, sizeof(line), "TOT:%3lu N:%3lu S:%2lu V:%2lu",
+           (unsigned long)s_total_cnt, (unsigned long)s_norm_cnt,
+           (unsigned long)s_supra_cnt, (unsigned long)s_vent_cnt);
+  ui_draw_text(28, 112, line, COL_WHITE, COL_PANEL, 2);
+
+  if (s_stream_mode) {
+    snprintf(line, sizeof(line), "QRS:%3lu SMP:%lu %luus",
+             (unsigned long)s_stream_beats, (unsigned long)s_stream_samples,
+             (unsigned long)s_last_inf_us);
+  } else {
+    uint16_t rec = demo_records[s_beat_idx];
+    char sym = demo_symbols[s_beat_idx];
+    snprintf(line, sizeof(line), "REC:%u %3lu/%u T:%c %luus",
+             (unsigned)rec, (unsigned long)(s_beat_idx + 1U),
+             (unsigned)DEMO_NUM_BEATS, sym, (unsigned long)s_last_inf_us);
+  }
+  ui_draw_text(418, 112, line, COL_GRAY, COL_PANEL, 2);
 }
 
 static void draw_trace_panel(void)
@@ -346,7 +410,6 @@ static void draw_trace_panel(void)
   ui_fill_rect(TRACE_X, TRACE_Y, TRACE_W, TRACE_H, COL_BG);
   ui_draw_rect(TRACE_X, TRACE_Y, TRACE_W, TRACE_H, COL_BORDER);
 
-  /* Faint ECG grid lines */
   for (uint16_t gx = TRACE_X + 38U; gx < TRACE_X + TRACE_W; gx += 38U) {
     ui_fill_rect(gx, TRACE_Y + 1U, 1U, TRACE_H - 2U, COL_GRID);
   }
@@ -355,7 +418,9 @@ static void draw_trace_panel(void)
   }
 
   for (uint32_t x = 1U; x < TRACE_W; x++) {
-    uint16_t col = s_trace_abn[x] ? COL_RED : COL_GREEN;
+    uint16_t col = COL_GREEN;
+    if (s_trace_cls[x] == 1U) col = COL_AMBER;
+    else if (s_trace_cls[x] == 2U) col = COL_RED;
     ui_draw_line((int16_t)(TRACE_X + x - 1U), s_trace_y[x - 1U],
                  (int16_t)(TRACE_X + x), s_trace_y[x], col);
   }
@@ -365,7 +430,7 @@ static void draw_buttons(void)
 {
   for (uint32_t i = 0; i < 4U; i++) {
     const UiButton *b = &s_buttons[i];
-    uint16_t bg = (i == 0U && s_playing) ? COL_BTN_ACTIVE : COL_BTN_BG;
+    uint16_t bg = (i == 0U && s_playing && !s_stream_mode) ? COL_BTN_ACTIVE : COL_BTN_BG;
     if (i == 2U && s_alert_latched) bg = COL_DARK_RED;
     ui_fill_rect(b->x, b->y, b->w, b->h, bg);
     ui_draw_rect(b->x, b->y, b->w, b->h, COL_WHITE);
@@ -387,7 +452,7 @@ static void redraw_all(void)
 
 static void update_leds(void)
 {
-  if (s_last_pred == 0U) {
+  if (s_last_pred_aami == 0U) {
     BSP_LED_On(LED_GREEN);
   } else {
     BSP_LED_Off(LED_GREEN);
@@ -399,26 +464,49 @@ static void update_leds(void)
   }
 }
 
-static int8_t quantize_f32_to_i8(float val)
+static int8_t quantize_f32_to_i8(float val, float scale, int32_t zp)
 {
-  int32_t q = (int32_t)lroundf(val / DEMO_IN_SCALE) + DEMO_IN_ZP;
+  int32_t q = (int32_t)lroundf(val / scale) + zp;
   if (q < -128) q = -128;
   if (q > 127)  q = 127;
   return (int8_t)q;
 }
 
-static void classify_current_beat(void)
+static uint32_t clamp_pace_ms(float rr_ms)
+{
+  if (rr_ms <= 1.0f) return RR_DEFAULT_MS;
+  if (rr_ms < (float)RR_MIN_PACE_MS) return RR_MIN_PACE_MS;
+  if (rr_ms > (float)RR_MAX_PACE_MS) return RR_MAX_PACE_MS;
+  return (uint32_t)(rr_ms + 0.5f);
+}
+
+static void classify_context_beat(
+    const float ecg_ctx[DEMO_CTX_CH][DEMO_BEAT_LEN],
+    const float rr_feats[DEMO_RR_DIM],
+    float rr_ms,
+    uint16_t rec_id,
+    char true_sym,
+    const char *src_tag)
 {
   const LL_Buffer_InfoTypeDef *in_info  = NN_Interface_network.input_buffers_info();
   const LL_Buffer_InfoTypeDef *out_info = NN_Interface_network.output_buffers_info();
-  int8_t *buf_in  = (int8_t *)LL_Buffer_addr_start(&in_info[0]);
+  int8_t *buf_ecg = (int8_t *)LL_Buffer_addr_start(&in_info[0]);
+  int8_t *buf_rr  = (int8_t *)LL_Buffer_addr_start(&in_info[1]);
   int8_t *buf_out = (int8_t *)LL_Buffer_addr_start(&out_info[0]);
 
-  const float *beat = demo_beats[s_beat_idx];
-  for (uint32_t i = 0; i < DEMO_BEAT_LEN; i++) {
-    buf_in[i] = quantize_f32_to_i8(beat[i]);
+  /* in_info[0] has CHPos_First (1, 3, 1, 256): [prev(256), cur(256), next(256)] */
+  for (uint32_t ch = 0U; ch < DEMO_CTX_CH; ch++) {
+    for (uint32_t i = 0U; i < DEMO_BEAT_LEN; i++) {
+      buf_ecg[ch * DEMO_BEAT_LEN + i] = quantize_f32_to_i8(ecg_ctx[ch][i], DEMO_ECG_SCALE, DEMO_ECG_ZP);
+    }
   }
-  SCB_CleanDCache_by_Addr((uint32_t *)buf_in, (int32_t)DEMO_BEAT_LEN);
+  for (uint32_t j = 0U; j < DEMO_RR_DIM; j++) {
+    buf_rr[j] = quantize_f32_to_i8(rr_feats[j], DEMO_RR_SCALE, DEMO_RR_ZP);
+  }
+
+  uintptr_t clean_start = (uintptr_t)buf_ecg & ~31UL;
+  uintptr_t clean_end   = (((uintptr_t)buf_rr + 32UL) + 31UL) & ~31UL;
+  SCB_CleanDCache_by_Addr((uint32_t *)clean_start, (int32_t)(clean_end - clean_start));
 
   uint32_t c0 = DWT->CYCCNT;
   LL_ATON_RT_Reset_Network(&NN_Instance_network);
@@ -430,47 +518,79 @@ static void classify_current_beat(void)
 
   SCB_InvalidateDCache_by_Addr((uint32_t *)((uintptr_t)buf_out & ~31UL), 64);
 
-  float logit0 = ((float)buf_out[0] - (float)DEMO_OUT_ZP) * DEMO_OUT_SCALE;
-  float logit1 = ((float)buf_out[1] - (float)DEMO_OUT_ZP) * DEMO_OUT_SCALE;
-  float max_l  = (logit0 > logit1) ? logit0 : logit1;
-  float e0     = expf(logit0 - max_l);
-  float e1     = expf(logit1 - max_l);
-  float p_abn  = e1 / (e0 + e1);
+  float logits[3];
+  float max_l = -1e9f;
+  for (uint32_t k = 0U; k < 3U; k++) {
+    logits[k] = ((float)buf_out[k] - (float)DEMO_OUT_ZP) * DEMO_OUT_SCALE;
+    if (logits[k] > max_l) max_l = logits[k];
+  }
+  float e0 = expf(logits[0] - max_l);
+  float e1 = expf(logits[1] - max_l);
+  float e2 = expf(logits[2] - max_l);
+  float esum = e0 + e1 + e2;
+  float p0 = e0 / esum;
+  float p1 = e1 / esum;
+  float p2 = e2 / esum;
+  float p_abn = p1 + p2;
 
-  uint8_t pred = (p_abn >= DEMO_ABN_THRESH) ? 1U : 0U;
-  s_last_pred  = pred;
+  uint8_t pred_aami = 0U;
+  if (p_abn >= DEMO_ABN_THRESH) {
+    pred_aami = (p1 >= p2) ? 1U : 2U;
+  }
+
+  s_last_pred_aami = pred_aami;
   s_last_p_abn = p_abn;
-  s_last_conf  = pred ? p_abn : (1.0f - p_abn);
-  s_last_inf_us = (uint32_t)((uint64_t)cycles / (SystemCoreClock / 1000000ULL + 1ULL));
+  s_last_conf = (pred_aami == 0U) ? p0 : ((pred_aami == 1U) ? p1 : p2);
+
+  uint64_t mhz = SystemCoreClock / 1000000ULL;
+  if (mhz == 0ULL) mhz = 1ULL;
+  s_last_inf_us = (uint32_t)((uint64_t)cycles / mhz);
 
   s_total_cnt++;
-  if (pred) {
-    s_abn_cnt++;
-    s_alert_latched = 1U;
-    s_alert_rec     = demo_records[s_beat_idx];
-    s_alert_beat    = s_beat_idx + 1U;
-  } else {
+  if (pred_aami == 0U) {
     s_norm_cnt++;
+  } else {
+    if (pred_aami == 1U) s_supra_cnt++;
+    else s_vent_cnt++;
+    s_alert_latched = 1U;
+    s_alert_cls = (pred_aami == 1U) ? 'S' : 'V';
+    s_alert_rec = rec_id;
+    s_alert_beat = s_stream_mode ? s_stream_beats : (s_beat_idx + 1U);
   }
 
-  float rr = demo_rr_ms[s_beat_idx];
-  if (rr > 250.0f && rr < 2500.0f) {
-    float inst_bpm = 60000.0f / rr;
+  if (rr_ms > 250.0f && rr_ms < 2500.0f) {
+    float inst_bpm = 60000.0f / rr_ms;
     s_hr_bpm = 0.7f * s_hr_bpm + 0.3f * inst_bpm;
   }
+  s_step_delay_ms = clamp_pace_ms(rr_ms);
 
-  push_beat_to_trace(beat, pred);
+  push_beat_to_trace(ecg_ctx[1], pred_aami);
   update_leds();
   redraw_all();
 
-  char uart_line[160];
-  snprintf(uart_line, sizeof(uart_line),
-           "BEAT %03lu/%u rec=%u true=%c pred=%s conf=%.1f%% p_abn=%.3f hr=%.1fbpm inf_us=%lu\r\n",
-           (unsigned long)(s_beat_idx + 1U), (unsigned)DEMO_NUM_BEATS,
-           (unsigned)demo_records[s_beat_idx], demo_symbols[s_beat_idx],
-           pred ? "ABNORMAL" : "NORMAL", s_last_conf * 100.0f, p_abn,
-           s_hr_bpm, (unsigned long)s_last_inf_us);
-  uart_print(uart_line);
+  const char *cls_name = (pred_aami == 0U) ? "N" : ((pred_aami == 1U) ? "S" : "V");
+  const char *bin_name = (pred_aami == 0U) ? "NORMAL" : "ABNORMAL";
+  printf("BEAT %03lu/%u src=%s rec=%u true=%c pred=%s(%s) conf=%.1f%% p_abn=%.3f hr=%.1fbpm inf_us=%lu\r\n",
+         (unsigned long)(s_stream_mode ? s_stream_beats : (s_beat_idx + 1U)),
+         (unsigned)DEMO_NUM_BEATS, src_tag, (unsigned)rec_id, true_sym,
+         bin_name, cls_name, s_last_conf * 100.0f, p_abn, s_hr_bpm,
+         (unsigned long)s_last_inf_us);
+}
+
+static void classify_demo_beat(void)
+{
+  for (uint32_t ch = 0U; ch < DEMO_CTX_CH; ch++) {
+    for (uint32_t i = 0U; i < DEMO_BEAT_LEN; i++) {
+      s_cur_ctx[ch][i] = (float)demo_beats_q10[s_beat_idx][ch][i] * DEMO_Q10_INV;
+    }
+  }
+  classify_context_beat(
+      s_cur_ctx,
+      demo_rr_feats[s_beat_idx],
+      demo_rr_ms[s_beat_idx],
+      demo_records[s_beat_idx],
+      demo_symbols[s_beat_idx],
+      "DEMO");
 }
 
 static void jump_to_next_record(void)
@@ -482,6 +602,81 @@ static void jump_to_next_record(void)
   }
   s_beat_idx = nxt;
   reset_trace_buffer();
+}
+
+static void reset_session_counters(void)
+{
+  s_beat_idx = 0U;
+  s_total_cnt = 0U;
+  s_norm_cnt = 0U;
+  s_supra_cnt = 0U;
+  s_vent_cnt = 0U;
+  s_alert_latched = 0U;
+  s_hr_bpm = 70.0f;
+  s_stream_samples = 0U;
+  s_stream_beats = 0U;
+  ecg_dsp_init(&s_dsp);
+  reset_trace_buffer();
+}
+
+static void handle_uart_line(const char *line)
+{
+  if (strcmp(line, "CMD:DEMO") == 0) {
+    s_stream_mode = 0U;
+    s_playing = 1U;
+    reset_session_counters();
+    classify_demo_beat();
+    return;
+  }
+  if (strcmp(line, "CMD:RESET") == 0) {
+    reset_session_counters();
+    if (!s_stream_mode) {
+      classify_demo_beat();
+    } else {
+      update_leds();
+      redraw_all();
+    }
+    return;
+  }
+
+  const char *num_str = NULL;
+  if (strncmp(line, "S:", 2) == 0) {
+    num_str = line + 2;
+  } else if ((line[0] >= '0' && line[0] <= '9') || line[0] == '-' || line[0] == '+' || line[0] == '.') {
+    num_str = line;
+  }
+  if (num_str != NULL) {
+    float raw_mv = strtof(num_str, NULL);
+    if (!s_stream_mode) {
+      s_stream_mode = 1U;
+      reset_session_counters();
+      redraw_all();
+    }
+    s_stream_samples++;
+    float rr_feats[DEMO_RR_DIM];
+    float rr_ms = 0.0f;
+    if (ecg_dsp_push_sample(&s_dsp, raw_mv, s_cur_ctx, rr_feats, &rr_ms)) {
+      s_stream_beats++;
+      classify_context_beat(s_cur_ctx, rr_feats, rr_ms, 0U, '?', "UART");
+    }
+  }
+}
+
+static void process_uart_rx(void)
+{
+  while (s_rx_tail != s_rx_head) {
+    uint8_t ch = s_rx_ring[s_rx_tail];
+    s_rx_tail = (uint16_t)((s_rx_tail + 1U) & RX_RING_MASK);
+    if (ch == '\n' || ch == '\r') {
+      if (s_rx_line_len > 0U) {
+        s_rx_line[s_rx_line_len] = '\0';
+        handle_uart_line(s_rx_line);
+        s_rx_line_len = 0U;
+      }
+    } else if (s_rx_line_len < sizeof(s_rx_line) - 1U) {
+      s_rx_line[s_rx_line_len++] = (char)ch;
+    }
+  }
 }
 
 static void handle_touch(void)
@@ -497,7 +692,7 @@ static void handle_touch(void)
     return;
   }
   if (was_pressed) {
-    return; /* wait for release */
+    return;
   }
   was_pressed = 1U;
   printf("TOUCH x=%lu y=%lu\r\n", (unsigned long)ts.TouchX, (unsigned long)ts.TouchY);
@@ -507,24 +702,25 @@ static void handle_touch(void)
     if (ts.TouchX >= b->x && ts.TouchX <= (b->x + b->w) &&
         ts.TouchY >= b->y && ts.TouchY <= (b->y + b->h)) {
       if (i == 0U) {
-        s_playing = !s_playing;
+        if (s_stream_mode) {
+          s_stream_mode = 0U;
+          s_playing = 1U;
+        } else {
+          s_playing = !s_playing;
+        }
         redraw_all();
       } else if (i == 1U) {
+        s_stream_mode = 0U;
         jump_to_next_record();
-        classify_current_beat();
+        classify_demo_beat();
       } else if (i == 2U) {
         s_alert_latched = 0U;
         update_leds();
         redraw_all();
       } else if (i == 3U) {
-        s_beat_idx = 0U;
-        s_total_cnt = 0U;
-        s_norm_cnt = 0U;
-        s_abn_cnt = 0U;
-        s_alert_latched = 0U;
-        s_hr_bpm = 70.0f;
-        reset_trace_buffer();
-        classify_current_beat();
+        s_stream_mode = 0U;
+        reset_session_counters();
+        classify_demo_beat();
       }
       break;
     }
@@ -542,13 +738,12 @@ int main(void)
   SystemCoreClockUpdate();
   system_init_post();
 
-  /* XSPI1 HyperRAM is intentionally NOT initialized because all buffers/FB are in internal AXI/NPU SRAM;
-   * calling BSP_XSPI_RAM_Init() resets XSPIM while executing XIP from XSPI2. */
   NPU_and_RISAF_Config();
   set_clk_sleep_mode();
   UART_Config();
   init_dwt_timer();
-  uart_print("ECG Arrhythmia Monitor Booting...\r\n");
+  ecg_dsp_init(&s_dsp);
+  uart_print("ECG AAMI N/S/V Monitor Booting...\r\n");
 
   BSP_LED_Init(LED_GREEN);
   BSP_LED_Init(LED_RED);
@@ -569,6 +764,7 @@ int main(void)
   ui_init((uint16_t *)LCD_LAYER_0_ADDRESS);
   reset_trace_buffer();
   redraw_all();
+
   memcpy((void *)NETWORK_RAM5_WEIGHTS_ADDR, network_atonbuf_axisram5, NETWORK_RAM5_WEIGHTS_SIZE);
   SCB_CleanDCache_by_Addr((uint32_t *)NETWORK_RAM5_WEIGHTS_ADDR,
                           (int32_t)(((NETWORK_RAM5_WEIGHTS_SIZE + 31U) / 32U) * 32U));
@@ -576,20 +772,21 @@ int main(void)
   LL_ATON_RT_RuntimeInit();
   LL_ATON_RT_Init_Network(&NN_Instance_network);
 
-  printf("ECG Arrhythmia Monitor Ready (ts_ready=%u, CoreClock=%lu Hz, prototype only)\r\n",
-         (unsigned)s_ts_ready, (unsigned long)SystemCoreClock);
+  printf("ECG AAMI N/S/V Ready (ts_ready=%u, CoreClock=%lu Hz, thr=%.2f, prototype only)\r\n",
+         (unsigned)s_ts_ready, (unsigned long)SystemCoreClock, (double)DEMO_ABN_THRESH);
 
-  classify_current_beat();
+  classify_demo_beat();
   uint32_t last_step_tick = HAL_GetTick();
 
   while (1) {
+    process_uart_rx();
     handle_touch();
     uint32_t now = HAL_GetTick();
-    if (s_playing && (now - last_step_tick >= BEAT_STEP_MS)) {
+    if (!s_stream_mode && s_playing && (now - last_step_tick >= s_step_delay_ms)) {
       last_step_tick = now;
       s_beat_idx = (s_beat_idx + 1U) % DEMO_NUM_BEATS;
-      classify_current_beat();
+      classify_demo_beat();
     }
-    HAL_Delay(20);
+    HAL_Delay(2);
   }
 }

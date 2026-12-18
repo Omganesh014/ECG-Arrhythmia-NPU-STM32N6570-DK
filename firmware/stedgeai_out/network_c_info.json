@@ -2,30 +2,162 @@
   "buffers": [
     {
       "alignment": 1,
-      "batch": 8,
+      "batch": 4,
       "channel_first": false,
-      "channel_last": false,
+      "channel_last": true,
       "epochs": {
-        "end": 8,
+        "end": 11,
         "start": 0
       },
       "flags": "",
       "format": "STAI_FORMAT_S8",
       "id": 1,
       "intq": {
-        "axis": -1,
+        "axis": 1,
         "offsets": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0
         ],
         "scales": [
-          0.00501318183
+          0.024368735,
+          0.0123850247,
+          0.0139548164,
+          0.00826068,
+          0.00793839619,
+          0.00747680617,
+          0.037487261,
+          0.0197916813,
+          0.00918958802,
+          0.0103630619,
+          0.0111200931,
+          0.00858713,
+          0.00758431898,
+          0.0183017831,
+          0.0070011369,
+          0.0067718653
         ]
       },
       "is_param": true,
       "mpool_id": 1,
-      "name": "Conv2D_14_weights",
+      "name": "Conv2D_4_weights",
       "nbits": 8,
-      "offset_start": 16896,
+      "offset_start": 23600,
+      "qmn": {
+        "m": 7,
+        "n": 0,
+        "sign": 1
+      },
+      "shape": [
+        16,
+        4,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 64
+    },
+    {
+      "alignment": 1,
+      "batch": 8,
+      "channel_first": false,
+      "channel_last": false,
+      "epochs": {
+        "end": 11,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_S8",
+      "id": 2,
+      "intq": {
+        "axis": 1,
+        "offsets": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scales": [
+          0.00227766088,
+          0.00255556451,
+          0.00310158543,
+          0.00278613251,
+          0.00323995436,
+          0.00618630461,
+          0.0025508455,
+          0.0022742271,
+          0.00423383899,
+          0.00247773505,
+          0.00311039458,
+          0.0014877381,
+          0.00288977497,
+          0.00393929565,
+          0.00163953,
+          0.00214304868,
+          0.00280733244,
+          0.00201424165,
+          0.00416125869,
+          0.00161404407,
+          0.0017238002,
+          0.00286124158,
+          0.00177562039,
+          0.00325663202,
+          0.0018977857,
+          0.00379579444,
+          0.0034244766,
+          0.00173876493,
+          0.00182553392,
+          0.00368057704,
+          0.00265396922,
+          0.00258590118
+        ]
+      },
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_20_weights",
+      "nbits": 8,
+      "offset_start": 19472,
       "qmn": {
         "m": 7,
         "n": 0,
@@ -46,24 +178,118 @@
       "channel_first": false,
       "channel_last": false,
       "epochs": {
-        "end": 8,
+        "end": 11,
         "start": 0
       },
       "flags": "",
       "format": "STAI_FORMAT_S8",
-      "id": 2,
+      "id": 3,
       "intq": {
-        "axis": -1,
+        "axis": 1,
         "offsets": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0
         ],
         "scales": [
-          0.00330607034
+          0.00216841791,
+          0.00240483554,
+          0.00225934153,
+          0.00202665525,
+          0.00134454388,
+          0.00254512671,
+          0.00280128187,
+          0.00165874627,
+          0.001676457,
+          0.00176993362,
+          0.00187575875,
+          0.00182448584,
+          0.00199995539,
+          0.00131650106,
+          0.0013279441,
+          0.00128309277,
+          0.00240413868,
+          0.00205182144,
+          0.00156813255,
+          0.00217836536,
+          0.00248736795,
+          0.00142861274,
+          0.00227894704,
+          0.00177953055,
+          0.00159206428,
+          0.00215514912,
+          0.00190644071,
+          0.00230177701,
+          0.0021950372,
+          0.00181646354,
+          0.0016306648,
+          0.00326804188,
+          0.00223722518,
+          0.00247915834,
+          0.00192120695,
+          0.00253743865,
+          0.00208640704,
+          0.00194356043,
+          0.00244125095,
+          0.00277416571,
+          0.00145039381,
+          0.00191558688,
+          0.00172440277,
+          0.00236510113,
+          0.00133958785,
+          0.00181075849,
+          0.00128003233,
+          0.00169556565
         ]
       },
       "is_param": true,
       "mpool_id": 1,
-      "name": "Conv2D_20_weights",
+      "name": "Conv2D_29_weights",
       "nbits": 8,
       "offset_start": 9216,
       "qmn": {
@@ -86,24 +312,150 @@
       "channel_first": false,
       "channel_last": false,
       "epochs": {
-        "end": 8,
+        "end": 11,
         "start": 0
       },
       "flags": "",
       "format": "STAI_FORMAT_S8",
-      "id": 3,
+      "id": 4,
       "intq": {
-        "axis": -1,
+        "axis": 1,
         "offsets": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0
         ],
         "scales": [
-          0.00459533604
+          0.00405791216,
+          0.00529195461,
+          0.00541771529,
+          0.00483301422,
+          0.00413402263,
+          0.00339090382,
+          0.00307715847,
+          0.00393529097,
+          0.00496581336,
+          0.00585592957,
+          0.00482723955,
+          0.00353210745,
+          0.0032231349,
+          0.00344586442,
+          0.00470414525,
+          0.00430435,
+          0.00282690371,
+          0.00473117875,
+          0.00452494528,
+          0.00442958716,
+          0.00420448696,
+          0.00407413905,
+          0.0040697,
+          0.00429590885,
+          0.00480617,
+          0.00384738017,
+          0.00404527597,
+          0.0041417121,
+          0.00331994472,
+          0.004090345,
+          0.0053016874,
+          0.00398721453,
+          0.00352795864,
+          0.00462651392,
+          0.0032147076,
+          0.0048906249,
+          0.00382054294,
+          0.00350377359,
+          0.0038310017,
+          0.00495508453,
+          0.00506943138,
+          0.00417740084,
+          0.00314445561,
+          0.00562007679,
+          0.00497350283,
+          0.00443456741,
+          0.00468078116,
+          0.00385484425,
+          0.00518075423,
+          0.00421705749,
+          0.0046403911,
+          0.00501118833,
+          0.00569575373,
+          0.00487640593,
+          0.00547658792,
+          0.00428809971,
+          0.00442150608,
+          0.00411656266,
+          0.00375512615,
+          0.00495990179,
+          0.00503360899,
+          0.00492441142,
+          0.00521402387,
+          0.00460451888
         ]
       },
       "is_param": true,
       "mpool_id": 1,
-      "name": "Conv2D_26_weights",
+      "name": "Conv2D_38_weights",
       "nbits": 8,
       "offset_start": 0,
       "qmn": {
@@ -122,30 +474,92 @@
     },
     {
       "alignment": 1,
-      "batch": 64,
+      "batch": 80,
       "channel_first": false,
       "channel_last": true,
       "epochs": {
-        "end": 8,
+        "end": 11,
         "start": 0
       },
       "flags": "",
       "format": "STAI_FORMAT_S8",
-      "id": 4,
+      "id": 5,
       "intq": {
-        "axis": -1,
+        "axis": 1,
         "offsets": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0
         ],
         "scales": [
-          0.00224382221
+          0.00195464911,
+          0.00254000816,
+          0.00403061882,
+          0.00193687237,
+          0.00210975297,
+          0.00214795116,
+          0.00199177372,
+          0.00178309879,
+          0.00180728384,
+          0.00157693599,
+          0.00306021445,
+          0.00175686751,
+          0.00200546277,
+          0.00221863599,
+          0.00204655738,
+          0.00225239713,
+          0.00279378286,
+          0.0022524402,
+          0.00160829071,
+          0.00180114782,
+          0.00263106893,
+          0.00206684927,
+          0.00249581761,
+          0.00232759747,
+          0.00238860818,
+          0.00265029236,
+          0.00235399324,
+          0.00272538024,
+          0.00191029464,
+          0.00183318031,
+          0.00237255637,
+          0.00226122653
         ]
       },
       "is_param": true,
       "mpool_id": 1,
-      "name": "Gemm_35_weights_transposed_3",
+      "name": "Conv2D_47_weights",
       "nbits": 8,
-      "offset_start": 19456,
+      "offset_start": 16896,
       "qmn": {
         "m": 7,
         "n": 0,
@@ -153,12 +567,12 @@
       },
       "shape": [
         32,
-        64,
+        80,
         1,
         1
       ],
       "shape_map": [],
-      "size_bytes": 2052
+      "size_bytes": 2562
     },
     {
       "alignment": 1,
@@ -166,39 +580,73 @@
       "channel_first": false,
       "channel_last": true,
       "epochs": {
-        "end": 8,
+        "end": 11,
         "start": 0
       },
       "flags": "",
       "format": "STAI_FORMAT_S8",
-      "id": 5,
+      "id": 6,
       "intq": {
-        "axis": -1,
+        "axis": 1,
         "offsets": [
+          0,
+          0,
           0
         ],
         "scales": [
-          0.00299674436
+          0.00309174415,
+          0.00338149909,
+          0.00341437617
         ]
       },
       "is_param": true,
       "mpool_id": 1,
-      "name": "Gemm_38_weights_transposed_9",
+      "name": "Conv2D_50_weights",
       "nbits": 8,
-      "offset_start": 22320,
+      "offset_start": 23248,
       "qmn": {
         "m": 7,
         "n": 0,
         "sign": 1
       },
       "shape": [
-        2,
+        3,
         32,
         1,
         1
       ],
       "shape_map": [],
-      "size_bytes": 66
+      "size_bytes": 96
+    },
+    {
+      "alignment": 1,
+      "batch": 16,
+      "channel_first": false,
+      "channel_last": true,
+      "epochs": {
+        "end": 11,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_Q",
+      "id": 7,
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_4_off_bias_8",
+      "nbits": 32,
+      "offset_start": 23344,
+      "qmn": {
+        "m": 13,
+        "n": 18,
+        "sign": 1
+      },
+      "shape": [
+        16,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 64
     },
     {
       "alignment": 1,
@@ -206,20 +654,20 @@
       "channel_first": false,
       "channel_last": false,
       "epochs": {
-        "end": 8,
+        "end": 11,
         "start": 0
       },
       "flags": "",
       "format": "STAI_FORMAT_Q",
-      "id": 6,
+      "id": 8,
       "is_param": true,
       "mpool_id": 1,
-      "name": "Conv2D_8_off_bias_20",
+      "name": "Conv2D_11_off_bias_17",
       "nbits": 32,
-      "offset_start": 22400,
+      "offset_start": 23408,
       "qmn": {
-        "m": 12,
-        "n": 19,
+        "m": 13,
+        "n": 18,
         "sign": 1
       },
       "shape": [
@@ -236,26 +684,26 @@
       "channel_first": true,
       "channel_last": true,
       "epochs": {
-        "end": 8,
+        "end": 11,
         "start": 0
       },
       "flags": "",
       "format": "STAI_FORMAT_S8",
-      "id": 7,
+      "id": 9,
       "intq": {
         "axis": -1,
         "offsets": [
           0
         ],
         "scales": [
-          0.0377659574
+          0.0513104871
         ]
       },
       "is_param": true,
       "mpool_id": 1,
-      "name": "Conv2D_14_zero_off_23",
+      "name": "Conv2D_20_zero_off_20",
       "nbits": 8,
-      "offset_start": 22496,
+      "offset_start": 23808,
       "qmn": {
         "m": 7,
         "n": 0,
@@ -273,74 +721,7 @@
       "channel_first": false,
       "channel_last": false,
       "epochs": {
-        "end": 8,
-        "start": 0
-      },
-      "flags": "",
-      "format": "STAI_FORMAT_Q",
-      "id": 8,
-      "is_param": true,
-      "mpool_id": 1,
-      "name": "Conv2D_14_off_bias_29",
-      "nbits": 32,
-      "offset_start": 21968,
-      "qmn": {
-        "m": 12,
-        "n": 19,
-        "sign": 1
-      },
-      "shape": [
-        32,
-        1,
-        1
-      ],
-      "shape_map": [],
-      "size_bytes": 128
-    },
-    {
-      "alignment": 1,
-      "batch": 1,
-      "channel_first": true,
-      "channel_last": true,
-      "epochs": {
-        "end": 8,
-        "start": 0
-      },
-      "flags": "",
-      "format": "STAI_FORMAT_S8",
-      "id": 9,
-      "intq": {
-        "axis": -1,
-        "offsets": [
-          0
-        ],
-        "scales": [
-          0.0424970947
-        ]
-      },
-      "is_param": true,
-      "mpool_id": 1,
-      "name": "Conv2D_20_zero_off_32",
-      "nbits": 8,
-      "offset_start": 22512,
-      "qmn": {
-        "m": 7,
-        "n": 0,
-        "sign": 1
-      },
-      "shape": [
-        1
-      ],
-      "shape_map": [],
-      "size_bytes": 1
-    },
-    {
-      "alignment": 1,
-      "batch": 6,
-      "channel_first": false,
-      "channel_last": false,
-      "epochs": {
-        "end": 8,
+        "end": 11,
         "start": 0
       },
       "flags": "",
@@ -348,143 +729,9 @@
       "id": 10,
       "is_param": true,
       "mpool_id": 1,
-      "name": "Conv2D_20_off_bias_38",
+      "name": "Conv2D_20_off_bias_26",
       "nbits": 32,
-      "offset_start": 21776,
-      "qmn": {
-        "m": 13,
-        "n": 18,
-        "sign": 1
-      },
-      "shape": [
-        48,
-        1,
-        1
-      ],
-      "shape_map": [],
-      "size_bytes": 192
-    },
-    {
-      "alignment": 1,
-      "batch": 1,
-      "channel_first": true,
-      "channel_last": true,
-      "epochs": {
-        "end": 8,
-        "start": 0
-      },
-      "flags": "",
-      "format": "STAI_FORMAT_S8",
-      "id": 11,
-      "intq": {
-        "axis": -1,
-        "offsets": [
-          0
-        ],
-        "scales": [
-          0.0299799629
-        ]
-      },
-      "is_param": true,
-      "mpool_id": 1,
-      "name": "Conv2D_26_zero_off_41",
-      "nbits": 8,
-      "offset_start": 22528,
-      "qmn": {
-        "m": 7,
-        "n": 0,
-        "sign": 1
-      },
-      "shape": [
-        1
-      ],
-      "shape_map": [],
-      "size_bytes": 1
-    },
-    {
-      "alignment": 1,
-      "batch": 8,
-      "channel_first": false,
-      "channel_last": false,
-      "epochs": {
-        "end": 8,
-        "start": 0
-      },
-      "flags": "",
-      "format": "STAI_FORMAT_Q",
-      "id": 12,
-      "is_param": true,
-      "mpool_id": 1,
-      "name": "Conv2D_26_off_bias_47",
-      "nbits": 32,
-      "offset_start": 21520,
-      "qmn": {
-        "m": 12,
-        "n": 19,
-        "sign": 1
-      },
-      "shape": [
-        64,
-        1,
-        1
-      ],
-      "shape_map": [],
-      "size_bytes": 256
-    },
-    {
-      "alignment": 1,
-      "batch": 1,
-      "channel_first": true,
-      "channel_last": true,
-      "epochs": {
-        "end": 8,
-        "start": 0
-      },
-      "flags": "",
-      "format": "STAI_FORMAT_S8",
-      "id": 13,
-      "intq": {
-        "axis": -1,
-        "offsets": [
-          0
-        ],
-        "scales": [
-          0.0368735902
-        ]
-      },
-      "is_param": true,
-      "mpool_id": 1,
-      "name": "Gemm_35_conv_4_zero_off_50",
-      "nbits": 8,
-      "offset_start": 22544,
-      "qmn": {
-        "m": 7,
-        "n": 0,
-        "sign": 1
-      },
-      "shape": [
-        1
-      ],
-      "shape_map": [],
-      "size_bytes": 1
-    },
-    {
-      "alignment": 1,
-      "batch": 16,
-      "channel_first": false,
-      "channel_last": false,
-      "epochs": {
-        "end": 8,
-        "start": 0
-      },
-      "flags": "",
-      "format": "STAI_FORMAT_Q",
-      "id": 14,
-      "is_param": true,
-      "mpool_id": 1,
-      "name": "Gemm_35_conv_4_off_bias_56",
-      "nbits": 32,
-      "offset_start": 22096,
+      "offset_start": 22768,
       "qmn": {
         "m": 14,
         "n": 17,
@@ -504,26 +751,26 @@
       "channel_first": true,
       "channel_last": true,
       "epochs": {
-        "end": 8,
+        "end": 11,
         "start": 0
       },
       "flags": "",
       "format": "STAI_FORMAT_S8",
-      "id": 15,
+      "id": 11,
       "intq": {
         "axis": -1,
         "offsets": [
           0
         ],
         "scales": [
-          0.0152503625
+          0.0453843549
         ]
       },
       "is_param": true,
       "mpool_id": 1,
-      "name": "Gemm_38_conv_10_zero_off_59",
+      "name": "Conv2D_29_zero_off_29",
       "nbits": 8,
-      "offset_start": 22560,
+      "offset_start": 23824,
       "qmn": {
         "m": 7,
         "n": 0,
@@ -537,33 +784,33 @@
     },
     {
       "alignment": 1,
-      "batch": 2,
+      "batch": 6,
       "channel_first": false,
-      "channel_last": true,
+      "channel_last": false,
       "epochs": {
-        "end": 8,
+        "end": 11,
         "start": 0
       },
       "flags": "",
       "format": "STAI_FORMAT_Q",
-      "id": 16,
+      "id": 12,
       "is_param": true,
       "mpool_id": 1,
-      "name": "Gemm_38_conv_10_off_bias_65",
+      "name": "Conv2D_29_off_bias_35",
       "nbits": 32,
-      "offset_start": 22480,
+      "offset_start": 22576,
       "qmn": {
-        "m": 10,
-        "n": 21,
+        "m": 14,
+        "n": 17,
         "sign": 1
       },
       "shape": [
-        2,
+        48,
         1,
         1
       ],
       "shape_map": [],
-      "size_bytes": 8
+      "size_bytes": 192
     },
     {
       "alignment": 1,
@@ -571,7 +818,141 @@
       "channel_first": true,
       "channel_last": true,
       "epochs": {
-        "end": 8,
+        "end": 11,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_S8",
+      "id": 13,
+      "intq": {
+        "axis": -1,
+        "offsets": [
+          0
+        ],
+        "scales": [
+          0.0291509293
+        ]
+      },
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_38_zero_off_38",
+      "nbits": 8,
+      "offset_start": 23840,
+      "qmn": {
+        "m": 7,
+        "n": 0,
+        "sign": 1
+      },
+      "shape": [
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 1
+    },
+    {
+      "alignment": 1,
+      "batch": 8,
+      "channel_first": false,
+      "channel_last": false,
+      "epochs": {
+        "end": 11,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_Q",
+      "id": 14,
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_38_off_bias_44",
+      "nbits": 32,
+      "offset_start": 22320,
+      "qmn": {
+        "m": 12,
+        "n": 19,
+        "sign": 1
+      },
+      "shape": [
+        64,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 256
+    },
+    {
+      "alignment": 1,
+      "batch": 1,
+      "channel_first": true,
+      "channel_last": true,
+      "epochs": {
+        "end": 11,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_S8",
+      "id": 15,
+      "intq": {
+        "axis": -1,
+        "offsets": [
+          0
+        ],
+        "scales": [
+          0.0435750298
+        ]
+      },
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_47_zero_off_47",
+      "nbits": 8,
+      "offset_start": 23856,
+      "qmn": {
+        "m": 7,
+        "n": 0,
+        "sign": 1
+      },
+      "shape": [
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 1
+    },
+    {
+      "alignment": 1,
+      "batch": 16,
+      "channel_first": false,
+      "channel_last": false,
+      "epochs": {
+        "end": 11,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_Q",
+      "id": 16,
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_47_off_bias_53",
+      "nbits": 32,
+      "offset_start": 22896,
+      "qmn": {
+        "m": 14,
+        "n": 17,
+        "sign": 1
+      },
+      "shape": [
+        32,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 128
+    },
+    {
+      "alignment": 1,
+      "batch": 1,
+      "channel_first": true,
+      "channel_last": true,
+      "epochs": {
+        "end": 11,
         "start": 0
       },
       "flags": "",
@@ -583,107 +964,194 @@
           0
         ],
         "scales": [
-          0.0357070379
+          0.0263157617
         ]
       },
       "is_param": true,
       "mpool_id": 1,
-      "name": "Conv2D_8_weights_submask_0_0_0_0_16_1_1_6_67",
+      "name": "Conv2D_50_zero_off_56",
       "nbits": 8,
-      "offset_start": 22224,
+      "offset_start": 23872,
       "qmn": {
         "m": 7,
         "n": 0,
         "sign": 1
       },
       "shape": [
-        16,
-        1,
-        1,
-        6
+        1
       ],
       "shape_map": [],
-      "size_bytes": 96
+      "size_bytes": 1
     },
     {
       "alignment": 1,
-      "batch": 1,
-      "channel_first": true,
+      "batch": 3,
+      "channel_first": false,
       "channel_last": true,
       "epochs": {
-        "end": 8,
+        "end": 11,
         "start": 0
       },
       "flags": "",
-      "format": "STAI_FORMAT_S8",
+      "format": "STAI_FORMAT_Q",
       "id": 18,
-      "intq": {
-        "axis": -1,
-        "offsets": [
-          0
-        ],
-        "scales": [
-          0.0357070379
-        ]
-      },
       "is_param": true,
       "mpool_id": 1,
-      "name": "Conv2D_8_weights_submask_0_0_0_6_16_1_1_1_68",
-      "nbits": 8,
-      "offset_start": 22464,
+      "name": "Conv2D_50_off_bias_62",
+      "nbits": 32,
+      "offset_start": 23776,
       "qmn": {
-        "m": 7,
-        "n": 0,
+        "m": 9,
+        "n": 22,
         "sign": 1
       },
       "shape": [
-        16,
-        1,
+        3,
         1,
         1
       ],
       "shape_map": [],
-      "size_bytes": 16
+      "size_bytes": 12
     },
     {
       "alignment": 1,
-      "batch": 1,
-      "channel_first": true,
+      "batch": 3,
+      "channel_first": false,
       "channel_last": true,
       "epochs": {
-        "end": 1,
+        "end": 11,
         "start": 0
       },
       "flags": "",
       "format": "STAI_FORMAT_S8",
       "id": 19,
       "intq": {
-        "axis": -1,
+        "axis": 1,
         "offsets": [
-          -19
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "scales": [
-          0.046061296
+          0.00267899735,
+          0.00277713756,
+          0.00831129868,
+          0.00258082338,
+          0.00290586287,
+          0.000945030828,
+          0.00268009189,
+          0.00220197905,
+          0.00474688876,
+          0.00384190865,
+          0.00396117195,
+          0.0031604215,
+          0.00490925601,
+          0.00236467086,
+          0.00366175896,
+          0.00294406526
         ]
       },
-      "is_param": false,
-      "mpool_id": 2,
-      "name": "Input_4_out_0",
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_11_weights_submask_0_0_0_0_16_3_1_6_63",
       "nbits": 8,
-      "offset_start": 0,
+      "offset_start": 22032,
       "qmn": {
         "m": 7,
         "n": 0,
         "sign": 1
       },
       "shape": [
+        16,
+        3,
         1,
-        1,
-        1,
-        256
+        6
       ],
       "shape_map": [],
-      "size_bytes": 256
+      "size_bytes": 288
+    },
+    {
+      "alignment": 1,
+      "batch": 3,
+      "channel_first": false,
+      "channel_last": true,
+      "epochs": {
+        "end": 11,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_S8",
+      "id": 20,
+      "intq": {
+        "axis": 1,
+        "offsets": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scales": [
+          0.00267899735,
+          0.00277713756,
+          0.00831129868,
+          0.00258082338,
+          0.00290586287,
+          0.000945030828,
+          0.00268009189,
+          0.00220197905,
+          0.00474688876,
+          0.00384190865,
+          0.00396117195,
+          0.0031604215,
+          0.00490925601,
+          0.00236467086,
+          0.00366175896,
+          0.00294406526
+        ]
+      },
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_11_weights_submask_0_0_0_6_16_3_1_1_64",
+      "nbits": 8,
+      "offset_start": 23664,
+      "qmn": {
+        "m": 7,
+        "n": 0,
+        "sign": 1
+      },
+      "shape": [
+        16,
+        3,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 48
     },
     {
       "alignment": 1,
@@ -691,26 +1159,17 @@
       "channel_first": true,
       "channel_last": true,
       "epochs": {
-        "end": 8,
-        "start": 7
+        "end": 11,
+        "start": 0
       },
       "flags": "",
-      "format": "STAI_FORMAT_S8",
-      "id": 20,
-      "intq": {
-        "axis": -1,
-        "offsets": [
-          -13
-        ],
-        "scales": [
-          0.0395691395
-        ]
-      },
-      "is_param": false,
-      "mpool_id": 2,
-      "name": "Quantize_39_out_0",
+      "format": "STAI_FORMAT_Q",
+      "id": 21,
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "RequantizeLinear_inserted_id170_172_requantize_zero",
       "nbits": 8,
-      "offset_start": 0,
+      "offset_start": 23888,
       "qmn": {
         "m": 7,
         "n": 0,
@@ -718,41 +1177,12 @@
       },
       "shape": [
         1,
-        2
+        1,
+        1,
+        1
       ],
       "shape_map": [],
-      "size_bytes": 2
-    },
-    {
-      "alignment": 1,
-      "batch": 4,
-      "channel_first": false,
-      "channel_last": false,
-      "epochs": {
-        "end": 2,
-        "start": 1
-      },
-      "flags": "",
-      "format": "STAI_FORMAT_Q",
-      "id": 21,
-      "is_param": false,
-      "mpool_id": 2,
-      "name": "____151",
-      "nbits": 16,
-      "offset_start": 256,
-      "qmn": {
-        "m": 15,
-        "n": 0,
-        "sign": 1
-      },
-      "shape": [
-        1,
-        16,
-        1,
-        256
-      ],
-      "shape_map": [],
-      "size_bytes": 8192
+      "size_bytes": 1
     },
     {
       "alignment": 1,
@@ -760,30 +1190,407 @@
       "channel_first": false,
       "channel_last": true,
       "epochs": {
-        "end": 2,
-        "start": 1
+        "end": 11,
+        "start": 0
       },
       "flags": "",
       "format": "STAI_FORMAT_Q",
       "id": 22,
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_4_off_bias_6_A_16_174",
+      "nbits": 16,
+      "offset_start": 23712,
+      "qmn": {
+        "m": -3,
+        "n": 18,
+        "sign": 1
+      },
+      "shape": [
+        16,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 32
+    },
+    {
+      "alignment": 1,
+      "batch": 16,
+      "channel_first": false,
+      "channel_last": true,
+      "epochs": {
+        "end": 11,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_Q",
+      "id": 23,
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_11_off_bias_15_A_16_176",
+      "nbits": 16,
+      "offset_start": 23744,
+      "qmn": {
+        "m": -3,
+        "n": 18,
+        "sign": 1
+      },
+      "shape": [
+        16,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 32
+    },
+    {
+      "alignment": 1,
+      "batch": 32,
+      "channel_first": false,
+      "channel_last": true,
+      "epochs": {
+        "end": 11,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_Q",
+      "id": 24,
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_20_off_bias_24_A_16_178",
+      "nbits": 16,
+      "offset_start": 23472,
+      "qmn": {
+        "m": -2,
+        "n": 17,
+        "sign": 1
+      },
+      "shape": [
+        32,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 64
+    },
+    {
+      "alignment": 1,
+      "batch": 48,
+      "channel_first": false,
+      "channel_last": true,
+      "epochs": {
+        "end": 11,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_Q",
+      "id": 25,
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_29_off_bias_33_A_16_180",
+      "nbits": 16,
+      "offset_start": 23152,
+      "qmn": {
+        "m": -2,
+        "n": 17,
+        "sign": 1
+      },
+      "shape": [
+        48,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 96
+    },
+    {
+      "alignment": 1,
+      "batch": 64,
+      "channel_first": false,
+      "channel_last": true,
+      "epochs": {
+        "end": 11,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_Q",
+      "id": 26,
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_38_off_bias_42_A_16_182",
+      "nbits": 16,
+      "offset_start": 23024,
+      "qmn": {
+        "m": -4,
+        "n": 19,
+        "sign": 1
+      },
+      "shape": [
+        64,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 128
+    },
+    {
+      "alignment": 1,
+      "batch": 32,
+      "channel_first": false,
+      "channel_last": true,
+      "epochs": {
+        "end": 11,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_Q",
+      "id": 27,
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_47_off_bias_51_A_16_184",
+      "nbits": 16,
+      "offset_start": 23536,
+      "qmn": {
+        "m": -2,
+        "n": 17,
+        "sign": 1
+      },
+      "shape": [
+        32,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 64
+    },
+    {
+      "alignment": 1,
+      "batch": 3,
+      "channel_first": false,
+      "channel_last": true,
+      "epochs": {
+        "end": 11,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_Q",
+      "id": 28,
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "Conv2D_50_off_bias_60_A_16_186",
+      "nbits": 16,
+      "offset_start": 23792,
+      "qmn": {
+        "m": -7,
+        "n": 22,
+        "sign": 1
+      },
+      "shape": [
+        3,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 6
+    },
+    {
+      "alignment": 1,
+      "batch": 1,
+      "channel_first": true,
+      "channel_last": false,
+      "epochs": {
+        "end": 1,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_S8",
+      "id": 29,
+      "intq": {
+        "axis": -1,
+        "offsets": [
+          -23
+        ],
+        "scales": [
+          0.0448637865
+        ]
+      },
       "is_param": false,
       "mpool_id": 2,
-      "name": "____152",
-      "nbits": 16,
-      "offset_start": 8448,
+      "name": "Input_7_out_0",
+      "nbits": 8,
+      "offset_start": 0,
       "qmn": {
-        "m": 15,
+        "m": 7,
         "n": 0,
         "sign": 1
       },
       "shape": [
         1,
-        16,
+        3,
         1,
         256
       ],
       "shape_map": [],
-      "size_bytes": 8192
+      "size_bytes": 768
+    },
+    {
+      "alignment": 1,
+      "batch": 1,
+      "channel_first": true,
+      "channel_last": false,
+      "epochs": {
+        "end": 2,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_S8",
+      "id": 30,
+      "intq": {
+        "axis": -1,
+        "offsets": [
+          -55
+        ],
+        "scales": [
+          0.0311202835
+        ]
+      },
+      "is_param": false,
+      "mpool_id": 2,
+      "name": "Input_0_out_0",
+      "nbits": 8,
+      "offset_start": 768,
+      "qmn": {
+        "m": 7,
+        "n": 0,
+        "sign": 1
+      },
+      "shape": [
+        1,
+        4,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 4
+    },
+    {
+      "alignment": 1,
+      "batch": 1,
+      "channel_first": true,
+      "channel_last": true,
+      "epochs": {
+        "end": 11,
+        "start": 10
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_S8",
+      "id": 31,
+      "intq": {
+        "axis": -1,
+        "offsets": [
+          -20
+        ],
+        "scales": [
+          0.076772958
+        ]
+      },
+      "is_param": false,
+      "mpool_id": 2,
+      "name": "Quantize_54_out_0",
+      "nbits": 8,
+      "offset_start": 0,
+      "qmn": {
+        "m": 7,
+        "n": 0,
+        "sign": 1
+      },
+      "shape": [
+        1,
+        3
+      ],
+      "shape_map": [],
+      "size_bytes": 3
+    },
+    {
+      "alignment": 1,
+      "batch": 3,
+      "channel_first": false,
+      "channel_last": true,
+      "epochs": {
+        "end": 2,
+        "start": 1
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_S8",
+      "id": 32,
+      "intq": {
+        "axis": -1,
+        "offsets": [
+          -23
+        ],
+        "scales": [
+          0.0448637865
+        ]
+      },
+      "is_param": false,
+      "mpool_id": 2,
+      "name": "Input_7_out_0_inserted_out164",
+      "nbits": 8,
+      "offset_start": 17168,
+      "qmn": {
+        "m": 7,
+        "n": 0,
+        "sign": 1
+      },
+      "shape": [
+        1,
+        3,
+        1,
+        256
+      ],
+      "shape_map": [],
+      "size_bytes": 768
+    },
+    {
+      "alignment": 1,
+      "batch": 4,
+      "channel_first": false,
+      "channel_last": true,
+      "epochs": {
+        "end": 2,
+        "start": 0
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_S8",
+      "id": 33,
+      "intq": {
+        "axis": -1,
+        "offsets": [
+          -55
+        ],
+        "scales": [
+          0.0311202835
+        ]
+      },
+      "is_param": false,
+      "mpool_id": 2,
+      "name": "Input_0_out_0_inserted_out160",
+      "nbits": 8,
+      "offset_start": 768,
+      "qmn": {
+        "m": 7,
+        "n": 0,
+        "sign": 1
+      },
+      "shape": [
+        1,
+        4,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 4
     },
     {
       "alignment": 1,
@@ -795,22 +1602,124 @@
         "start": 2
       },
       "flags": "",
+      "format": "STAI_FORMAT_Q",
+      "id": 34,
+      "is_param": false,
+      "mpool_id": 2,
+      "name": "____197",
+      "nbits": 16,
+      "offset_start": 8976,
+      "qmn": {
+        "m": 19,
+        "n": -4,
+        "sign": 1
+      },
+      "shape": [
+        1,
+        16,
+        1,
+        256
+      ],
+      "shape_map": [],
+      "size_bytes": 8192
+    },
+    {
+      "alignment": 1,
+      "batch": 4,
+      "channel_first": false,
+      "channel_last": false,
+      "epochs": {
+        "end": 3,
+        "start": 2
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_Q",
+      "id": 35,
+      "is_param": false,
+      "mpool_id": 2,
+      "name": "____196",
+      "nbits": 16,
+      "offset_start": 784,
+      "qmn": {
+        "m": 19,
+        "n": -4,
+        "sign": 1
+      },
+      "shape": [
+        1,
+        16,
+        1,
+        256
+      ],
+      "shape_map": [],
+      "size_bytes": 8192
+    },
+    {
+      "alignment": 1,
+      "batch": 80,
+      "channel_first": false,
+      "channel_last": false,
+      "epochs": {
+        "end": 8,
+        "start": 7
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_S8",
+      "id": 36,
+      "intq": {
+        "axis": -1,
+        "offsets": [
+          -128
+        ],
+        "scales": [
+          0.0435750298
+        ]
+      },
+      "is_param": false,
+      "mpool_id": 2,
+      "name": "Conv2D_4_off_bias_out_7",
+      "nbits": 8,
+      "offset_start": 19280,
+      "qmn": {
+        "m": 7,
+        "n": 0,
+        "sign": 1
+      },
+      "shape": [
+        1,
+        16,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 16
+    },
+    {
+      "alignment": 1,
+      "batch": 16,
+      "channel_first": false,
+      "channel_last": true,
+      "epochs": {
+        "end": 4,
+        "start": 3
+      },
+      "flags": "",
       "format": "STAI_FORMAT_U8",
-      "id": 23,
+      "id": 37,
       "intq": {
         "axis": -1,
         "offsets": [
           0
         ],
         "scales": [
-          0.0377659574
+          0.0513104871
         ]
       },
       "is_param": false,
       "mpool_id": 2,
-      "name": "Conv2D_14_zero_off_out_22",
+      "name": "Conv2D_20_zero_off_out_19",
       "nbits": 8,
-      "offset_start": 16640,
+      "offset_start": 17168,
       "qmn": {
         "m": 8,
         "n": 0,
@@ -831,24 +1740,24 @@
       "channel_first": false,
       "channel_last": true,
       "epochs": {
-        "end": 4,
-        "start": 3
+        "end": 5,
+        "start": 4
       },
       "flags": "",
       "format": "STAI_FORMAT_U8",
-      "id": 24,
+      "id": 38,
       "intq": {
         "axis": -1,
         "offsets": [
           0
         ],
         "scales": [
-          0.0424970947
+          0.0453843549
         ]
       },
       "is_param": false,
       "mpool_id": 2,
-      "name": "Conv2D_20_zero_off_out_31",
+      "name": "Conv2D_29_zero_off_out_28",
       "nbits": 8,
       "offset_start": 0,
       "qmn": {
@@ -871,20 +1780,20 @@
       "channel_first": false,
       "channel_last": false,
       "epochs": {
-        "end": 5,
-        "start": 4
+        "end": 6,
+        "start": 5
       },
       "flags": "",
       "format": "STAI_FORMAT_Q",
-      "id": 25,
+      "id": 39,
       "is_param": false,
       "mpool_id": 2,
-      "name": "Conv2D_20_out_0_cp_in_6",
+      "name": "Conv2D_29_out_0_cp_in_6",
       "nbits": 16,
       "offset_start": 3584,
       "qmn": {
-        "m": 19,
-        "n": -4,
+        "m": 20,
+        "n": -5,
         "sign": 1
       },
       "shape": [
@@ -902,24 +1811,24 @@
       "channel_first": false,
       "channel_last": true,
       "epochs": {
-        "end": 5,
-        "start": 4
+        "end": 6,
+        "start": 5
       },
       "flags": "",
       "format": "STAI_FORMAT_U8",
-      "id": 26,
+      "id": 40,
       "intq": {
         "axis": -1,
         "offsets": [
           0
         ],
         "scales": [
-          0.0299799629
+          0.0291509293
         ]
       },
       "is_param": false,
       "mpool_id": 2,
-      "name": "Conv2D_26_zero_off_out_40",
+      "name": "Conv2D_38_zero_off_out_37",
       "nbits": 8,
       "offset_start": 2048,
       "qmn": {
@@ -942,15 +1851,15 @@
       "channel_first": false,
       "channel_last": false,
       "epochs": {
-        "end": 6,
-        "start": 5
+        "end": 7,
+        "start": 6
       },
       "flags": "",
       "format": "STAI_FORMAT_Q",
-      "id": 27,
+      "id": 41,
       "is_param": false,
       "mpool_id": 2,
-      "name": "Conv2D_26_out_0",
+      "name": "Conv2D_38_out_0",
       "nbits": 16,
       "offset_start": 0,
       "qmn": {
@@ -969,34 +1878,34 @@
     },
     {
       "alignment": 1,
-      "batch": 64,
+      "batch": 80,
       "channel_first": false,
-      "channel_last": true,
+      "channel_last": false,
       "epochs": {
-        "end": 6,
-        "start": 5
+        "end": 8,
+        "start": 7
       },
       "flags": "",
-      "format": "STAI_FORMAT_U8",
-      "id": 28,
+      "format": "STAI_FORMAT_S8",
+      "id": 42,
       "intq": {
         "axis": -1,
         "offsets": [
-          0
+          -128
         ],
         "scales": [
-          0.0368735902
+          0.0435750298
         ]
       },
       "is_param": false,
       "mpool_id": 2,
-      "name": "Gemm_35_conv_4_zero_off_out_49",
+      "name": "AveragePool_41_out_0_inserted_out170",
       "nbits": 8,
-      "offset_start": 512,
+      "offset_start": 19216,
       "qmn": {
-        "m": 8,
+        "m": 7,
         "n": 0,
-        "sign": 0
+        "sign": 1
       },
       "shape": [
         1,
@@ -1009,30 +1918,110 @@
     },
     {
       "alignment": 1,
-      "batch": 32,
+      "batch": 80,
       "channel_first": false,
       "channel_last": true,
       "epochs": {
-        "end": 7,
-        "start": 6
+        "end": 8,
+        "start": 7
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_S8",
+      "id": 43,
+      "intq": {
+        "axis": -1,
+        "offsets": [
+          -128
+        ],
+        "scales": [
+          0.0435750298
+        ]
+      },
+      "is_param": false,
+      "mpool_id": 2,
+      "name": "Concat_44_out_0",
+      "nbits": 8,
+      "offset_start": 19216,
+      "qmn": {
+        "m": 7,
+        "n": 0,
+        "sign": 1
+      },
+      "shape": [
+        1,
+        80,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 80
+    },
+    {
+      "alignment": 1,
+      "batch": 80,
+      "channel_first": false,
+      "channel_last": true,
+      "epochs": {
+        "end": 9,
+        "start": 8
       },
       "flags": "",
       "format": "STAI_FORMAT_U8",
-      "id": 29,
+      "id": 44,
       "intq": {
         "axis": -1,
         "offsets": [
           0
         ],
         "scales": [
-          0.0152503625
+          0.0435750298
         ]
       },
       "is_param": false,
       "mpool_id": 2,
-      "name": "Gemm_38_conv_10_zero_off_out_58",
+      "name": "Conv2D_47_zero_off_out_46",
       "nbits": 8,
-      "offset_start": 576,
+      "offset_start": 0,
+      "qmn": {
+        "m": 8,
+        "n": 0,
+        "sign": 0
+      },
+      "shape": [
+        1,
+        80,
+        1,
+        1
+      ],
+      "shape_map": [],
+      "size_bytes": 80
+    },
+    {
+      "alignment": 1,
+      "batch": 32,
+      "channel_first": false,
+      "channel_last": true,
+      "epochs": {
+        "end": 10,
+        "start": 9
+      },
+      "flags": "",
+      "format": "STAI_FORMAT_U8",
+      "id": 45,
+      "intq": {
+        "axis": -1,
+        "offsets": [
+          0
+        ],
+        "scales": [
+          0.0263157617
+        ]
+      },
+      "is_param": false,
+      "mpool_id": 2,
+      "name": "Conv2D_50_zero_off_out_55",
+      "nbits": 8,
+      "offset_start": 80,
       "qmn": {
         "m": 8,
         "n": 0,
@@ -1049,28 +2038,28 @@
     },
     {
       "alignment": 1,
-      "batch": 2,
+      "batch": 3,
       "channel_first": false,
       "channel_last": true,
       "epochs": {
-        "end": 8,
-        "start": 7
+        "end": 11,
+        "start": 10
       },
       "flags": "",
       "format": "STAI_FORMAT_S8",
-      "id": 30,
+      "id": 46,
       "intq": {
         "axis": -1,
         "offsets": [
-          -13
+          -20
         ],
         "scales": [
-          0.0395691395
+          0.076772958
         ]
       },
       "is_param": false,
       "mpool_id": 2,
-      "name": "Gemm_38_conv_10_off_bias_out_64",
+      "name": "Conv2D_50_off_bias_out_61",
       "nbits": 8,
       "offset_start": 0,
       "qmn": {
@@ -1080,18 +2069,18 @@
       },
       "shape": [
         1,
-        2,
+        3,
         1,
         1
       ],
       "shape_map": [],
-      "size_bytes": 2
+      "size_bytes": 3
     }
   ],
   "ec_blobs_info": [],
   "environment": {
     "generated_model": {
-      "generated_time": "2026-12-16T22:37:50+0530",
+      "generated_time": "2026-12-18T20:20:34+0530",
       "model_files": [
         {
           "name": "network.c",
@@ -1139,7 +2128,7 @@
       "size": 0,
       "type": ""
     },
-    "network_signature": "0x266b9ce53efa79e2",
+    "network_signature": "0x168c927686826b6a",
     "target": "",
     "test_name": "",
     "tools": [
@@ -1151,12 +2140,12 @@
           "model_files": [
             {
               "name": "ecg_cnn_int8_qdq.onnx",
-              "signature": "0x357b8e0ca97b967939bea9e3cd5196aa"
+              "signature": "0xeccb49ca773932daf29eb1fcbc469daa"
             }
           ],
-          "n_params": 21874,
+          "n_params": 22723,
           "name": "ecg_cnn_int8_qdq",
-          "size": 87496,
+          "size": 90892,
           "type": "onnx"
         },
         "name": "ST.EdgeAI.Core",
@@ -1166,11 +2155,11 @@
         "arguments": " -i /home/acernitro/X3D/ACDMICS/MCES/proj/firmware/stedgeai_out/ecg_cnn_int8_qdq_OE_3_4_0.onnx --json-quant-file /home/acernitro/X3D/ACDMICS/MCES/proj/firmware/stedgeai_out/ecg_cnn_int8_qdq_OE_3_4_0_Q.json -g network.c --load-mdesc /opt/ST/STEdgeAI/4.1/Utilities/configs/stm32n6.mdesc --load-mpool /opt/ST/STEdgeAI/4.1/Utilities/scripts/N6_scripts/my_mpools/stm32n6__noextmem.mpool --load-cdesc /opt/ST/STEdgeAI/4.1/Utilities/configs/cortex-m55.cdesc --save-mpool-file /tmp/stedgeai_ws/neural_art__network/stm32n6__noextmem.mpool --out-dir-prefix /tmp/stedgeai_ws/neural_art__network/ --network-name network --optimization 3 --all-buffers-info --cache-maintenance --Oauto-sched --native-float --enable-virtual-mem-pools --Omax-ca-pipe 4 --Ocache-opt --Os --output-info-file c_info.json --generate-stai",
         "environment": [],
         "input_model": {
-          "generated_time": "2026-12-16T22:37:50+0530",
+          "generated_time": "2026-12-18T20:20:34+0530",
           "model_files": [
             {
               "name": "ecg_cnn_int8_qdq_OE_3_4_0.onnx",
-              "signature": "0x7ca11590e0e845e0586322c6e7514b42"
+              "signature": "0x26143de0e3bb7065c83572e7c6fee2f0"
             }
           ],
           "n_params": 0,
@@ -1191,7 +2180,7 @@
           "buffer": 0,
           "edge_kind": "EDGE_FLOW",
           "end": {
-            "node_id": 21,
+            "node_id": 32,
             "port": 0
           },
           "id": 1,
@@ -1206,13 +2195,13 @@
           "buffer": 0,
           "edge_kind": "EDGE_FLOW",
           "end": {
-            "node_id": 24,
+            "node_id": 35,
             "port": 0
           },
           "id": 2,
           "name": "epoch_dep_1_2",
           "start": {
-            "node_id": 21,
+            "node_id": 32,
             "port": 0
           }
         },
@@ -1221,13 +2210,13 @@
           "buffer": 0,
           "edge_kind": "EDGE_FLOW",
           "end": {
-            "node_id": 29,
+            "node_id": 40,
             "port": 0
           },
           "id": 3,
           "name": "epoch_dep_2_3",
           "start": {
-            "node_id": 24,
+            "node_id": 35,
             "port": 0
           }
         },
@@ -1236,13 +2225,13 @@
           "buffer": 0,
           "edge_kind": "EDGE_FLOW",
           "end": {
-            "node_id": 35,
+            "node_id": 45,
             "port": 0
           },
           "id": 4,
           "name": "epoch_dep_3_4",
           "start": {
-            "node_id": 29,
+            "node_id": 40,
             "port": 0
           }
         },
@@ -1251,13 +2240,13 @@
           "buffer": 0,
           "edge_kind": "EDGE_FLOW",
           "end": {
-            "node_id": 41,
+            "node_id": 51,
             "port": 0
           },
           "id": 5,
           "name": "epoch_dep_4_5",
           "start": {
-            "node_id": 35,
+            "node_id": 45,
             "port": 0
           }
         },
@@ -1266,13 +2255,13 @@
           "buffer": 0,
           "edge_kind": "EDGE_FLOW",
           "end": {
-            "node_id": 46,
+            "node_id": 57,
             "port": 0
           },
           "id": 6,
           "name": "epoch_dep_5_6",
           "start": {
-            "node_id": 41,
+            "node_id": 51,
             "port": 0
           }
         },
@@ -1281,13 +2270,13 @@
           "buffer": 0,
           "edge_kind": "EDGE_FLOW",
           "end": {
-            "node_id": 50,
+            "node_id": 62,
             "port": 0
           },
           "id": 7,
           "name": "epoch_dep_6_7",
           "start": {
-            "node_id": 46,
+            "node_id": 57,
             "port": 0
           }
         },
@@ -1296,148 +2285,58 @@
           "buffer": 0,
           "edge_kind": "EDGE_FLOW",
           "end": {
-            "node_id": 54,
+            "node_id": 64,
             "port": 0
           },
           "id": 8,
           "name": "epoch_dep_7_8",
           "start": {
-            "node_id": 50,
+            "node_id": 62,
             "port": 0
           }
         },
         {
           "attributes": {},
-          "buffer": 17,
-          "edge_kind": "EDGE_MEMORY",
+          "buffer": 0,
+          "edge_kind": "EDGE_FLOW",
           "end": {
-            "node_id": 22,
+            "node_id": 66,
             "port": 0
           },
           "id": 9,
-          "name": "Conv2D_8_weights_submask_0_0_0_0_16_1_1_6_67_FLOAT__16_1_1_6__",
+          "name": "epoch_dep_8_9",
           "start": {
-            "node_id": 7,
+            "node_id": 64,
             "port": 0
           }
         },
         {
           "attributes": {},
-          "buffer": 18,
-          "edge_kind": "EDGE_MEMORY",
+          "buffer": 0,
+          "edge_kind": "EDGE_FLOW",
           "end": {
-            "node_id": 23,
+            "node_id": 70,
             "port": 0
           },
           "id": 10,
-          "name": "Conv2D_8_weights_submask_0_0_0_6_16_1_1_1_68_FLOAT__16_1_1_1__",
+          "name": "epoch_dep_9_10",
           "start": {
-            "node_id": 20,
+            "node_id": 66,
             "port": 0
           }
         },
         {
           "attributes": {},
-          "buffer": 21,
-          "edge_kind": "EDGE_MEMORY",
+          "buffer": 0,
+          "edge_kind": "EDGE_FLOW",
           "end": {
-            "node_id": 25,
+            "node_id": 74,
             "port": 0
           },
           "id": 11,
-          "name": "____151_FLOAT__1_16_1_256__",
+          "name": "epoch_dep_10_11",
           "start": {
-            "node_id": 22,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 22,
-          "edge_kind": "EDGE_MEMORY",
-          "end": {
-            "node_id": 25,
-            "port": 0
-          },
-          "id": 12,
-          "name": "____152_FLOAT__1_16_1_256__",
-          "start": {
-            "node_id": 23,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 6,
-          "edge_kind": "EDGE_MEMORY",
-          "end": {
-            "node_id": 26,
-            "port": 0
-          },
-          "id": 13,
-          "name": "Conv2D_8_off_bias_20_FLOAT__16_1_1__",
-          "start": {
-            "node_id": 6,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 0,
-          "edge_kind": "EDGE_INTERNAL",
-          "end": {
-            "node_id": 27,
-            "port": 0
-          },
-          "id": 14,
-          "name": "Conv2D_8_off_bias_out_19_FLOAT__1_16_1_256__",
-          "start": {
-            "node_id": 26,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 0,
-          "edge_kind": "EDGE_INTERNAL",
-          "end": {
-            "node_id": 28,
-            "port": 0
-          },
-          "id": 15,
-          "name": "MaxPool_11_out_0_FLOAT__1_16_1_128__",
-          "start": {
-            "node_id": 27,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 7,
-          "edge_kind": "EDGE_MEMORY",
-          "end": {
-            "node_id": 28,
-            "port": 0
-          },
-          "id": 16,
-          "name": "Conv2D_14_zero_off_23_FLOAT__1__",
-          "start": {
-            "node_id": 8,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 23,
-          "edge_kind": "EDGE_MEMORY",
-          "end": {
-            "node_id": 30,
-            "port": 0
-          },
-          "id": 17,
-          "name": "Conv2D_14_zero_off_out_22_FLOAT__1_16_1_128__",
-          "start": {
-            "node_id": 28,
+            "node_id": 70,
             "port": 0
           }
         },
@@ -1446,13 +2345,88 @@
           "buffer": 1,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 30,
+            "node_id": 38,
             "port": 0
           },
-          "id": 18,
-          "name": "Conv2D_14_weights_FLOAT__32_16_1_5__",
+          "id": 12,
+          "name": "Conv2D_4_weights_FLOAT__16_4_1_1__",
           "start": {
-            "node_id": 17,
+            "node_id": 14,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 7,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 39,
+            "port": 0
+          },
+          "id": 13,
+          "name": "Conv2D_4_off_bias_8_FLOAT__16_1_1__",
+          "start": {
+            "node_id": 7,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 19,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 37,
+            "port": 0
+          },
+          "id": 14,
+          "name": "Conv2D_11_weights_submask_0_0_0_0_16_3_1_6_63_FLOAT__16_3_1_6__",
+          "start": {
+            "node_id": 13,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 20,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 36,
+            "port": 0
+          },
+          "id": 15,
+          "name": "Conv2D_11_weights_submask_0_0_0_6_16_3_1_1_64_FLOAT__16_3_1_1__",
+          "start": {
+            "node_id": 26,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 35,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 41,
+            "port": 0
+          },
+          "id": 16,
+          "name": "____196_FLOAT__1_16_1_256__",
+          "start": {
+            "node_id": 37,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 34,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 41,
+            "port": 0
+          },
+          "id": 17,
+          "name": "____197_FLOAT__1_16_1_256__",
+          "start": {
+            "node_id": 36,
             "port": 0
           }
         },
@@ -1461,13 +2435,28 @@
           "buffer": 8,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 32,
+            "node_id": 42,
+            "port": 0
+          },
+          "id": 18,
+          "name": "Conv2D_11_off_bias_17_FLOAT__16_1_1__",
+          "start": {
+            "node_id": 25,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 0,
+          "edge_kind": "EDGE_INTERNAL",
+          "end": {
+            "node_id": 43,
             "port": 0
           },
           "id": 19,
-          "name": "Conv2D_14_off_bias_29_FLOAT__32_1_1__",
+          "name": "Conv2D_11_off_bias_out_16_FLOAT__1_16_1_256__",
           "start": {
-            "node_id": 9,
+            "node_id": 42,
             "port": 0
           }
         },
@@ -1476,28 +2465,13 @@
           "buffer": 0,
           "edge_kind": "EDGE_INTERNAL",
           "end": {
-            "node_id": 33,
+            "node_id": 44,
             "port": 0
           },
           "id": 20,
-          "name": "Conv2D_14_off_bias_out_28_FLOAT__1_32_1_128__",
+          "name": "MaxPool_14_out_0_FLOAT__1_16_1_128__",
           "start": {
-            "node_id": 32,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 0,
-          "edge_kind": "EDGE_INTERNAL",
-          "end": {
-            "node_id": 34,
-            "port": 0
-          },
-          "id": 21,
-          "name": "MaxPool_17_out_0_FLOAT__1_32_1_64__",
-          "start": {
-            "node_id": 33,
+            "node_id": 43,
             "port": 0
           }
         },
@@ -1506,28 +2480,28 @@
           "buffer": 9,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 34,
+            "node_id": 44,
             "port": 0
           },
-          "id": 22,
-          "name": "Conv2D_20_zero_off_32_FLOAT__1__",
+          "id": 21,
+          "name": "Conv2D_20_zero_off_20_FLOAT__1__",
           "start": {
-            "node_id": 18,
+            "node_id": 28,
             "port": 0
           }
         },
         {
           "attributes": {},
-          "buffer": 24,
+          "buffer": 37,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 36,
+            "node_id": 46,
             "port": 0
           },
-          "id": 23,
-          "name": "Conv2D_20_zero_off_out_31_FLOAT__1_32_1_64__",
+          "id": 22,
+          "name": "Conv2D_20_zero_off_out_19_FLOAT__1_16_1_128__",
           "start": {
-            "node_id": 34,
+            "node_id": 44,
             "port": 0
           }
         },
@@ -1536,13 +2510,13 @@
           "buffer": 2,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 36,
+            "node_id": 46,
             "port": 0
           },
-          "id": 24,
-          "name": "Conv2D_20_weights_FLOAT__48_32_1_5__",
+          "id": 23,
+          "name": "Conv2D_20_weights_FLOAT__32_16_1_5__",
           "start": {
-            "node_id": 16,
+            "node_id": 24,
             "port": 0
           }
         },
@@ -1551,13 +2525,28 @@
           "buffer": 10,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 38,
+            "node_id": 48,
+            "port": 0
+          },
+          "id": 24,
+          "name": "Conv2D_20_off_bias_26_FLOAT__32_1_1__",
+          "start": {
+            "node_id": 29,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 0,
+          "edge_kind": "EDGE_INTERNAL",
+          "end": {
+            "node_id": 49,
             "port": 0
           },
           "id": 25,
-          "name": "Conv2D_20_off_bias_38_FLOAT__48_1_1__",
+          "name": "Conv2D_20_off_bias_out_25_FLOAT__1_32_1_128__",
           "start": {
-            "node_id": 19,
+            "node_id": 48,
             "port": 0
           }
         },
@@ -1566,28 +2555,13 @@
           "buffer": 0,
           "edge_kind": "EDGE_INTERNAL",
           "end": {
-            "node_id": 39,
+            "node_id": 50,
             "port": 0
           },
           "id": 26,
-          "name": "Conv2D_20_off_bias_out_37_FLOAT__1_48_1_64__",
+          "name": "MaxPool_23_out_0_FLOAT__1_32_1_64__",
           "start": {
-            "node_id": 38,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 0,
-          "edge_kind": "EDGE_INTERNAL",
-          "end": {
-            "node_id": 40,
-            "port": 0
-          },
-          "id": 27,
-          "name": "MaxPool_23_out_0_FLOAT__1_48_1_32__",
-          "start": {
-            "node_id": 39,
+            "node_id": 49,
             "port": 0
           }
         },
@@ -1596,11 +2570,11 @@
           "buffer": 11,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 40,
+            "node_id": 50,
             "port": 0
           },
-          "id": 28,
-          "name": "Conv2D_26_zero_off_41_FLOAT__1__",
+          "id": 27,
+          "name": "Conv2D_29_zero_off_29_FLOAT__1__",
           "start": {
             "node_id": 4,
             "port": 0
@@ -1608,16 +2582,16 @@
         },
         {
           "attributes": {},
-          "buffer": 26,
+          "buffer": 38,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 42,
+            "node_id": 52,
             "port": 0
           },
-          "id": 29,
-          "name": "Conv2D_26_zero_off_out_40_FLOAT__1_48_1_32__",
+          "id": 28,
+          "name": "Conv2D_29_zero_off_out_28_FLOAT__1_32_1_64__",
           "start": {
-            "node_id": 40,
+            "node_id": 50,
             "port": 0
           }
         },
@@ -1626,13 +2600,13 @@
           "buffer": 3,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 42,
+            "node_id": 52,
             "port": 0
           },
-          "id": 30,
-          "name": "Conv2D_26_weights_FLOAT__64_48_1_3__",
+          "id": 29,
+          "name": "Conv2D_29_weights_FLOAT__48_32_1_5__",
           "start": {
-            "node_id": 15,
+            "node_id": 23,
             "port": 0
           }
         },
@@ -1641,11 +2615,11 @@
           "buffer": 12,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 43,
+            "node_id": 54,
             "port": 0
           },
-          "id": 31,
-          "name": "Conv2D_26_off_bias_47_FLOAT__64_1_1__",
+          "id": 30,
+          "name": "Conv2D_29_off_bias_35_FLOAT__48_1_1__",
           "start": {
             "node_id": 5,
             "port": 0
@@ -1656,13 +2630,28 @@
           "buffer": 0,
           "edge_kind": "EDGE_INTERNAL",
           "end": {
-            "node_id": 44,
+            "node_id": 55,
+            "port": 0
+          },
+          "id": 31,
+          "name": "Conv2D_29_off_bias_out_34_FLOAT__1_48_1_64__",
+          "start": {
+            "node_id": 54,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 0,
+          "edge_kind": "EDGE_INTERNAL",
+          "end": {
+            "node_id": 56,
             "port": 0
           },
           "id": 32,
-          "name": "Conv2D_26_off_bias_out_46_FLOAT__1_64_1_32__",
+          "name": "MaxPool_32_out_0_FLOAT__1_48_1_32__",
           "start": {
-            "node_id": 43,
+            "node_id": 55,
             "port": 0
           }
         },
@@ -1671,28 +2660,28 @@
           "buffer": 13,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 45,
+            "node_id": 56,
             "port": 0
           },
           "id": 33,
-          "name": "Gemm_35_conv_4_zero_off_50_FLOAT__1__",
+          "name": "Conv2D_38_zero_off_38_FLOAT__1__",
           "start": {
-            "node_id": 2,
+            "node_id": 8,
             "port": 0
           }
         },
         {
           "attributes": {},
-          "buffer": 28,
+          "buffer": 40,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 47,
+            "node_id": 58,
             "port": 0
           },
           "id": 34,
-          "name": "Gemm_35_conv_4_zero_off_out_49_FLOAT__1_64_1_1__",
+          "name": "Conv2D_38_zero_off_out_37_FLOAT__1_48_1_32__",
           "start": {
-            "node_id": 45,
+            "node_id": 56,
             "port": 0
           }
         },
@@ -1701,13 +2690,13 @@
           "buffer": 4,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 47,
+            "node_id": 58,
             "port": 0
           },
           "id": 35,
-          "name": "Gemm_35_weights_transposed_3_FLOAT__32_64_1_1__",
+          "name": "Conv2D_38_weights_FLOAT__64_48_1_3__",
           "start": {
-            "node_id": 13,
+            "node_id": 22,
             "port": 0
           }
         },
@@ -1716,13 +2705,58 @@
           "buffer": 14,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 48,
+            "node_id": 59,
             "port": 0
           },
           "id": 36,
-          "name": "Gemm_35_conv_4_off_bias_56_FLOAT__32_1_1__",
+          "name": "Conv2D_38_off_bias_44_FLOAT__64_1_1__",
           "start": {
-            "node_id": 3,
+            "node_id": 9,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 0,
+          "edge_kind": "EDGE_INTERNAL",
+          "end": {
+            "node_id": 60,
+            "port": 0
+          },
+          "id": 37,
+          "name": "Conv2D_38_off_bias_out_43_FLOAT__1_64_1_32__",
+          "start": {
+            "node_id": 59,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 36,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 63,
+            "port": 0
+          },
+          "id": 38,
+          "name": "Conv2D_4_off_bias_out_7_FLOAT__1_16_1_1__",
+          "start": {
+            "node_id": 39,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 43,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 65,
+            "port": 0
+          },
+          "id": 39,
+          "name": "Concat_44_out_0_FLOAT__1_80_1_1__",
+          "start": {
+            "node_id": 63,
             "port": 0
           }
         },
@@ -1731,28 +2765,28 @@
           "buffer": 15,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 49,
+            "node_id": 65,
             "port": 0
           },
-          "id": 37,
-          "name": "Gemm_38_conv_10_zero_off_59_FLOAT__1__",
+          "id": 40,
+          "name": "Conv2D_47_zero_off_47_FLOAT__1__",
           "start": {
-            "node_id": 11,
+            "node_id": 10,
             "port": 0
           }
         },
         {
           "attributes": {},
-          "buffer": 29,
+          "buffer": 44,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 51,
+            "node_id": 67,
             "port": 0
           },
-          "id": 38,
-          "name": "Gemm_38_conv_10_zero_off_out_58_FLOAT__1_32_1_1__",
+          "id": 41,
+          "name": "Conv2D_47_zero_off_out_46_FLOAT__1_80_1_1__",
           "start": {
-            "node_id": 49,
+            "node_id": 65,
             "port": 0
           }
         },
@@ -1761,13 +2795,13 @@
           "buffer": 5,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 51,
+            "node_id": 67,
             "port": 0
           },
-          "id": 39,
-          "name": "Gemm_38_weights_transposed_9_FLOAT__2_32_1_1__",
+          "id": 42,
+          "name": "Conv2D_47_weights_FLOAT__32_80_1_1__",
           "start": {
-            "node_id": 14,
+            "node_id": 21,
             "port": 0
           }
         },
@@ -1776,13 +2810,103 @@
           "buffer": 16,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 52,
+            "node_id": 68,
             "port": 0
           },
-          "id": 40,
-          "name": "Gemm_38_conv_10_off_bias_65_FLOAT__2_1_1__",
+          "id": 43,
+          "name": "Conv2D_47_off_bias_53_FLOAT__32_1_1__",
           "start": {
-            "node_id": 12,
+            "node_id": 11,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 0,
+          "edge_kind": "EDGE_INTERNAL",
+          "end": {
+            "node_id": 69,
+            "port": 0
+          },
+          "id": 44,
+          "name": "Conv2D_47_off_bias_out_52_FLOAT__1_32_1_1__",
+          "start": {
+            "node_id": 68,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 17,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 69,
+            "port": 0
+          },
+          "id": 45,
+          "name": "Conv2D_50_zero_off_56_FLOAT__1__",
+          "start": {
+            "node_id": 30,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 45,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 71,
+            "port": 0
+          },
+          "id": 46,
+          "name": "Conv2D_50_zero_off_out_55_FLOAT__1_32_1_1__",
+          "start": {
+            "node_id": 69,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 6,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 71,
+            "port": 0
+          },
+          "id": 47,
+          "name": "Conv2D_50_weights_FLOAT__3_32_1_1__",
+          "start": {
+            "node_id": 20,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 18,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 72,
+            "port": 0
+          },
+          "id": 48,
+          "name": "Conv2D_50_off_bias_62_FLOAT__3_1_1__",
+          "start": {
+            "node_id": 31,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 46,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 73,
+            "port": 0
+          },
+          "id": 49,
+          "name": "Conv2D_50_off_bias_out_61_FLOAT__1_3_1_1__",
+          "start": {
+            "node_id": 72,
             "port": 0
           }
         },
@@ -1791,26 +2915,71 @@
           "buffer": 30,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 53,
+            "node_id": 34,
             "port": 0
           },
-          "id": 41,
-          "name": "Gemm_38_conv_10_off_bias_out_64_FLOAT__1_2_1_1__",
+          "id": 50,
+          "name": "Dequantize_3_out_0_FLOAT__1_4_1_1__",
           "start": {
-            "node_id": 52,
+            "node_id": 16,
             "port": 0
           }
         },
         {
           "attributes": {},
-          "buffer": 0,
-          "edge_kind": "EDGE_INTERNAL",
+          "buffer": 33,
+          "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 45,
+            "node_id": 38,
             "port": 0
           },
-          "id": 42,
-          "name": "AveragePool_29_out_0_FLOAT__1_64_1_1__",
+          "id": 51,
+          "name": "Dequantize_3_out_0_FLOAT__1_4_1_1__",
+          "start": {
+            "node_id": 34,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 29,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 33,
+            "port": 0
+          },
+          "id": 52,
+          "name": "Dequantize_10_out_0_FLOAT__1_3_1_256__",
+          "start": {
+            "node_id": 15,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 32,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 37,
+            "port": 0
+          },
+          "id": 53,
+          "name": "Dequantize_10_out_0_FLOAT__1_3_1_256__",
+          "start": {
+            "node_id": 33,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 37,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 47,
+            "port": 0
+          },
+          "id": 54,
+          "name": "Conv2D_20_zero_off_out_19_FLOAT__1_16_1_128__",
           "start": {
             "node_id": 44,
             "port": 0
@@ -1818,74 +2987,209 @@
         },
         {
           "attributes": {},
+          "buffer": 2,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 47,
+            "port": 0
+          },
+          "id": 55,
+          "name": "Conv2D_20_weights_FLOAT__32_16_1_5__",
+          "start": {
+            "node_id": 24,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
           "buffer": 0,
           "edge_kind": "EDGE_INTERNAL",
           "end": {
-            "node_id": 49,
+            "node_id": 47,
             "port": 0
           },
-          "id": 43,
-          "name": "Gemm_35_conv_4_off_bias_out_55_FLOAT__1_32_1_1__",
+          "id": 56,
+          "name": "Conv2D_20_out_0_FLOAT__1_32_1_128__",
           "start": {
-            "node_id": 48,
+            "node_id": 46,
             "port": 0
           }
         },
         {
           "attributes": {},
-          "buffer": 19,
+          "buffer": 38,
           "edge_kind": "EDGE_MEMORY",
           "end": {
+            "node_id": 53,
+            "port": 0
+          },
+          "id": 57,
+          "name": "Conv2D_29_zero_off_out_28_FLOAT__1_32_1_64__",
+          "start": {
+            "node_id": 50,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 3,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 53,
+            "port": 0
+          },
+          "id": 58,
+          "name": "Conv2D_29_weights_FLOAT__48_32_1_5__",
+          "start": {
             "node_id": 23,
             "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 0,
+          "edge_kind": "EDGE_INTERNAL",
+          "end": {
+            "node_id": 53,
+            "port": 0
           },
-          "id": 44,
-          "name": "Dequantize_7_out_0_FLOAT__1_1_1_256__",
+          "id": 59,
+          "name": "Conv2D_29_out_0_FLOAT__1_48_1_64__",
           "start": {
-            "node_id": 10,
+            "node_id": 52,
             "port": 0
           }
         },
         {
           "attributes": {},
-          "buffer": 19,
+          "buffer": 39,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 22,
+            "node_id": 52,
             "port": 0
           },
-          "id": 45,
-          "name": "Dequantize_7_out_0_FLOAT__1_1_1_256__",
+          "id": 60,
+          "name": "Acc_input",
           "start": {
-            "node_id": 10,
+            "node_id": 53,
             "port": 0
           }
         },
         {
           "attributes": {},
-          "buffer": 23,
+          "buffer": 41,
           "edge_kind": "EDGE_MEMORY",
           "end": {
-            "node_id": 31,
+            "node_id": 58,
             "port": 0
           },
-          "id": 46,
-          "name": "Conv2D_14_zero_off_out_22_FLOAT__1_16_1_128__",
+          "id": 61,
+          "name": "Acc_input",
           "start": {
-            "node_id": 28,
+            "node_id": 58,
             "port": 0
           }
         },
         {
           "attributes": {},
-          "buffer": 1,
-          "edge_kind": "EDGE_MEMORY",
+          "buffer": 0,
+          "edge_kind": "EDGE_INTERNAL",
           "end": {
-            "node_id": 31,
+            "node_id": 61,
             "port": 0
           },
-          "id": 47,
-          "name": "Conv2D_14_weights_FLOAT__32_16_1_5__",
+          "id": 62,
+          "name": "AveragePool_41_out_0_FLOAT__1_64_1_1__",
+          "start": {
+            "node_id": 60,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 42,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 63,
+            "port": 0
+          },
+          "id": 63,
+          "name": "AveragePool_41_out_0_FLOAT__1_64_1_1__",
+          "start": {
+            "node_id": 61,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 21,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 61,
+            "port": 0
+          },
+          "id": 64,
+          "name": "RequantizeLinear_inserted_id170_172_requantize_zero",
+          "start": {
+            "node_id": 12,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 31,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 75,
+            "port": 0
+          },
+          "id": 65,
+          "name": "Quantize_54_out_0_INT8__1_3__",
+          "start": {
+            "node_id": 73,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 32,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 36,
+            "port": 0
+          },
+          "id": 66,
+          "name": "Dequantize_10_out_0_FLOAT__1_3_1_256__",
+          "start": {
+            "node_id": 33,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 0,
+          "edge_kind": "EDGE_INTERNAL",
+          "end": {
+            "node_id": 39,
+            "port": 0
+          },
+          "id": 67,
+          "name": "Conv2D_4_mul_scale_out_5_FLOAT__1_16_1_1__",
+          "start": {
+            "node_id": 38,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 22,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 39,
+            "port": 0
+          },
+          "id": 68,
+          "name": "Conv2D_4_off_bias_6_A_16_174",
           "start": {
             "node_id": 17,
             "port": 0
@@ -1896,163 +3200,28 @@
           "buffer": 0,
           "edge_kind": "EDGE_INTERNAL",
           "end": {
-            "node_id": 31,
+            "node_id": 42,
             "port": 0
           },
-          "id": 48,
-          "name": "Conv2D_14_out_0_FLOAT__1_32_1_128__",
+          "id": 69,
+          "name": "Conv2D_11_mul_scale_out_14_FLOAT__1_16_1_256__",
           "start": {
-            "node_id": 30,
+            "node_id": 41,
             "port": 0
           }
         },
         {
           "attributes": {},
-          "buffer": 24,
-          "edge_kind": "EDGE_MEMORY",
-          "end": {
-            "node_id": 37,
-            "port": 0
-          },
-          "id": 49,
-          "name": "Conv2D_20_zero_off_out_31_FLOAT__1_32_1_64__",
-          "start": {
-            "node_id": 34,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 2,
-          "edge_kind": "EDGE_MEMORY",
-          "end": {
-            "node_id": 37,
-            "port": 0
-          },
-          "id": 50,
-          "name": "Conv2D_20_weights_FLOAT__48_32_1_5__",
-          "start": {
-            "node_id": 16,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 0,
-          "edge_kind": "EDGE_INTERNAL",
-          "end": {
-            "node_id": 37,
-            "port": 0
-          },
-          "id": 51,
-          "name": "Conv2D_20_out_0_FLOAT__1_48_1_64__",
-          "start": {
-            "node_id": 36,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 25,
-          "edge_kind": "EDGE_MEMORY",
-          "end": {
-            "node_id": 36,
-            "port": 0
-          },
-          "id": 52,
-          "name": "Acc_input",
-          "start": {
-            "node_id": 37,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 27,
+          "buffer": 23,
           "edge_kind": "EDGE_MEMORY",
           "end": {
             "node_id": 42,
             "port": 0
           },
-          "id": 53,
-          "name": "Acc_input",
+          "id": 70,
+          "name": "Conv2D_11_off_bias_15_A_16_176",
           "start": {
-            "node_id": 42,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 20,
-          "edge_kind": "EDGE_MEMORY",
-          "end": {
-            "node_id": 55,
-            "port": 0
-          },
-          "id": 54,
-          "name": "Quantize_39_out_0_INT8__1_2__",
-          "start": {
-            "node_id": 53,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 0,
-          "edge_kind": "EDGE_INTERNAL",
-          "end": {
-            "node_id": 26,
-            "port": 0
-          },
-          "id": 55,
-          "name": "Conv2D_8_mul_scale_out_17_FLOAT__1_16_1_256__",
-          "start": {
-            "node_id": 25,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 0,
-          "edge_kind": "EDGE_INTERNAL",
-          "end": {
-            "node_id": 32,
-            "port": 0
-          },
-          "id": 56,
-          "name": "Conv2D_14_mul_scale_out_26_FLOAT__1_32_1_128__",
-          "start": {
-            "node_id": 31,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 0,
-          "edge_kind": "EDGE_INTERNAL",
-          "end": {
-            "node_id": 38,
-            "port": 0
-          },
-          "id": 57,
-          "name": "Conv2D_20_mul_scale_out_35_FLOAT__1_48_1_64__",
-          "start": {
-            "node_id": 37,
-            "port": 0
-          }
-        },
-        {
-          "attributes": {},
-          "buffer": 0,
-          "edge_kind": "EDGE_INTERNAL",
-          "end": {
-            "node_id": 43,
-            "port": 0
-          },
-          "id": 58,
-          "name": "Conv2D_26_mul_scale_out_44_FLOAT__1_64_1_32__",
-          "start": {
-            "node_id": 42,
+            "node_id": 18,
             "port": 0
           }
         },
@@ -2064,10 +3233,25 @@
             "node_id": 48,
             "port": 0
           },
-          "id": 59,
-          "name": "Gemm_35_conv_4_mul_scale_out_53_FLOAT__1_32_1_1__",
+          "id": 71,
+          "name": "Conv2D_20_mul_scale_out_23_FLOAT__1_32_1_128__",
           "start": {
             "node_id": 47,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 24,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 48,
+            "port": 0
+          },
+          "id": 72,
+          "name": "Conv2D_20_off_bias_24_A_16_178",
+          "start": {
+            "node_id": 19,
             "port": 0
           }
         },
@@ -2076,20 +3260,126 @@
           "buffer": 0,
           "edge_kind": "EDGE_INTERNAL",
           "end": {
-            "node_id": 52,
+            "node_id": 54,
             "port": 0
           },
-          "id": 60,
-          "name": "Gemm_38_conv_10_mul_scale_out_62_FLOAT__1_2_1_1__",
+          "id": 73,
+          "name": "Conv2D_29_mul_scale_out_32_FLOAT__1_48_1_64__",
           "start": {
-            "node_id": 51,
+            "node_id": 53,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 25,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 54,
+            "port": 0
+          },
+          "id": 74,
+          "name": "Conv2D_29_off_bias_33_A_16_180",
+          "start": {
+            "node_id": 2,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 0,
+          "edge_kind": "EDGE_INTERNAL",
+          "end": {
+            "node_id": 59,
+            "port": 0
+          },
+          "id": 75,
+          "name": "Conv2D_38_mul_scale_out_41_FLOAT__1_64_1_32__",
+          "start": {
+            "node_id": 58,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 26,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 59,
+            "port": 0
+          },
+          "id": 76,
+          "name": "Conv2D_38_off_bias_42_A_16_182",
+          "start": {
+            "node_id": 3,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 0,
+          "edge_kind": "EDGE_INTERNAL",
+          "end": {
+            "node_id": 68,
+            "port": 0
+          },
+          "id": 77,
+          "name": "Conv2D_47_mul_scale_out_50_FLOAT__1_32_1_1__",
+          "start": {
+            "node_id": 67,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 27,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 68,
+            "port": 0
+          },
+          "id": 78,
+          "name": "Conv2D_47_off_bias_51_A_16_184",
+          "start": {
+            "node_id": 6,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 0,
+          "edge_kind": "EDGE_INTERNAL",
+          "end": {
+            "node_id": 72,
+            "port": 0
+          },
+          "id": 79,
+          "name": "Conv2D_50_mul_scale_out_59_FLOAT__1_3_1_1__",
+          "start": {
+            "node_id": 71,
+            "port": 0
+          }
+        },
+        {
+          "attributes": {},
+          "buffer": 28,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 72,
+            "port": 0
+          },
+          "id": 80,
+          "name": "Conv2D_50_off_bias_60_A_16_186",
+          "start": {
+            "node_id": 27,
             "port": 0
           }
         }
       ],
       "id": 1,
       "inputs": [
-        19
+        29,
+        30
       ],
       "name": "network",
       "nodes": [
@@ -2110,7 +3400,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Gemm_35_conv_4_zero_off_50",
+              "name": "Conv2D_29_off_bias_33_A_16_180",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2124,7 +3414,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Gemm_35_conv_4_off_bias_56",
+              "name": "Conv2D_38_off_bias_42_A_16_182",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2138,7 +3428,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Conv2D_26_zero_off_41",
+              "name": "Conv2D_29_zero_off_29",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2152,7 +3442,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Conv2D_26_off_bias_47",
+              "name": "Conv2D_29_off_bias_35",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2166,7 +3456,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Conv2D_8_off_bias_20",
+              "name": "Conv2D_47_off_bias_51_A_16_184",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2180,7 +3470,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Conv2D_8_weights_submask_0_0_0_0_16_1_1_6_67",
+              "name": "Conv2D_4_off_bias_8",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2194,7 +3484,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Conv2D_14_zero_off_23",
+              "name": "Conv2D_38_zero_off_38",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2208,7 +3498,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Conv2D_14_off_bias_29",
+              "name": "Conv2D_38_off_bias_44",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2222,7 +3512,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Input_4_out_0",
+              "name": "Conv2D_47_zero_off_47",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2236,7 +3526,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Gemm_38_conv_10_zero_off_59",
+              "name": "Conv2D_47_off_bias_53",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2250,7 +3540,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Gemm_38_conv_10_off_bias_65",
+              "name": "RequantizeLinear_inserted_id170_172_requantize_zero",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2264,7 +3554,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Gemm_35_weights_transposed_3",
+              "name": "Conv2D_11_weights_submask_0_0_0_0_16_3_1_6_63",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2278,7 +3568,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Gemm_38_weights_transposed_9",
+              "name": "Conv2D_4_weights",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2292,7 +3582,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Conv2D_26_weights",
+              "name": "Input_7_out_0",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2306,7 +3596,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Conv2D_20_weights",
+              "name": "Input_0_out_0",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2320,7 +3610,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Conv2D_14_weights",
+              "name": "Conv2D_4_off_bias_6_A_16_174",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2334,7 +3624,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Conv2D_20_zero_off_32",
+              "name": "Conv2D_11_off_bias_15_A_16_176",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2348,7 +3638,7 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Conv2D_20_off_bias_38",
+              "name": "Conv2D_20_off_bias_24_A_16_178",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2362,7 +3652,161 @@
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Conv2D_8_weights_submask_0_0_0_6_16_1_1_1_68",
+              "name": "Conv2D_50_weights",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Param"
+            },
+            {
+              "attributes": {},
+              "id": 21,
+              "inputs": [],
+              "macc": 0,
+              "mapping": "NODE_NO_X",
+              "name": "Conv2D_47_weights",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Param"
+            },
+            {
+              "attributes": {},
+              "id": 22,
+              "inputs": [],
+              "macc": 0,
+              "mapping": "NODE_NO_X",
+              "name": "Conv2D_38_weights",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Param"
+            },
+            {
+              "attributes": {},
+              "id": 23,
+              "inputs": [],
+              "macc": 0,
+              "mapping": "NODE_NO_X",
+              "name": "Conv2D_29_weights",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Param"
+            },
+            {
+              "attributes": {},
+              "id": 24,
+              "inputs": [],
+              "macc": 0,
+              "mapping": "NODE_NO_X",
+              "name": "Conv2D_20_weights",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Param"
+            },
+            {
+              "attributes": {},
+              "id": 25,
+              "inputs": [],
+              "macc": 0,
+              "mapping": "NODE_NO_X",
+              "name": "Conv2D_11_off_bias_17",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Param"
+            },
+            {
+              "attributes": {},
+              "id": 26,
+              "inputs": [],
+              "macc": 0,
+              "mapping": "NODE_NO_X",
+              "name": "Conv2D_11_weights_submask_0_0_0_6_16_3_1_1_64",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Param"
+            },
+            {
+              "attributes": {},
+              "id": 27,
+              "inputs": [],
+              "macc": 0,
+              "mapping": "NODE_NO_X",
+              "name": "Conv2D_50_off_bias_60_A_16_186",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Param"
+            },
+            {
+              "attributes": {},
+              "id": 28,
+              "inputs": [],
+              "macc": 0,
+              "mapping": "NODE_NO_X",
+              "name": "Conv2D_20_zero_off_20",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Param"
+            },
+            {
+              "attributes": {},
+              "id": 29,
+              "inputs": [],
+              "macc": 0,
+              "mapping": "NODE_NO_X",
+              "name": "Conv2D_20_off_bias_26",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Param"
+            },
+            {
+              "attributes": {},
+              "id": 30,
+              "inputs": [],
+              "macc": 0,
+              "mapping": "NODE_NO_X",
+              "name": "Conv2D_50_zero_off_56",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Param"
+            },
+            {
+              "attributes": {},
+              "id": 31,
+              "inputs": [],
+              "macc": 0,
+              "mapping": "NODE_NO_X",
+              "name": "Conv2D_50_off_bias_62",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2376,20 +3820,78 @@
         },
         {
           "attributes": {},
-          "id": 21,
+          "id": 32,
           "inputs": [
-            17,
-            19,
-            18,
-            19
+            29
           ],
-          "macc": 28672,
+          "macc": 0,
           "mapping": "NODE_HW",
           "name": "epoch_1",
           "original_nodes": [],
           "outputs": [
-            21,
+            32
+          ],
+          "scratchs": [],
+          "subgraph_nodes": [
+            {
+              "attributes": {
+                "HWUnit": "NULL_UNIT 0"
+              },
+              "id": 33,
+              "inputs": [
+                29
+              ],
+              "macc": 0,
+              "mapping": "NODE_HW",
+              "name": "Identity_inserted_id164",
+              "original_nodes": [],
+              "outputs": [
+                32
+              ],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Identity"
+            },
+            {
+              "attributes": {},
+              "id": 34,
+              "inputs": [],
+              "macc": 0,
+              "mapping": "NODE_NO_X",
+              "name": "Identity_inserted_id160",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Identity"
+            }
+          ],
+          "sw_functions": [],
+          "type": ""
+        },
+        {
+          "attributes": {},
+          "id": 35,
+          "inputs": [
+            20,
+            32,
+            19,
+            32,
+            1,
+            33,
+            7,
             22
+          ],
+          "macc": 86088,
+          "mapping": "NODE_HW",
+          "name": "epoch_2",
+          "original_nodes": [],
+          "outputs": [
+            34,
+            35,
+            36
           ],
           "scratchs": [],
           "subgraph_nodes": [
@@ -2397,17 +3899,17 @@
               "attributes": {
                 "HWUnit": "CONV_ACC_V2 0"
               },
-              "id": 22,
+              "id": 36,
               "inputs": [
-                17,
-                19
+                20,
+                32
               ],
               "macc": 0,
               "mapping": "NODE_HW",
-              "name": "Conv2D_8_subm_0",
+              "name": "Conv2D_11_subm_1",
               "original_nodes": [],
               "outputs": [
-                21
+                34
               ],
               "scratchs": [],
               "subgraph_nodes": [],
@@ -2418,22 +3920,62 @@
               "attributes": {
                 "HWUnit": "CONV_ACC_V2 1"
               },
-              "id": 23,
+              "id": 37,
               "inputs": [
-                18,
-                19
+                19,
+                32
               ],
               "macc": 0,
               "mapping": "NODE_HW",
-              "name": "Conv2D_8_subm_1",
+              "name": "Conv2D_11_subm_0",
               "original_nodes": [],
               "outputs": [
-                22
+                35
               ],
               "scratchs": [],
               "subgraph_nodes": [],
               "sw_functions": [],
               "type": "Conv"
+            },
+            {
+              "attributes": {
+                "HWUnit": "CONV_ACC_V2 2"
+              },
+              "id": 38,
+              "inputs": [
+                1,
+                33
+              ],
+              "macc": 0,
+              "mapping": "NODE_HW",
+              "name": "Conv2D_4",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Conv"
+            },
+            {
+              "attributes": {
+                "HWUnit": "ARITH_ACC_V2 0"
+              },
+              "id": 39,
+              "inputs": [
+                7,
+                22
+              ],
+              "macc": 0,
+              "mapping": "NODE_HW",
+              "name": "Conv2D_4_off_bias_6",
+              "original_nodes": [],
+              "outputs": [
+                36
+              ],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Add"
             }
           ],
           "sw_functions": [],
@@ -2441,34 +3983,35 @@
         },
         {
           "attributes": {},
-          "id": 24,
+          "id": 40,
           "inputs": [
-            21,
-            22,
-            6,
-            7
+            34,
+            35,
+            8,
+            23,
+            9
           ],
           "macc": 5120,
           "mapping": "NODE_HW",
-          "name": "epoch_2",
+          "name": "epoch_3",
           "original_nodes": [],
           "outputs": [
-            23
+            37
           ],
           "scratchs": [],
           "subgraph_nodes": [
             {
               "attributes": {
-                "HWUnit": "ARITH_ACC_V2 0"
+                "HWUnit": "ARITH_ACC_V2 1"
               },
-              "id": 25,
+              "id": 41,
               "inputs": [
-                21,
-                22
+                34,
+                35
               ],
               "macc": 0,
               "mapping": "NODE_HW",
-              "name": "Conv2D_8_add_0",
+              "name": "Conv2D_11_add_0",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2478,15 +4021,16 @@
             },
             {
               "attributes": {
-                "HWUnit": "ARITH_ACC_V2 1"
+                "HWUnit": "ARITH_ACC_V2 2"
               },
-              "id": 26,
+              "id": 42,
               "inputs": [
-                6
+                8,
+                23
               ],
               "macc": 0,
               "mapping": "NODE_HW",
-              "name": "Conv2D_8_off_bias_18",
+              "name": "Conv2D_11_off_bias_15",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2498,148 +4042,32 @@
               "attributes": {
                 "HWUnit": "POOL_ACC_V2 0"
               },
-              "id": 27,
+              "id": 43,
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_HW",
-              "name": "MaxPool_11",
+              "name": "MaxPool_14",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
               "subgraph_nodes": [],
               "sw_functions": [],
               "type": "MaxPool"
-            },
-            {
-              "attributes": {
-                "HWUnit": "ARITH_ACC_V2 2"
-              },
-              "id": 28,
-              "inputs": [
-                7
-              ],
-              "macc": 0,
-              "mapping": "NODE_HW",
-              "name": "Conv2D_14_suboff_21",
-              "original_nodes": [],
-              "outputs": [
-                23
-              ],
-              "scratchs": [],
-              "subgraph_nodes": [],
-              "sw_functions": [],
-              "type": "Sub"
-            }
-          ],
-          "sw_functions": [],
-          "type": ""
-        },
-        {
-          "attributes": {},
-          "id": 29,
-          "inputs": [
-            1,
-            23,
-            1,
-            23,
-            8,
-            9
-          ],
-          "macc": 330752,
-          "mapping": "NODE_HW",
-          "name": "epoch_3",
-          "original_nodes": [],
-          "outputs": [
-            24
-          ],
-          "scratchs": [],
-          "subgraph_nodes": [
-            {
-              "attributes": {
-                "HWUnit": "CONV_ACC_V2 2"
-              },
-              "id": 30,
-              "inputs": [
-                1,
-                23
-              ],
-              "macc": 0,
-              "mapping": "NODE_HW",
-              "name": "Conv2D_14",
-              "original_nodes": [],
-              "outputs": [],
-              "scratchs": [],
-              "subgraph_nodes": [],
-              "sw_functions": [],
-              "type": "Conv"
-            },
-            {
-              "attributes": {
-                "HWUnit": "CONV_ACC_V2 3"
-              },
-              "id": 31,
-              "inputs": [
-                1,
-                23
-              ],
-              "macc": 0,
-              "mapping": "NODE_HW",
-              "name": "Conv2D_14_ca_pipe_1",
-              "original_nodes": [],
-              "outputs": [],
-              "scratchs": [],
-              "subgraph_nodes": [],
-              "sw_functions": [],
-              "type": "Conv"
             },
             {
               "attributes": {
                 "HWUnit": "ARITH_ACC_V2 3"
               },
-              "id": 32,
-              "inputs": [
-                8
-              ],
-              "macc": 0,
-              "mapping": "NODE_HW",
-              "name": "Conv2D_14_off_bias_27",
-              "original_nodes": [],
-              "outputs": [],
-              "scratchs": [],
-              "subgraph_nodes": [],
-              "sw_functions": [],
-              "type": "Add"
-            },
-            {
-              "attributes": {
-                "HWUnit": "POOL_ACC_V2 1"
-              },
-              "id": 33,
-              "inputs": [],
-              "macc": 0,
-              "mapping": "NODE_HW",
-              "name": "MaxPool_17",
-              "original_nodes": [],
-              "outputs": [],
-              "scratchs": [],
-              "subgraph_nodes": [],
-              "sw_functions": [],
-              "type": "MaxPool"
-            },
-            {
-              "attributes": {
-                "HWUnit": "ARITH_ACC_V2 0"
-              },
-              "id": 34,
+              "id": 44,
               "inputs": [
                 9
               ],
               "macc": 0,
               "mapping": "NODE_HW",
-              "name": "Conv2D_20_suboff_30",
+              "name": "Conv2D_20_suboff_18",
               "original_nodes": [],
               "outputs": [
-                24
+                37
               ],
               "scratchs": [],
               "subgraph_nodes": [],
@@ -2652,33 +4080,33 @@
         },
         {
           "attributes": {},
-          "id": 35,
+          "id": 45,
           "inputs": [
             2,
-            24,
+            37,
             2,
-            24,
+            37,
             10,
+            24,
             11
           ],
-          "macc": 493824,
+          "macc": 330752,
           "mapping": "NODE_HW",
           "name": "epoch_4",
           "original_nodes": [],
           "outputs": [
-            25,
-            26
+            38
           ],
           "scratchs": [],
           "subgraph_nodes": [
             {
               "attributes": {
-                "HWUnit": "CONV_ACC_V2 0"
+                "HWUnit": "CONV_ACC_V2 3"
               },
-              "id": 36,
+              "id": 46,
               "inputs": [
                 2,
-                24
+                37
               ],
               "macc": 0,
               "mapping": "NODE_HW",
@@ -2692,20 +4120,18 @@
             },
             {
               "attributes": {
-                "HWUnit": "CONV_ACC_V2 1"
+                "HWUnit": "CONV_ACC_V2 0"
               },
-              "id": 37,
+              "id": 47,
               "inputs": [
                 2,
-                24
+                37
               ],
               "macc": 0,
               "mapping": "NODE_HW",
               "name": "Conv2D_20_ca_pipe_1",
               "original_nodes": [],
-              "outputs": [
-                25
-              ],
+              "outputs": [],
               "scratchs": [],
               "subgraph_nodes": [],
               "sw_functions": [],
@@ -2713,15 +4139,16 @@
             },
             {
               "attributes": {
-                "HWUnit": "ARITH_ACC_V2 1"
+                "HWUnit": "ARITH_ACC_V2 0"
               },
-              "id": 38,
+              "id": 48,
               "inputs": [
-                10
+                10,
+                24
               ],
               "macc": 0,
               "mapping": "NODE_HW",
-              "name": "Conv2D_20_off_bias_36",
+              "name": "Conv2D_20_off_bias_24",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2731,9 +4158,9 @@
             },
             {
               "attributes": {
-                "HWUnit": "POOL_ACC_V2 0"
+                "HWUnit": "POOL_ACC_V2 1"
               },
-              "id": 39,
+              "id": 49,
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_HW",
@@ -2747,18 +4174,18 @@
             },
             {
               "attributes": {
-                "HWUnit": "ARITH_ACC_V2 2"
+                "HWUnit": "ARITH_ACC_V2 1"
               },
-              "id": 40,
+              "id": 50,
               "inputs": [
                 11
               ],
               "macc": 0,
               "mapping": "NODE_HW",
-              "name": "Conv2D_26_suboff_39",
+              "name": "Conv2D_29_suboff_27",
               "original_nodes": [],
               "outputs": [
-                26
+                38
               ],
               "scratchs": [],
               "subgraph_nodes": [],
@@ -2771,38 +4198,160 @@
         },
         {
           "attributes": {},
-          "id": 41,
+          "id": 51,
           "inputs": [
             3,
-            26,
+            38,
+            3,
+            38,
             12,
+            25,
             13
           ],
-          "macc": 295968,
+          "macc": 493824,
           "mapping": "NODE_HW",
           "name": "epoch_5",
           "original_nodes": [],
           "outputs": [
-            27,
-            28
+            39,
+            40
           ],
           "scratchs": [],
           "subgraph_nodes": [
             {
               "attributes": {
-                "HWUnit": "CONV_ACC_V2 2"
+                "HWUnit": "CONV_ACC_V2 1"
               },
-              "id": 42,
+              "id": 52,
               "inputs": [
                 3,
-                26
+                38
               ],
               "macc": 0,
               "mapping": "NODE_HW",
-              "name": "Conv2D_26",
+              "name": "Conv2D_29",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Conv"
+            },
+            {
+              "attributes": {
+                "HWUnit": "CONV_ACC_V2 2"
+              },
+              "id": 53,
+              "inputs": [
+                3,
+                38
+              ],
+              "macc": 0,
+              "mapping": "NODE_HW",
+              "name": "Conv2D_29_ca_pipe_1",
               "original_nodes": [],
               "outputs": [
-                27
+                39
+              ],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Conv"
+            },
+            {
+              "attributes": {
+                "HWUnit": "ARITH_ACC_V2 2"
+              },
+              "id": 54,
+              "inputs": [
+                12,
+                25
+              ],
+              "macc": 0,
+              "mapping": "NODE_HW",
+              "name": "Conv2D_29_off_bias_33",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Add"
+            },
+            {
+              "attributes": {
+                "HWUnit": "POOL_ACC_V2 0"
+              },
+              "id": 55,
+              "inputs": [],
+              "macc": 0,
+              "mapping": "NODE_HW",
+              "name": "MaxPool_32",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "MaxPool"
+            },
+            {
+              "attributes": {
+                "HWUnit": "ARITH_ACC_V2 3"
+              },
+              "id": 56,
+              "inputs": [
+                13
+              ],
+              "macc": 0,
+              "mapping": "NODE_HW",
+              "name": "Conv2D_38_suboff_36",
+              "original_nodes": [],
+              "outputs": [
+                40
+              ],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Sub"
+            }
+          ],
+          "sw_functions": [],
+          "type": ""
+        },
+        {
+          "attributes": {},
+          "id": 57,
+          "inputs": [
+            4,
+            40,
+            14,
+            26,
+            21
+          ],
+          "macc": 295936,
+          "mapping": "NODE_HW",
+          "name": "epoch_6",
+          "original_nodes": [],
+          "outputs": [
+            41,
+            42
+          ],
+          "scratchs": [],
+          "subgraph_nodes": [
+            {
+              "attributes": {
+                "HWUnit": "CONV_ACC_V2 0"
+              },
+              "id": 58,
+              "inputs": [
+                4,
+                40
+              ],
+              "macc": 0,
+              "mapping": "NODE_HW",
+              "name": "Conv2D_38",
+              "original_nodes": [],
+              "outputs": [
+                41
               ],
               "scratchs": [],
               "subgraph_nodes": [],
@@ -2813,13 +4362,14 @@
               "attributes": {
                 "HWUnit": "ARITH_ACC_V2 0"
               },
-              "id": 43,
+              "id": 59,
               "inputs": [
-                12
+                14,
+                26
               ],
               "macc": 0,
               "mapping": "NODE_HW",
-              "name": "Conv2D_26_off_bias_45",
+              "name": "Conv2D_38_off_bias_42",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2831,11 +4381,11 @@
               "attributes": {
                 "HWUnit": "POOL_ACC_V2 1"
               },
-              "id": 44,
+              "id": 60,
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_HW",
-              "name": "AveragePool_29",
+              "name": "AveragePool_41",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2845,18 +4395,88 @@
             },
             {
               "attributes": {
-                "HWUnit": "ARITH_ACC_V2 3"
+                "HWUnit": "ARITH_ACC_V2 1"
               },
-              "id": 45,
+              "id": 61,
               "inputs": [
-                13
+                21
               ],
               "macc": 0,
               "mapping": "NODE_HW",
-              "name": "Gemm_35_conv_4_suboff_48",
+              "name": "RequantizeLinear_inserted_id170",
               "original_nodes": [],
               "outputs": [
-                28
+                42
+              ],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Add"
+            }
+          ],
+          "sw_functions": [],
+          "type": ""
+        },
+        {
+          "attributes": {},
+          "id": 62,
+          "inputs": [],
+          "macc": 0,
+          "mapping": "NODE_NO_X",
+          "name": "epoch_7",
+          "original_nodes": [],
+          "outputs": [],
+          "scratchs": [],
+          "subgraph_nodes": [
+            {
+              "attributes": {},
+              "id": 63,
+              "inputs": [],
+              "macc": 0,
+              "mapping": "NODE_NO_X",
+              "name": "Concat_44",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Concat"
+            }
+          ],
+          "sw_functions": [],
+          "type": ""
+        },
+        {
+          "attributes": {},
+          "id": 64,
+          "inputs": [
+            15,
+            43
+          ],
+          "macc": 40,
+          "mapping": "NODE_HW",
+          "name": "epoch_8",
+          "original_nodes": [],
+          "outputs": [
+            44
+          ],
+          "scratchs": [],
+          "subgraph_nodes": [
+            {
+              "attributes": {
+                "HWUnit": "ARITH_ACC_V2 2"
+              },
+              "id": 65,
+              "inputs": [
+                15,
+                43
+              ],
+              "macc": 0,
+              "mapping": "NODE_HW",
+              "name": "Conv2D_47_suboff_45",
+              "original_nodes": [],
+              "outputs": [
+                44
               ],
               "scratchs": [],
               "subgraph_nodes": [],
@@ -2869,19 +4489,20 @@
         },
         {
           "attributes": {},
-          "id": 46,
+          "id": 66,
           "inputs": [
-            4,
-            28,
-            14,
-            15
+            5,
+            44,
+            16,
+            27,
+            17
           ],
-          "macc": 2080,
+          "macc": 2592,
           "mapping": "NODE_HW",
-          "name": "epoch_6",
+          "name": "epoch_9",
           "original_nodes": [],
           "outputs": [
-            29
+            45
           ],
           "scratchs": [],
           "subgraph_nodes": [
@@ -2889,14 +4510,94 @@
               "attributes": {
                 "HWUnit": "CONV_ACC_V2 3"
               },
-              "id": 47,
+              "id": 67,
               "inputs": [
-                4,
-                28
+                5,
+                44
               ],
               "macc": 0,
               "mapping": "NODE_HW",
-              "name": "Gemm_35_conv_4",
+              "name": "Conv2D_47",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Conv"
+            },
+            {
+              "attributes": {
+                "HWUnit": "ARITH_ACC_V2 3"
+              },
+              "id": 68,
+              "inputs": [
+                16,
+                27
+              ],
+              "macc": 0,
+              "mapping": "NODE_HW",
+              "name": "Conv2D_47_off_bias_51",
+              "original_nodes": [],
+              "outputs": [],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Add"
+            },
+            {
+              "attributes": {
+                "HWUnit": "ARITH_ACC_V2 0"
+              },
+              "id": 69,
+              "inputs": [
+                17
+              ],
+              "macc": 0,
+              "mapping": "NODE_HW",
+              "name": "Conv2D_50_suboff_54",
+              "original_nodes": [],
+              "outputs": [
+                45
+              ],
+              "scratchs": [],
+              "subgraph_nodes": [],
+              "sw_functions": [],
+              "type": "Sub"
+            }
+          ],
+          "sw_functions": [],
+          "type": ""
+        },
+        {
+          "attributes": {},
+          "id": 70,
+          "inputs": [
+            6,
+            45,
+            18,
+            28
+          ],
+          "macc": 97,
+          "mapping": "NODE_HW",
+          "name": "epoch_10",
+          "original_nodes": [],
+          "outputs": [
+            46
+          ],
+          "scratchs": [],
+          "subgraph_nodes": [
+            {
+              "attributes": {
+                "HWUnit": "CONV_ACC_V2 1"
+              },
+              "id": 71,
+              "inputs": [
+                6,
+                45
+              ],
+              "macc": 0,
+              "mapping": "NODE_HW",
+              "name": "Conv2D_50",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -2908,94 +4609,17 @@
               "attributes": {
                 "HWUnit": "ARITH_ACC_V2 1"
               },
-              "id": 48,
+              "id": 72,
               "inputs": [
-                14
+                18,
+                28
               ],
               "macc": 0,
               "mapping": "NODE_HW",
-              "name": "Gemm_35_conv_4_off_bias_54",
-              "original_nodes": [],
-              "outputs": [],
-              "scratchs": [],
-              "subgraph_nodes": [],
-              "sw_functions": [],
-              "type": "Add"
-            },
-            {
-              "attributes": {
-                "HWUnit": "ARITH_ACC_V2 2"
-              },
-              "id": 49,
-              "inputs": [
-                15
-              ],
-              "macc": 0,
-              "mapping": "NODE_HW",
-              "name": "Gemm_38_conv_10_suboff_57",
+              "name": "Conv2D_50_off_bias_60",
               "original_nodes": [],
               "outputs": [
-                29
-              ],
-              "scratchs": [],
-              "subgraph_nodes": [],
-              "sw_functions": [],
-              "type": "Sub"
-            }
-          ],
-          "sw_functions": [],
-          "type": ""
-        },
-        {
-          "attributes": {},
-          "id": 50,
-          "inputs": [
-            5,
-            29,
-            16
-          ],
-          "macc": 65,
-          "mapping": "NODE_HW",
-          "name": "epoch_7",
-          "original_nodes": [],
-          "outputs": [
-            30
-          ],
-          "scratchs": [],
-          "subgraph_nodes": [
-            {
-              "attributes": {
-                "HWUnit": "CONV_ACC_V2 0"
-              },
-              "id": 51,
-              "inputs": [
-                5,
-                29
-              ],
-              "macc": 0,
-              "mapping": "NODE_HW",
-              "name": "Gemm_38_conv_10",
-              "original_nodes": [],
-              "outputs": [],
-              "scratchs": [],
-              "subgraph_nodes": [],
-              "sw_functions": [],
-              "type": "Conv"
-            },
-            {
-              "attributes": {
-                "HWUnit": "ARITH_ACC_V2 0"
-              },
-              "id": 52,
-              "inputs": [
-                16
-              ],
-              "macc": 0,
-              "mapping": "NODE_HW",
-              "name": "Gemm_38_conv_10_off_bias_63",
-              "original_nodes": [],
-              "outputs": [
-                30
+                46
               ],
               "scratchs": [],
               "subgraph_nodes": [],
@@ -3004,11 +4628,11 @@
             },
             {
               "attributes": {},
-              "id": 53,
+              "id": 73,
               "inputs": [],
               "macc": 0,
               "mapping": "NODE_NO_X",
-              "name": "Gemm_38_squeeze_y_11",
+              "name": "Reshape_53",
               "original_nodes": [],
               "outputs": [],
               "scratchs": [],
@@ -3022,22 +4646,22 @@
         },
         {
           "attributes": {},
-          "id": 54,
+          "id": 74,
           "inputs": [
-            20
+            31
           ],
           "macc": 0,
           "mapping": "NODE_NO_X",
-          "name": "epoch_8",
+          "name": "epoch_11",
           "original_nodes": [],
           "outputs": [],
           "scratchs": [],
           "subgraph_nodes": [
             {
               "attributes": {},
-              "id": 55,
+              "id": 75,
               "inputs": [
-                20
+                31
               ],
               "macc": 0,
               "mapping": "NODE_NO_X",
@@ -3069,12 +4693,40 @@
             "type": "FLOAT",
             "zero": []
           },
-          "name": "ecg_beat",
+          "name": "ecg_ctx",
           "shape": [
             1,
-            1,
+            3,
             1,
             256
+          ],
+          "shape_map": [
+            "BATCH",
+            "CH",
+            "H",
+            "W"
+          ]
+        },
+        {
+          "c_shape_map": [
+            "BATCH",
+            "CH",
+            "H",
+            "W"
+          ],
+          "data_format": {
+            "quantizer": "NONE",
+            "scale": [],
+            "size": 32,
+            "type": "FLOAT",
+            "zero": []
+          },
+          "name": "rr_feats",
+          "shape": [
+            1,
+            4,
+            1,
+            1
           ],
           "shape_map": [
             "BATCH",
@@ -3100,7 +4752,7 @@
           "name": "logits",
           "shape": [
             1,
-            2
+            3
           ],
           "shape_map": [
             "BATCH",
@@ -3109,7 +4761,7 @@
         }
       ],
       "outputs": [
-        20
+        31
       ]
     }
   ],
@@ -3189,7 +4841,7 @@
     },
     {
       "mpool_id": 9,
-      "node_id": 21,
+      "node_id": 32,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3197,7 +4849,7 @@
     },
     {
       "mpool_id": 8,
-      "node_id": 21,
+      "node_id": 32,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3205,23 +4857,23 @@
     },
     {
       "mpool_id": 1,
-      "node_id": 21,
-      "read_cycles": 17,
-      "reads": 112,
+      "node_id": 32,
+      "read_cycles": 0,
+      "reads": 0,
       "write_cycles": 0,
       "writes": 0
     },
     {
       "mpool_id": 2,
-      "node_id": 21,
-      "read_cycles": 80,
-      "reads": 512,
-      "write_cycles": 640,
-      "writes": 8192
+      "node_id": 32,
+      "read_cycles": 120,
+      "reads": 768,
+      "write_cycles": 960,
+      "writes": 768
     },
     {
       "mpool_id": 3,
-      "node_id": 21,
+      "node_id": 32,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3229,7 +4881,7 @@
     },
     {
       "mpool_id": 4,
-      "node_id": 21,
+      "node_id": 32,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3237,7 +4889,7 @@
     },
     {
       "mpool_id": 5,
-      "node_id": 21,
+      "node_id": 32,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3245,7 +4897,7 @@
     },
     {
       "mpool_id": 6,
-      "node_id": 21,
+      "node_id": 32,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3253,7 +4905,7 @@
     },
     {
       "mpool_id": 7,
-      "node_id": 21,
+      "node_id": 32,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3261,7 +4913,7 @@
     },
     {
       "mpool_id": 9,
-      "node_id": 24,
+      "node_id": 35,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3269,7 +4921,7 @@
     },
     {
       "mpool_id": 8,
-      "node_id": 24,
+      "node_id": 35,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3277,7 +4929,79 @@
     },
     {
       "mpool_id": 1,
-      "node_id": 24,
+      "node_id": 35,
+      "read_cycles": 62,
+      "reads": 400,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 2,
+      "node_id": 35,
+      "read_cycles": 240,
+      "reads": 1540,
+      "write_cycles": 642,
+      "writes": 8208
+    },
+    {
+      "mpool_id": 3,
+      "node_id": 35,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 4,
+      "node_id": 35,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 5,
+      "node_id": 35,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 6,
+      "node_id": 35,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 7,
+      "node_id": 35,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 9,
+      "node_id": 40,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 8,
+      "node_id": 40,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 1,
+      "node_id": 40,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3285,7 +5009,7 @@
     },
     {
       "mpool_id": 2,
-      "node_id": 24,
+      "node_id": 40,
       "read_cycles": 3200,
       "reads": 16384,
       "write_cycles": 640,
@@ -3293,7 +5017,7 @@
     },
     {
       "mpool_id": 3,
-      "node_id": 24,
+      "node_id": 40,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3301,7 +5025,7 @@
     },
     {
       "mpool_id": 4,
-      "node_id": 24,
+      "node_id": 40,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3309,7 +5033,7 @@
     },
     {
       "mpool_id": 5,
-      "node_id": 24,
+      "node_id": 40,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3317,7 +5041,7 @@
     },
     {
       "mpool_id": 6,
-      "node_id": 24,
+      "node_id": 40,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3325,7 +5049,7 @@
     },
     {
       "mpool_id": 7,
-      "node_id": 24,
+      "node_id": 40,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3333,7 +5057,7 @@
     },
     {
       "mpool_id": 9,
-      "node_id": 29,
+      "node_id": 45,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3341,7 +5065,7 @@
     },
     {
       "mpool_id": 8,
-      "node_id": 29,
+      "node_id": 45,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3349,7 +5073,7 @@
     },
     {
       "mpool_id": 1,
-      "node_id": 29,
+      "node_id": 45,
       "read_cycles": 400,
       "reads": 2560,
       "write_cycles": 0,
@@ -3357,7 +5081,7 @@
     },
     {
       "mpool_id": 2,
-      "node_id": 29,
+      "node_id": 45,
       "read_cycles": 384,
       "reads": 2048,
       "write_cycles": 640,
@@ -3365,7 +5089,7 @@
     },
     {
       "mpool_id": 3,
-      "node_id": 29,
+      "node_id": 45,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3373,7 +5097,7 @@
     },
     {
       "mpool_id": 4,
-      "node_id": 29,
+      "node_id": 45,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3381,7 +5105,7 @@
     },
     {
       "mpool_id": 5,
-      "node_id": 29,
+      "node_id": 45,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3389,7 +5113,7 @@
     },
     {
       "mpool_id": 6,
-      "node_id": 29,
+      "node_id": 45,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3397,7 +5121,7 @@
     },
     {
       "mpool_id": 7,
-      "node_id": 29,
+      "node_id": 45,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3405,7 +5129,7 @@
     },
     {
       "mpool_id": 9,
-      "node_id": 35,
+      "node_id": 51,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3413,7 +5137,7 @@
     },
     {
       "mpool_id": 8,
-      "node_id": 35,
+      "node_id": 51,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3421,7 +5145,7 @@
     },
     {
       "mpool_id": 1,
-      "node_id": 35,
+      "node_id": 51,
       "read_cycles": 1200,
       "reads": 7680,
       "write_cycles": 0,
@@ -3429,7 +5153,7 @@
     },
     {
       "mpool_id": 2,
-      "node_id": 35,
+      "node_id": 51,
       "read_cycles": 1344,
       "reads": 14336,
       "write_cycles": 1520,
@@ -3437,7 +5161,7 @@
     },
     {
       "mpool_id": 3,
-      "node_id": 35,
+      "node_id": 51,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3445,7 +5169,7 @@
     },
     {
       "mpool_id": 4,
-      "node_id": 35,
+      "node_id": 51,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3453,7 +5177,7 @@
     },
     {
       "mpool_id": 5,
-      "node_id": 35,
+      "node_id": 51,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3461,7 +5185,7 @@
     },
     {
       "mpool_id": 6,
-      "node_id": 35,
+      "node_id": 51,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3469,7 +5193,7 @@
     },
     {
       "mpool_id": 7,
-      "node_id": 35,
+      "node_id": 51,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3477,7 +5201,7 @@
     },
     {
       "mpool_id": 9,
-      "node_id": 41,
+      "node_id": 57,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3485,7 +5209,7 @@
     },
     {
       "mpool_id": 8,
-      "node_id": 41,
+      "node_id": 57,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3493,7 +5217,7 @@
     },
     {
       "mpool_id": 1,
-      "node_id": 41,
+      "node_id": 57,
       "read_cycles": 1440,
       "reads": 9216,
       "write_cycles": 0,
@@ -3501,7 +5225,7 @@
     },
     {
       "mpool_id": 2,
-      "node_id": 41,
+      "node_id": 57,
       "read_cycles": 1080,
       "reads": 13824,
       "write_cycles": 1130,
@@ -3509,7 +5233,7 @@
     },
     {
       "mpool_id": 3,
-      "node_id": 41,
+      "node_id": 57,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3517,7 +5241,7 @@
     },
     {
       "mpool_id": 4,
-      "node_id": 41,
+      "node_id": 57,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3525,7 +5249,7 @@
     },
     {
       "mpool_id": 5,
-      "node_id": 41,
+      "node_id": 57,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3533,7 +5257,7 @@
     },
     {
       "mpool_id": 6,
-      "node_id": 41,
+      "node_id": 57,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3541,7 +5265,7 @@
     },
     {
       "mpool_id": 7,
-      "node_id": 41,
+      "node_id": 57,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3549,7 +5273,7 @@
     },
     {
       "mpool_id": 9,
-      "node_id": 46,
+      "node_id": 62,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3557,7 +5281,7 @@
     },
     {
       "mpool_id": 8,
-      "node_id": 46,
+      "node_id": 62,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3565,23 +5289,167 @@
     },
     {
       "mpool_id": 1,
-      "node_id": 46,
-      "read_cycles": 106,
-      "reads": 2048,
+      "node_id": 62,
+      "read_cycles": 0,
+      "reads": 0,
       "write_cycles": 0,
       "writes": 0
     },
     {
       "mpool_id": 2,
-      "node_id": 46,
-      "read_cycles": 6,
-      "reads": 128,
+      "node_id": 62,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 3,
+      "node_id": 62,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 4,
+      "node_id": 62,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 5,
+      "node_id": 62,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 6,
+      "node_id": 62,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 7,
+      "node_id": 62,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 9,
+      "node_id": 64,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 8,
+      "node_id": 64,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 1,
+      "node_id": 64,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 2,
+      "node_id": 64,
+      "read_cycles": 12,
+      "reads": 80,
+      "write_cycles": 12,
+      "writes": 80
+    },
+    {
+      "mpool_id": 3,
+      "node_id": 64,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 4,
+      "node_id": 64,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 5,
+      "node_id": 64,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 6,
+      "node_id": 64,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 7,
+      "node_id": 64,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 9,
+      "node_id": 66,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 8,
+      "node_id": 66,
+      "read_cycles": 0,
+      "reads": 0,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 1,
+      "node_id": 66,
+      "read_cycles": 133,
+      "reads": 2560,
+      "write_cycles": 0,
+      "writes": 0
+    },
+    {
+      "mpool_id": 2,
+      "node_id": 66,
+      "read_cycles": 8,
+      "reads": 160,
       "write_cycles": 5,
       "writes": 32
     },
     {
       "mpool_id": 3,
-      "node_id": 46,
+      "node_id": 66,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3589,7 +5457,7 @@
     },
     {
       "mpool_id": 4,
-      "node_id": 46,
+      "node_id": 66,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3597,7 +5465,7 @@
     },
     {
       "mpool_id": 5,
-      "node_id": 46,
+      "node_id": 66,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3605,7 +5473,7 @@
     },
     {
       "mpool_id": 6,
-      "node_id": 46,
+      "node_id": 66,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3613,7 +5481,7 @@
     },
     {
       "mpool_id": 7,
-      "node_id": 46,
+      "node_id": 66,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3621,7 +5489,7 @@
     },
     {
       "mpool_id": 9,
-      "node_id": 50,
+      "node_id": 70,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3629,7 +5497,7 @@
     },
     {
       "mpool_id": 8,
-      "node_id": 50,
+      "node_id": 70,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3637,23 +5505,23 @@
     },
     {
       "mpool_id": 1,
-      "node_id": 50,
-      "read_cycles": 3,
-      "reads": 64,
+      "node_id": 70,
+      "read_cycles": 5,
+      "reads": 96,
       "write_cycles": 0,
       "writes": 0
     },
     {
       "mpool_id": 2,
-      "node_id": 50,
+      "node_id": 70,
       "read_cycles": 1,
       "reads": 32,
       "write_cycles": 0,
-      "writes": 2
+      "writes": 3
     },
     {
       "mpool_id": 3,
-      "node_id": 50,
+      "node_id": 70,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3661,7 +5529,7 @@
     },
     {
       "mpool_id": 4,
-      "node_id": 50,
+      "node_id": 70,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3669,7 +5537,7 @@
     },
     {
       "mpool_id": 5,
-      "node_id": 50,
+      "node_id": 70,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3677,7 +5545,7 @@
     },
     {
       "mpool_id": 6,
-      "node_id": 50,
+      "node_id": 70,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3685,7 +5553,7 @@
     },
     {
       "mpool_id": 7,
-      "node_id": 50,
+      "node_id": 70,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3693,7 +5561,7 @@
     },
     {
       "mpool_id": 9,
-      "node_id": 54,
+      "node_id": 74,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3701,7 +5569,7 @@
     },
     {
       "mpool_id": 8,
-      "node_id": 54,
+      "node_id": 74,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3709,7 +5577,7 @@
     },
     {
       "mpool_id": 1,
-      "node_id": 54,
+      "node_id": 74,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3717,7 +5585,7 @@
     },
     {
       "mpool_id": 2,
-      "node_id": 54,
+      "node_id": 74,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3725,7 +5593,7 @@
     },
     {
       "mpool_id": 3,
-      "node_id": 54,
+      "node_id": 74,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3733,7 +5601,7 @@
     },
     {
       "mpool_id": 4,
-      "node_id": 54,
+      "node_id": 74,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3741,7 +5609,7 @@
     },
     {
       "mpool_id": 5,
-      "node_id": 54,
+      "node_id": 74,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3749,7 +5617,7 @@
     },
     {
       "mpool_id": 6,
-      "node_id": 54,
+      "node_id": 74,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3757,7 +5625,7 @@
     },
     {
       "mpool_id": 7,
-      "node_id": 54,
+      "node_id": 74,
       "read_cycles": 0,
       "reads": 0,
       "write_cycles": 0,
@@ -3765,7 +5633,7 @@
     }
   ],
   "memory_footprint": {
-    "activations": 18688,
+    "activations": 19296,
     "ec_blobs": 0,
     "ec_blobs_bss": 0,
     "io": [
@@ -3778,7 +5646,7 @@
     "toolchain": null,
     "toolchain_flash": 0,
     "toolchain_ram": 0,
-    "weights": 22561
+    "weights": 23889
   },
   "memory_pools": [
     {
@@ -3814,7 +5682,17 @@
         15,
         16,
         17,
-        18
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
       ],
       "cacheable": "CACHEABLE_OFF",
       "fname": "atonbuf.AXISRAM5.raw",
@@ -3826,7 +5704,7 @@
       "rights": "ACC_WRITE",
       "size_bytes": 458752,
       "subpools": [],
-      "used_size_bytes": 22561,
+      "used_size_bytes": 23889,
       "user_allocated": false
     },
     {
@@ -3845,18 +5723,24 @@
         "write_power": 16.201
       },
       "buffers": [
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
         29,
-        30
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
       ],
       "cacheable": "CACHEABLE_OFF",
       "fname": "atonbuf.AXISRAM4.raw",
@@ -3868,7 +5752,7 @@
       "rights": "ACC_WRITE",
       "size_bytes": 458752,
       "subpools": [],
-      "used_size_bytes": 18688,
+      "used_size_bytes": 19296,
       "user_allocated": false
     },
     {
@@ -4106,7 +5990,7 @@
         1,
         4
       ],
-      "used_size_bytes": 1988641,
+      "used_size_bytes": 1989969,
       "user_allocated": false
     }
   ],
@@ -4120,19 +6004,27 @@
       "ops": 0
     },
     {
-      "average_acc_power_mw": 26,
-      "average_memory_power_mw": 8,
+      "average_acc_power_mw": 0,
+      "average_memory_power_mw": 0,
+      "compute_cycles": 0,
+      "max_cycles": 960,
+      "node_id": 32,
+      "ops": 0
+    },
+    {
+      "average_acc_power_mw": 35,
+      "average_memory_power_mw": 10,
       "compute_cycles": 4096,
       "max_cycles": 4096,
-      "node_id": 21,
-      "ops": 57344
+      "node_id": 35,
+      "ops": 172176
     },
     {
       "average_acc_power_mw": 28,
       "average_memory_power_mw": 20,
       "compute_cycles": 4096,
       "max_cycles": 4096,
-      "node_id": 24,
+      "node_id": 40,
       "ops": 10240
     },
     {
@@ -4140,7 +6032,7 @@
       "average_memory_power_mw": 7,
       "compute_cycles": 4096,
       "max_cycles": 4096,
-      "node_id": 29,
+      "node_id": 45,
       "ops": 661504
     },
     {
@@ -4148,7 +6040,7 @@
       "average_memory_power_mw": 22,
       "compute_cycles": 7680,
       "max_cycles": 7680,
-      "node_id": 35,
+      "node_id": 51,
       "ops": 987648
     },
     {
@@ -4156,31 +6048,47 @@
       "average_memory_power_mw": 17,
       "compute_cycles": 9216,
       "max_cycles": 9216,
-      "node_id": 41,
-      "ops": 591936
-    },
-    {
-      "average_acc_power_mw": 12,
-      "average_memory_power_mw": 14,
-      "compute_cycles": 683,
-      "max_cycles": 683,
-      "node_id": 46,
-      "ops": 4160
-    },
-    {
-      "average_acc_power_mw": 9,
-      "average_memory_power_mw": 20,
-      "compute_cycles": 22,
-      "max_cycles": 22,
-      "node_id": 50,
-      "ops": 130
+      "node_id": 57,
+      "ops": 591872
     },
     {
       "average_acc_power_mw": 0,
       "average_memory_power_mw": 0,
       "compute_cycles": 0,
       "max_cycles": 0,
-      "node_id": 54,
+      "node_id": 62,
+      "ops": 0
+    },
+    {
+      "average_acc_power_mw": 5,
+      "average_memory_power_mw": 8,
+      "compute_cycles": 80,
+      "max_cycles": 80,
+      "node_id": 64,
+      "ops": 80
+    },
+    {
+      "average_acc_power_mw": 12,
+      "average_memory_power_mw": 14,
+      "compute_cycles": 854,
+      "max_cycles": 854,
+      "node_id": 66,
+      "ops": 5184
+    },
+    {
+      "average_acc_power_mw": 9,
+      "average_memory_power_mw": 18,
+      "compute_cycles": 32,
+      "max_cycles": 32,
+      "node_id": 70,
+      "ops": 195
+    },
+    {
+      "average_acc_power_mw": 0,
+      "average_memory_power_mw": 0,
+      "compute_cycles": 0,
+      "max_cycles": 0,
+      "node_id": 74,
       "ops": 0
     }
   ]

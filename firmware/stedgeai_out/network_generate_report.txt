@@ -1,97 +1,103 @@
 ST Edge AI Core v4.1.0-20732 33a7f37f5
-Created date          : 2026-12-16 22:37:50
+Created date          : 2026-12-18 20:20:35
 Parameters            : generate --model export/ecg_cnn_int8_qdq.onnx --target stm32n6 --st-neural-art n6-noextmem@/opt/ST/STEdgeAI/4.1/Utilities/scripts/N6_scripts/user_neuralart.json --output firmware/stedgeai_out --workspace /tmp/stedgeai_ws
 
 Model name - ecg_cnn_int8_qdq
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
 m_id   layer (original)                                    oshape                 param/size          macc                     connected to 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-0      ecg_beat ()                                         [b:1,h:1,w:256,c:1]                                                              
+0      ecg_ctx ()                                          [b:1,h:1,w:256,c:3]                                                              
+       rr_feats ()                                         [b:1,h:1,w:1,c:4]                                                                
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-1      classifier_1_bias_const (DequantizeLinear)          [b:32]                 32/128                                                    
+9      ecg_ctx_QuantizeLinear_Output (QuantizeLinear)      [b:1,h:1,w:256,c:3]                       1,536                          ecg_ctx 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-2      classifier_1_weigh..tput_const (DequantizeLinear)   [b:32,c:64]            2,048/8,192                                               
+16     rr_feats_QuantizeLinear_Output (QuantizeLinear)     [b:1,h:1,w:1,c:4]                             8                         rr_feats 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-3      classifier_3_bias_const (DequantizeLinear)          [b:2]                  2/8                                                       
+17     ecg_ctx_Dequantize..ear_Output (DequantizeLinear)   [b:1,h:1,w:256,c:3]                       1,536    ecg_ctx_QuantizeLinear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-4      classifier_3_weigh..tput_const (DequantizeLinear)   [b:2,c:32]             64/256                                                    
+18     rr_feats_Dequantiz..ear_Output (DequantizeLinear)   [b:1,h:1,w:1,c:4]                             8   rr_feats_QuantizeLinear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-5      ecg_beat_QuantizeLinear_Output (QuantizeLinear)     [b:1,h:1,w:256,c:1]                         512                         ecg_beat 
+19     _relu1_Relu_output_0 (Conv)                         [b:1,h:1,w:256,c:16]   352/1,408         86,032   ecg_ctx_Dequantize..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-14     ecg_beat_Dequantiz..ear_Output (DequantizeLinear)   [b:1,h:1,w:256,c:1]                         512   ecg_beat_QuantizeLinear_Output 
+20     _rr_relu_Relu_output_0 (Conv)                       [b:1,h:1,w:1,c:16]     80/320                80   rr_feats_Dequantiz..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-15     _features_features..u_output_0 (Conv)               [b:1,h:1,w:256,c:16]   128/512           28,688   ecg_beat_Dequantiz..ear_Output 
+21     _relu1_Relu_output..ear_Output (QuantizeLinear)     [b:1,h:1,w:256,c:16]                      8,192             _relu1_Relu_output_0 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-16     _features_features..ear_Output (QuantizeLinear)     [b:1,h:1,w:256,c:16]                      8,192   _features_features..u_output_0 
+22     _rr_relu_Relu_outp..ear_Output (QuantizeLinear)     [b:1,h:1,w:1,c:16]                           32           _rr_relu_Relu_output_0 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-17     _features_features..ear_Output (DequantizeLinear)   [b:1,h:1,w:256,c:16]                      8,192   _features_features..ear_Output 
+23     _relu1_Relu_output..ear_Output (DequantizeLinear)   [b:1,h:1,w:256,c:16]                      8,192   _relu1_Relu_output..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-18     _features_features..l_output_0 (MaxPool)            [b:1,h:1,w:128,c:16]                      4,096   _features_features..ear_Output 
+24     _rr_relu_Relu_outp..ear_Output (DequantizeLinear)   [b:1,h:1,w:1,c:16]                           32   _rr_relu_Relu_outp..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-19     _features_features..ear_Output (QuantizeLinear)     [b:1,h:1,w:128,c:16]                      4,096   _features_features..l_output_0 
+25     _pool1_MaxPool_output_0 (MaxPool)                   [b:1,h:1,w:128,c:16]                      4,096   _relu1_Relu_output..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-20     _features_features..ear_Output (DequantizeLinear)   [b:1,h:1,w:128,c:16]                      4,096   _features_features..ear_Output 
+26     _pool1_MaxPool_out..ear_Output (QuantizeLinear)     [b:1,h:1,w:128,c:16]                      4,096          _pool1_MaxPool_output_0 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-21     _features_features..u_output_0 (Conv)               [b:1,h:1,w:128,c:32]   2,592/10,368     327,712   _features_features..ear_Output 
+27     _pool1_MaxPool_out..ear_Output (DequantizeLinear)   [b:1,h:1,w:128,c:16]                      4,096   _pool1_MaxPool_out..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-22     _features_features..ear_Output (QuantizeLinear)     [b:1,h:1,w:128,c:32]                      8,192   _features_features..u_output_0 
+28     _relu2_Relu_output_0 (Conv)                         [b:1,h:1,w:128,c:32]   2,592/10,368     327,712   _pool1_MaxPool_out..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-23     _features_features..ear_Output (DequantizeLinear)   [b:1,h:1,w:128,c:32]                      8,192   _features_features..ear_Output 
+29     _relu2_Relu_output..ear_Output (QuantizeLinear)     [b:1,h:1,w:128,c:32]                      8,192             _relu2_Relu_output_0 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-24     _features_features..l_output_0 (MaxPool)            [b:1,h:1,w:64,c:32]                       4,096   _features_features..ear_Output 
+30     _relu2_Relu_output..ear_Output (DequantizeLinear)   [b:1,h:1,w:128,c:32]                      8,192   _relu2_Relu_output..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-25     _features_features..ear_Output (QuantizeLinear)     [b:1,h:1,w:64,c:32]                       4,096   _features_features..l_output_0 
+31     _pool2_MaxPool_output_0 (MaxPool)                   [b:1,h:1,w:64,c:32]                       4,096   _relu2_Relu_output..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-26     _features_features..ear_Output (DequantizeLinear)   [b:1,h:1,w:64,c:32]                       4,096   _features_features..ear_Output 
+32     _pool2_MaxPool_out..ear_Output (QuantizeLinear)     [b:1,h:1,w:64,c:32]                       4,096          _pool2_MaxPool_output_0 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-27     _features_features..u_output_0 (Conv)               [b:1,h:1,w:64,c:48]    7,728/30,912     491,568   _features_features..ear_Output 
+33     _pool2_MaxPool_out..ear_Output (DequantizeLinear)   [b:1,h:1,w:64,c:32]                       4,096   _pool2_MaxPool_out..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-28     _features_features..ear_Output (QuantizeLinear)     [b:1,h:1,w:64,c:48]                       6,144   _features_features..u_output_0 
+34     _relu3_Relu_output_0 (Conv)                         [b:1,h:1,w:64,c:48]    7,728/30,912     491,568   _pool2_MaxPool_out..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-29     _features_features..ear_Output (DequantizeLinear)   [b:1,h:1,w:64,c:48]                       6,144   _features_features..ear_Output 
+35     _relu3_Relu_output..ear_Output (QuantizeLinear)     [b:1,h:1,w:64,c:48]                       6,144             _relu3_Relu_output_0 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-30     _features_features..l_output_0 (MaxPool)            [b:1,h:1,w:32,c:48]                       3,072   _features_features..ear_Output 
+36     _relu3_Relu_output..ear_Output (DequantizeLinear)   [b:1,h:1,w:64,c:48]                       6,144   _relu3_Relu_output..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-31     _features_features..ear_Output (QuantizeLinear)     [b:1,h:1,w:32,c:48]                       3,072   _features_features..l_output_0 
+37     _pool3_MaxPool_output_0 (MaxPool)                   [b:1,h:1,w:32,c:48]                       3,072   _relu3_Relu_output..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-32     _features_features..ear_Output (DequantizeLinear)   [b:1,h:1,w:32,c:48]                       3,072   _features_features..ear_Output 
+38     _pool3_MaxPool_out..ear_Output (QuantizeLinear)     [b:1,h:1,w:32,c:48]                       3,072          _pool3_MaxPool_output_0 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-33     _features_features..u_output_0 (Conv)               [b:1,h:1,w:32,c:64]    9,280/37,120     294,976   _features_features..ear_Output 
+39     _pool3_MaxPool_out..ear_Output (DequantizeLinear)   [b:1,h:1,w:32,c:48]                       3,072   _pool3_MaxPool_out..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-34     _features_features..ear_Output (QuantizeLinear)     [b:1,h:1,w:32,c:64]                       4,096   _features_features..u_output_0 
+40     _relu4_Relu_output_0 (Conv)                         [b:1,h:1,w:32,c:64]    9,280/37,120     294,976   _pool3_MaxPool_out..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-35     _features_features..ear_Output (DequantizeLinear)   [b:1,h:1,w:32,c:64]                       4,096   _features_features..ear_Output 
+41     _relu4_Relu_output..ear_Output (QuantizeLinear)     [b:1,h:1,w:32,c:64]                       4,096             _relu4_Relu_output_0 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-36     _features_features..l_output_0 (AveragePool)        [b:1,h:1,w:1,c:64]                        2,048   _features_features..ear_Output 
+42     _relu4_Relu_output..ear_Output (DequantizeLinear)   [b:1,h:1,w:32,c:64]                       4,096   _relu4_Relu_output..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-37     _features_features..ear_Output (QuantizeLinear)     [b:1,h:1,w:1,c:64]                          128   _features_features..l_output_0 
+43     _pool4_AveragePool_output_0 (AveragePool)           [b:1,h:1,w:1,c:64]                        2,048   _relu4_Relu_output..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-38     _features_features..ear_Output (DequantizeLinear)   [b:1,h:1,w:1,c:64]                          128   _features_features..ear_Output 
+44     _pool4_AveragePool..ear_Output (QuantizeLinear)     [b:1,h:1,w:1,c:64]                          128      _pool4_AveragePool_output_0 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-39     _classifier_classi..n_output_0 (Flatten)            [b:1,c:64]                                        _features_features..ear_Output 
+45     _pool4_AveragePool..ear_Output (DequantizeLinear)   [b:1,h:1,w:1,c:64]                          128   _pool4_AveragePool..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-40     _classifier_classi..ear_Output (QuantizeLinear)     [b:1,c:64]                                  128   _classifier_classi..n_output_0 
+46     _Concat_output_0 (Concat)                           [b:1,h:1,w:1,c:80]                                _pool4_AveragePool..ear_Output 
+                                                                                                             _rr_relu_Relu_outp..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-41     _classifier_classi..ear_Output (DequantizeLinear)   [b:1,c:64]                                  128   _classifier_classi..ear_Output 
+47     _Concat_output_0_Q..ear_Output (QuantizeLinear)     [b:1,h:1,w:1,c:80]                          160                 _Concat_output_0 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-42     _classifier_classi..u_output_0 (Gemm)               [b:1,c:32]                                2,080   _classifier_classi..ear_Output 
-                                                                                                             classifier_1_weigh..tput_const 
-                                                                                                                    classifier_1_bias_const 
+48     _Concat_output_0_D..ear_Output (DequantizeLinear)   [b:1,h:1,w:1,c:80]                          160   _Concat_output_0_Q..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-43     _classifier_classi..ear_Output (QuantizeLinear)     [b:1,c:32]                                   64   _classifier_classi..u_output_0 
+49     _head_relu_Relu_output_0 (Conv)                     [b:1,h:1,w:1,c:32]     2,592/10,368       2,592   _Concat_output_0_D..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-44     _classifier_classi..ear_Output (DequantizeLinear)   [b:1,c:32]                                   64   _classifier_classi..ear_Output 
+50     _head_relu_Relu_ou..ear_Output (QuantizeLinear)     [b:1,h:1,w:1,c:32]                           64         _head_relu_Relu_output_0 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-45     logits_QuantizeLinear_Input (Gemm)                  [b:1,c:2]                                    66   _classifier_classi..ear_Output 
-                                                                                                             classifier_3_weigh..tput_const 
-                                                                                                                    classifier_3_bias_const 
+51     _head_relu_Relu_ou..ear_Output (DequantizeLinear)   [b:1,h:1,w:1,c:32]                           64   _head_relu_Relu_ou..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-46     logits_QuantizeLinear_Output (QuantizeLinear)       [b:1,c:2]                                     4      logits_QuantizeLinear_Input 
+52     _head_out_Conv_output_0 (Conv)                      [b:1,h:1,w:1,c:3]      99/396                99   _head_relu_Relu_ou..ear_Output 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-47     logits (DequantizeLinear)                           [b:1,c:2]                                     4     logits_QuantizeLinear_Output 
+53     _head_out_Conv_out..ear_Output (QuantizeLinear)     [b:1,h:1,w:1,c:3]                             6          _head_out_Conv_output_0 
+------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
+54     _head_out_Conv_out..ear_Output (DequantizeLinear)   [b:1,h:1,w:1,c:3]                             6   _head_out_Conv_out..ear_Output 
+------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
+55     logits_QuantizeLinear_Input (Flatten)               [b:1,c:3]                                         _head_out_Conv_out..ear_Output 
+------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
+56     logits_QuantizeLinear_Output (QuantizeLinear)       [b:1,c:3]                                     6      logits_QuantizeLinear_Input 
+------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
+57     logits (DequantizeLinear)                           [b:1,c:3]                                     6     logits_QuantizeLinear_Output 
        stai_output_0 (None)                                                                                                          logits 
 ------ --------------------------------------------------- ---------------------- -------------- --------- -------------------------------- 
-model: macc=1,235,850 weights=87,496 activations=-- io=--
+model: macc=1,296,027 weights=90,892 activations=-- io=--
 
 
 
@@ -109,28 +115,28 @@ Memory usage information  (input/output buffers are included in activations)
 	cpuRAM1    [0x34064000 - 0x34064000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
 	cpuRAM2    [0x34100000 - 0x34200000]:          0  B /      1.000 MB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
 	npuRAM3    [0x34200000 - 0x34270000]:          0  B /    448.000 kB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
-	npuRAM4    [0x34270000 - 0x342E0000]:     18.250 kB /    448.000 kB  (  4.07 % used) -- weights:          0  B (  0.00 % used)  activations:     18.250 kB (  4.07 % used)
-	npuRAM5    [0x342E0000 - 0x34350000]:     22.032 kB /    448.000 kB  (  4.92 % used) -- weights:     22.032 kB (  4.92 % used)  activations:          0  B (  0.00 % used)
+	npuRAM4    [0x34270000 - 0x342E0000]:     18.844 kB /    448.000 kB  (  4.21 % used) -- weights:          0  B (  0.00 % used)  activations:     18.844 kB (  4.21 % used)
+	npuRAM5    [0x342E0000 - 0x34350000]:     23.329 kB /    448.000 kB  (  5.21 % used) -- weights:     23.329 kB (  5.21 % used)  activations:          0  B (  0.00 % used)
 	npuRAM6    [0x34350000 - 0x343C0000]:          0  B /    448.000 kB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
 	octoFlash  [0x71000000 - 0x71000000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
 	hyperRAM   [0x90000000 - 0x90000000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
 ---
-Total:                                            40.282 kB                                  -- weights:     22.032 kB                  activations:     18.250 kB                   
+Total:                                            42.173 kB                                  -- weights:     23.329 kB                  activations:     18.844 kB                   
 ====================================================================================
 
 
 Used memory ranges
 ------------------------------------------------------------------------------------
-	npuRAM4    [0x34270000 - 0x342E0000]: 0x34270000-0x34274900
-	npuRAM5    [0x342E0000 - 0x34350000]: 0x342E0000-0x342E5830
+	npuRAM4    [0x34270000 - 0x342E0000]: 0x34270000-0x34274B60
+	npuRAM5    [0x342E0000 - 0x34350000]: 0x342E0000-0x342E5D60
 ====================================================================================
 
 Epochs details
 ------------------------------------------------------------------------------------
-Total number of epochs                               7
+Total number of epochs                               9
 >> pure software (SW) epochs                         0
 >> hybrid epochs (using both software and hardware)  0
->> pure hardware (HW or EC) epochs                   7  (implemented in 0 epoch controller blobs/meta epochs)
+>> pure hardware (HW or EC) epochs                   9  (implemented in 0 epoch controller blobs/meta epochs)
 ---
 +----------+------+---------+
 | epoch ID | Type | Details |
@@ -141,7 +147,9 @@ Total number of epochs                               7
 | epoch_4  |  HW  |         |
 | epoch_5  |  HW  |         |
 | epoch_6  |  HW  |         |
-| epoch_7  |  HW  |         |
+| epoch_8  |  HW  |         |
+| epoch_9  |  HW  |         |
+| epoch_10 |  HW  |         |
 +----------+------+---------+
 ==================================================================================== 
 

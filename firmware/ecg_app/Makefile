@@ -1,9 +1,13 @@
 # Makefile for ECG Arrhythmia Monitor on STM32N6570-DK (FSBL + Secure App)
-GCC_PATH ?= /opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin
-CC := $(GCC_PATH)/arm-none-eabi-gcc
-AS := $(GCC_PATH)/arm-none-eabi-gcc -x assembler-with-cpp
-CP := $(GCC_PATH)/arm-none-eabi-objcopy
-SZ := $(GCC_PATH)/arm-none-eabi-size
+# Override tool paths cleanly for portability across workstations / CI:
+#   make STEDGEAI_DIR=/path/to/STEdgeAI/4.1 GCC_PATH=/path/to/arm-gnu/bin
+STEDGEAI_DIR ?= /opt/ST/STEdgeAI/4.1
+CUBEIDE_GNU_TOOLS ?= /opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin
+GCC_PATH ?= $(if $(wildcard $(CUBEIDE_GNU_TOOLS)/arm-none-eabi-gcc),$(CUBEIDE_GNU_TOOLS),)
+CC := $(if $(GCC_PATH),$(GCC_PATH)/arm-none-eabi-gcc,arm-none-eabi-gcc)
+AS := $(if $(GCC_PATH),$(GCC_PATH)/arm-none-eabi-gcc,arm-none-eabi-gcc) -x assembler-with-cpp
+CP := $(if $(GCC_PATH),$(GCC_PATH)/arm-none-eabi-objcopy,arm-none-eabi-objcopy)
+SZ := $(if $(GCC_PATH),$(GCC_PATH)/arm-none-eabi-size,arm-none-eabi-size)
 
 BUILD := build
 CPU := -mcpu=cortex-m55 -mcmse -mthumb -mfpu=auto -mfloat-abi=hard
@@ -72,6 +76,7 @@ APP_INC := \
 
 APP_SRCS := \
   App/Src/main.c \
+  App/Src/ecg_dsp.c \
   App/Src/ui_gfx.c \
   App/Src/network.c \
   App/Src/stm32n6xx_it.c \
@@ -153,7 +158,7 @@ $(BUILD)/app/startup.o: $(APP_ASM)
 	$(AS) $(COMMON_FLAGS) -c $< -o $@
 
 $(BUILD)/ecg_app.elf: $(APP_OBJS) App/STM32N657X0HXQ_FLASH.ld
-	$(CC) $(CPU) -specs=nano.specs -TApp/STM32N657X0HXQ_FLASH.ld -L/opt/ST/STEdgeAI/4.1/Middlewares/ST/AI/Lib/GCC/ARMCortexM55 -Wl,--gc-sections -Wl,--print-memory-usage -u _printf_float -Wl,-Map=$(BUILD)/ecg_app.map $(APP_OBJS) -l:NetworkRuntime1210_CM55_GCC.a -lc -lm -lnosys -o $@
+	$(CC) $(CPU) -specs=nano.specs -TApp/STM32N657X0HXQ_FLASH.ld -L$(STEDGEAI_DIR)/Middlewares/ST/AI/Lib/GCC/ARMCortexM55 -Wl,--gc-sections -Wl,--print-memory-usage -u _printf_float -Wl,-Map=$(BUILD)/ecg_app.map $(APP_OBJS) -l:NetworkRuntime1210_CM55_GCC.a -lc -lm -lnosys -o $@
 	$(SZ) $@
 
 $(BUILD)/ecg_app.bin: $(BUILD)/ecg_app.elf

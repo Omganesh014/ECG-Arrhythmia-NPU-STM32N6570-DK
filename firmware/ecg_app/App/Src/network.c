@@ -60,9 +60,9 @@
 #  define LL_ATON_DBG_BUFFER_INFO_EXCLUDED 0
 #endif
 
-/* global pool 0 is 22.03 KB */
+/* global pool 0 is 23.33 KB */
 /* index=0 file postfix=AXISRAM5 name=npuRAM5 offset=0x342e0000  absolute_mode size=458752 READ_WRITE THROUGHPUT=HIGH LATENCY=LOW byte width=8 freq ratio=1.25 burst max length=MAXINT burst penalty=0 pipelined=ON cacheable=OFF read_power=18.531 write_power=16.201 use4initializers=NO score=94  */
-/* global pool 1 is 18.25 KB */
+/* global pool 1 is 18.84 KB */
 /* index=1 file postfix=AXISRAM4 name=npuRAM4 offset=0x34270000  absolute_mode size=458752 READ_WRITE THROUGHPUT=HIGH LATENCY=LOW byte width=8 freq ratio=1.25 burst max length=MAXINT burst penalty=0 pipelined=ON cacheable=OFF read_power=18.531 write_power=16.201 use4initializers=NO score=94  */
 /* global pool 2 is ? */
 /* index=2 file postfix=AXISRAM3 name=npuRAM3 offset=0x34200000  absolute_mode size=458752 READ_WRITE THROUGHPUT=HIGH LATENCY=LOW byte width=8 freq ratio=1.25 burst max length=MAXINT burst penalty=0 pipelined=ON cacheable=OFF read_power=18.531 write_power=16.201 use4initializers=NO score=94  */
@@ -151,9 +151,10 @@ bool LL_ATON_EC_Inference_Init_network(void)
   return true;
 }
 
-/* scheduling epoch=0    nodes=19  ------------------------------------------------------------------- */
+/* scheduling epoch=0    nodes=30  ------------------------------------------------------------------- */
 
 /* scheduling epoch=1    nodes=2   ------------------------------------------------------------------- */
+/* no resources allocated to kind=Identity node=Identity_inserted_id164 */
 
 
 static void LL_ATON_Start_EpochBlock_1(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
@@ -161,59 +162,136 @@ static void LL_ATON_Start_EpochBlock_1(const LL_ATON_RT_EpochBlockItem_t *epoch_
   LL_ATON_LIB_UNUSED(epoch_block);
   LL_ATON_LIB_UNUSED(nn_instance);
 
-  /* Unit= 10 [CONV_ACC_V2 0] */
-  /* kind=Conv node=Conv2D_8_subm_0 */
-  static const LL_Convacc_InitTypeDef Conv2D_8_subm_0_init1 = {
-    .simd = 2,
-    .fsub = -19,
-    .vshift = 0,
-    .accumulate = 0,
-    .rounding_f = 0,
-    .saturation_f = 0,
-    .round_mode_f = 0,
-    .f_unsigned = 0,
-    .k_unsigned = 0,
-    .deepmode = 0,
-    .dss2mode = 0,
-    .kseten = 0,
-    .zfbias = 0,
-    .inbytes_f = 2,
-    .shift_f = 0,
-    .shift_a = 0,
-    .rounding_o = 1,
-    .saturation_o = 1,
-    .round_mode_o = 1,
-    .relu_mode_o = 0,
-    .outbytes_o = 2,
-    .shift_o = 0,
-    .raw_o = 0,
-    .fWidth = 256,
-    .fHeight = 1,
-    .kernelWidth = 6,
-    .kernelHeight = 1,
-    .nKernels = 4,
-    .batchDepth = 1,
-    .hstride = 1,
-    .vstride = 1,
-    .left_padding = 3,
-    .right_padding = 2,
-    .top_padding = 0,
-    .bot_padding = 0,
-    .left_crop = 0,
-    .right_crop = 255,
-    .top_crop = 0,
-    .bot_crop = 0,
+  /* Unit= 28 [NULL_UNIT 0] */
+  /* kind=Identity node=Identity_inserted_id164 */
+  /* node=Identity_inserted_id164 satisfies input and output adjacency (DMA->DMA) and can be omitted */
+
+  /* Dma inputs units to cycle: */
+  /* Unit= 3 [STREAM_ENG_V2 3] */
+  /* Emit conf for STREAM_ENG_V2 node=Identity_inserted_id164 input ports=0 range=1[0,768] */
+
+  static const LL_Streng_TensorInitTypeDef Identity_inserted_id164_dma_init_in_0_1 = {
+    /* from memory with batch=1 */
+    .dir = 0,
+    .raw = 1,
+    .noblk = 0,
+    .align_right = 1,
+    .nbits_unsigned = 0,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Input_7_out_0_inserted_in164 */
+    .offset_start = 0,
+    .offset_end = 256,
+    .offset_limit = 832,
+    .frame_count = 0,
+    .fwidth = 0,
+    .fheight = 0,
+    .batch_depth = 0,
+    .batch_offset = 0,
+    .frame_offset = 256,
+    .line_offset = 0,
+    .loop_offset = 0,
+    .frame_loop_cnt = 0,
+    .frame_tot_cnt = 3,
+    .nbits_in = 8,
+    .nbits_out = 8,
   };
 
-  /* Unit=CONV_ACC_V2 */
-  LL_Convacc_Init(0, &Conv2D_8_subm_0_init1);
+  /* Unit=STREAM_ENG_V2 */
+  LL_Streng_TensorInit(3, &Identity_inserted_id164_dma_init_in_0_1, 1);
 
 
-  /* Unit= 11 [CONV_ACC_V2 1] */
-  /* kind=Conv node=Conv2D_8_subm_1 */
-  static const LL_Convacc_InitTypeDef Conv2D_8_subm_1_init1 = {
+  /* Dma input bandwidth from memory pools: */
+  /* npuRAM4 -> 768 */
+
+  /* Dma output units from cycle: */
+  /* Unit= 6 [STREAM_ENG_V2 6] */
+  /* Emit conf for STREAM_ENG_V2 node=Identity_inserted_id164 output ports=0 range=1[17168,17936] */
+
+  static const LL_Streng_TensorInitTypeDef Identity_inserted_id164_dma_init_out_0_1 = {
+    /* to memory canonical from batch=1 */
+    .dir = 1,
+    .noblk = 0,
+    .align_right = 0,
+    .nbits_unsigned = 0,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Input_7_out_0_inserted_out164 */
+    .offset_start = 17168,
+    .offset_limit = 18000,
+    .frame_count = 0,
+    .fwidth = 256,
+    .fheight = 1,
+    .batch_depth = 1,
+    .batch_offset = 3,
+    .frame_offset = 1,
+    .line_offset = 0,
+    .loop_offset = 768,
+    .frame_loop_cnt = 3,
+    .frame_tot_cnt = 3,
+    .nbits_in = 8,
+    .nbits_out = 8,
+  };
+
+  /* Unit=STREAM_ENG_V2 */
+  LL_Streng_TensorInit(6, &Identity_inserted_id164_dma_init_out_0_1, 1);
+
+
+  /* Dma output bandwidth to memory pools: */
+  /* npuRAM4 <- 768 */
+
+  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_1[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Identity_inserted_id164 OUT: in unit=STREAM_ENG_V2 6 in port=0 out unit=STREAM_ENG_V2 3 out port=0 */
+  };
+
+
+  /* epoch=1 */
+  LL_Switch_Init(STREAM_SWITCH_0_init_in_1, 1);
+
+  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_1_all_units[] = {
+    { {STRENG, 6} }, /* STREAM_ENG_V2 */
+    { {STRENG, 3} }, /* STREAM_ENG_V2 */
+  };
+
+
+  LL_ATON_EnableUnits_Init(Enable_epoch_1_all_units, 2);
+
+
+}
+
+static void LL_ATON_End_EpochBlock_1(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+{
+  LL_ATON_LIB_UNUSED(epoch_block);
+  LL_ATON_LIB_UNUSED(nn_instance);
+
+  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_1[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Identity_inserted_id164 OUT: in unit=STREAM_ENG_V2 6 in port=0 out unit=STREAM_ENG_V2 3 out port=0 */
+  };
+
+
+  /* epoch=1 */
+  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_1, 1);
+
+  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_1_all_units[] = {
+    { {STRENG, 6} }, /* STREAM_ENG_V2 */
+    { {STRENG, 3} }, /* STREAM_ENG_V2 */
+  };
+
+
+  LL_ATON_DisableUnits_Init(Disable_epoch_1_all_units, 2);
+
+
+}
+
+/* scheduling epoch=2    nodes=4   ------------------------------------------------------------------- */
+
+
+static void LL_ATON_Start_EpochBlock_2(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+{
+  LL_ATON_LIB_UNUSED(epoch_block);
+  LL_ATON_LIB_UNUSED(nn_instance);
+
+  /* Unit= 10 [CONV_ACC_V2 0] */
+  /* kind=Conv node=Conv2D_11_subm_1 */
+  static const LL_Convacc_InitTypeDef Conv2D_11_subm_1_init2 = {
     .simd = 2,
-    .fsub = -19,
+    .fsub = -23,
     .vshift = 0,
     .accumulate = 0,
     .rounding_f = 0,
@@ -227,20 +305,20 @@ static void LL_ATON_Start_EpochBlock_1(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .zfbias = 0,
     .inbytes_f = 2,
     .shift_f = 0,
-    .shift_a = 0,
+    .shift_a = 4,
     .rounding_o = 1,
     .saturation_o = 1,
     .round_mode_o = 1,
     .relu_mode_o = 0,
     .outbytes_o = 2,
-    .shift_o = 0,
+    .shift_o = 4,
     .raw_o = 0,
     .fWidth = 256,
     .fHeight = 1,
     .kernelWidth = 1,
     .kernelHeight = 1,
     .nKernels = 16,
-    .batchDepth = 1,
+    .batchDepth = 3,
     .hstride = 1,
     .vstride = 1,
     .left_padding = 0,
@@ -254,30 +332,238 @@ static void LL_ATON_Start_EpochBlock_1(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=CONV_ACC_V2 */
-  LL_Convacc_Init(1, &Conv2D_8_subm_1_init1);
+  LL_Convacc_Init(0, &Conv2D_11_subm_1_init2);
+
+
+  /* Unit= 11 [CONV_ACC_V2 1] */
+  /* kind=Conv node=Conv2D_11_subm_0 */
+  static const LL_Convacc_InitTypeDef Conv2D_11_subm_0_init2 = {
+    .simd = 2,
+    .fsub = -23,
+    .vshift = 0,
+    .accumulate = 0,
+    .rounding_f = 0,
+    .saturation_f = 0,
+    .round_mode_f = 0,
+    .f_unsigned = 0,
+    .k_unsigned = 0,
+    .deepmode = 0,
+    .dss2mode = 0,
+    .kseten = 0,
+    .zfbias = 0,
+    .inbytes_f = 2,
+    .shift_f = 0,
+    .shift_a = 4,
+    .rounding_o = 1,
+    .saturation_o = 1,
+    .round_mode_o = 1,
+    .relu_mode_o = 0,
+    .outbytes_o = 2,
+    .shift_o = 4,
+    .raw_o = 0,
+    .fWidth = 256,
+    .fHeight = 1,
+    .kernelWidth = 6,
+    .kernelHeight = 1,
+    .nKernels = 4,
+    .batchDepth = 3,
+    .hstride = 1,
+    .vstride = 1,
+    .left_padding = 3,
+    .right_padding = 2,
+    .top_padding = 0,
+    .bot_padding = 0,
+    .left_crop = 0,
+    .right_crop = 255,
+    .top_crop = 0,
+    .bot_crop = 0,
+  };
+
+  /* Unit=CONV_ACC_V2 */
+  LL_Convacc_Init(1, &Conv2D_11_subm_0_init2);
+
+
+  /* Unit= 12 [CONV_ACC_V2 2] */
+  /* kind=Conv node=Conv2D_4 */
+  static const LL_Convacc_InitTypeDef Conv2D_4_init2 = {
+    .simd = 2,
+    .fsub = -55,
+    .vshift = 0,
+    .accumulate = 0,
+    .rounding_f = 0,
+    .saturation_f = 0,
+    .round_mode_f = 0,
+    .f_unsigned = 0,
+    .k_unsigned = 0,
+    .deepmode = 0,
+    .dss2mode = 0,
+    .kseten = 0,
+    .zfbias = 0,
+    .inbytes_f = 2,
+    .shift_f = 0,
+    .shift_a = 2,
+    .rounding_o = 1,
+    .saturation_o = 1,
+    .round_mode_o = 1,
+    .relu_mode_o = 0,
+    .outbytes_o = 2,
+    .shift_o = 2,
+    .raw_o = 0,
+    .fWidth = 1,
+    .fHeight = 1,
+    .kernelWidth = 1,
+    .kernelHeight = 1,
+    .nKernels = 16,
+    .batchDepth = 4,
+    .hstride = 1,
+    .vstride = 1,
+    .left_padding = 0,
+    .right_padding = 0,
+    .top_padding = 0,
+    .bot_padding = 0,
+    .left_crop = 0,
+    .right_crop = 0,
+    .top_crop = 0,
+    .bot_crop = 0,
+  };
+
+  /* Unit=CONV_ACC_V2 */
+  LL_Convacc_Init(2, &Conv2D_4_init2);
+
+
+  /* Unit= 18 [ARITH_ACC_V2 0] */
+  /* kind=Add node=Conv2D_4_off_bias_6 */
+  static const LL_Arithacc_InitTypeDef Conv2D_4_off_bias_6_init2 = {
+    .rounding_x = 0,
+    .saturation_x = 0,
+    .round_mode_x = 0,
+    .inbytes_x = 2,
+    .outbytes_x = 2,
+    .shift_x = 0,
+    .rounding_y = 0,
+    .saturation_y = 0,
+    .round_mode_y = 0,
+    .inbytes_y = 2,
+    .outbytes_y = 2,
+    .combinebc = 1,
+    .clipout = 0,
+    .shift_y = 0,
+    .rounding_o = 1,
+    .saturation_o = 1,
+    .round_mode_o = 1,
+    .relu_mode_o = 0,
+    .outbytes_o = 1,
+    .shift_o = 18,
+    .scalar = 0,
+    .dualinput = 0,
+    .operation = ARITH_AFFINE,
+    .bcast = ARITH_BCAST_CHAN,
+    .Ax_shift = 0,
+    .By_shift = 0,
+    .C_shift = 0,
+    .fWidth = 1,
+    .fHeight = 1,
+    .fChannels = 16,
+    .batchDepth = 16,
+    .clipmin = 0,
+    .clipmax = 0,
+    .A_scalar = 0,
+    .B_scalar = 0,
+    .C_scalar = (short)0,
+    .A_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 23712))) /* Equivalent hex address = 0x342e5ca0UL */},
+    .B_vector = {0},
+    .C_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 23344))) /* Equivalent hex address = 0x342e5b30UL */},
+    .vec_precision = {16, 16, 32},
+  };
+
+  /* Unit=ARITH_ACC_V2 */
+  LL_Arithacc_Init(0, &Conv2D_4_off_bias_6_init2);
 
 
   /* Dma inputs units to cycle: */
-  /* Unit= 2 [STREAM_ENG_V2 2] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_8_subm_0 input ports=0 range=1[0,256] */
+  /* Unit= 5 [STREAM_ENG_V2 5] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_11_subm_1 input ports=0 range=1[17168,17936] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_8_subm_0_dma_init_in_0_1 = {
-    /* 256x1x1(8 bits) */
+  static const LL_Streng_TensorInitTypeDef Conv2D_11_subm_1_dma_init_in_0_2 = {
+    /* 256x1x3(8 bits) */
     .dir = 0,
     .raw = 1,
     .noblk = 0,
     .align_right = 1,
     .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_8_zero_off_out_13 */
-    .offset_start = 0,
-    .offset_end = 256,
-    .offset_limit = 320,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* ???_198 */
+    .offset_start = 17168,
+    .offset_end = 17936,
+    .offset_limit = 18000,
     .frame_count = 0,
     .fwidth = 0,
     .fheight = 0,
     .batch_depth = 0,
     .batch_offset = 0,
-    .frame_offset = 256,
+    .frame_offset = 768,
+    .line_offset = 0,
+    .loop_offset = 0,
+    .frame_loop_cnt = 1,
+    .frame_tot_cnt = 1,
+    .nbits_in = 8,
+    .nbits_out = 16,
+  };
+
+  /* Unit=STREAM_ENG_V2 */
+  LL_Streng_TensorInit(5, &Conv2D_11_subm_1_dma_init_in_0_2, 1);
+
+  /* Unit= 9 [STREAM_ENG_V2 9] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_11_subm_1 input ports=1 range=0[23664,23712] */
+
+  static const LL_Streng_TensorInitTypeDef Conv2D_11_subm_1_dma_init_in_1_2 = {
+    /* 16x1x1x3(8 bits) */
+    .dir = 0,
+    .raw = 1,
+    .continuous = 1,
+    .noblk = 0,
+    .align_right = 1,
+    .nbits_unsigned = 0,
+    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Conv2D_11_weights_submask_0_0_0_6_16_3_1_1_64 */
+    .offset_start = 23664,
+    .offset_end = 23712,
+    .offset_limit = 23776,
+    .frame_count = 0,
+    .fwidth = 0,
+    .fheight = 0,
+    .batch_depth = 0,
+    .batch_offset = 0,
+    .frame_offset = 0,
+    .line_offset = 0,
+    .loop_offset = 0,
+    .frame_loop_cnt = 0,
+    .frame_tot_cnt = 1,
+    .nbits_in = 8,
+    .nbits_out = 8,
+  };
+
+  /* Unit=STREAM_ENG_V2 */
+  LL_Streng_TensorInit(9, &Conv2D_11_subm_1_dma_init_in_1_2, 1);
+
+  /* Unit= 0 [STREAM_ENG_V2 0] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_11_subm_0 input ports=0 range=1[17168,17936] */
+
+  static const LL_Streng_TensorInitTypeDef Conv2D_11_subm_0_dma_init_in_0_2 = {
+    /* 256x1x3(8 bits) */
+    .dir = 0,
+    .raw = 1,
+    .noblk = 0,
+    .align_right = 1,
+    .nbits_unsigned = 0,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_11_zero_off_out_10 */
+    .offset_start = 17168,
+    .offset_end = 17936,
+    .offset_limit = 18000,
+    .frame_count = 0,
+    .fwidth = 0,
+    .fheight = 0,
+    .batch_depth = 0,
+    .batch_offset = 0,
+    .frame_offset = 768,
     .line_offset = 0,
     .loop_offset = 0,
     .frame_loop_cnt = 1,
@@ -287,21 +573,21 @@ static void LL_ATON_Start_EpochBlock_1(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(2, &Conv2D_8_subm_0_dma_init_in_0_1, 1);
+  LL_Streng_TensorInit(0, &Conv2D_11_subm_0_dma_init_in_0_2, 1);
 
-  /* Unit= 7 [STREAM_ENG_V2 7] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_8_subm_0 input ports=1 range=0[22224,22320] */
+  /* Unit= 3 [STREAM_ENG_V2 3] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_11_subm_0 input ports=1 range=0[22032,22320] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_8_subm_0_dma_init_in_1_1 = {
-    /* 16x6x1x1(8 bits) */
+  static const LL_Streng_TensorInitTypeDef Conv2D_11_subm_0_dma_init_in_1_2 = {
+    /* 16x6x1x3(8 bits) */
     .dir = 0,
     .raw = 1,
     .continuous = 1,
     .noblk = 0,
     .align_right = 1,
     .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Conv2D_8_weights_submask_0_0_0_0_16_1_1_6_67 */
-    .offset_start = 22224,
+    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Conv2D_11_weights_submask_0_0_0_0_16_3_1_6_63 */
+    .offset_start = 22032,
     .offset_end = 22320,
     .offset_limit = 22384,
     .frame_count = 0,
@@ -319,28 +605,28 @@ static void LL_ATON_Start_EpochBlock_1(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(7, &Conv2D_8_subm_0_dma_init_in_1_1, 1);
+  LL_Streng_TensorInit(3, &Conv2D_11_subm_0_dma_init_in_1_2, 1);
 
-  /* Unit= 8 [STREAM_ENG_V2 8] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_8_subm_1 input ports=0 range=1[0,256] */
+  /* Unit= 1 [STREAM_ENG_V2 1] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_4 input ports=0 range=1[768,772] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_8_subm_1_dma_init_in_0_1 = {
-    /* 256x1x1(8 bits) */
+  static const LL_Streng_TensorInitTypeDef Conv2D_4_dma_init_in_0_2 = {
+    /* 1x1x4(8 bits) */
     .dir = 0,
     .raw = 1,
     .noblk = 0,
     .align_right = 1,
     .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* ???_153 */
-    .offset_start = 0,
-    .offset_end = 256,
-    .offset_limit = 320,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_4_zero_off_out_1 */
+    .offset_start = 768,
+    .offset_end = 772,
+    .offset_limit = 840,
     .frame_count = 0,
     .fwidth = 0,
     .fheight = 0,
     .batch_depth = 0,
     .batch_offset = 0,
-    .frame_offset = 256,
+    .frame_offset = 4,
     .line_offset = 0,
     .loop_offset = 0,
     .frame_loop_cnt = 1,
@@ -350,23 +636,23 @@ static void LL_ATON_Start_EpochBlock_1(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(8, &Conv2D_8_subm_1_dma_init_in_0_1, 1);
+  LL_Streng_TensorInit(1, &Conv2D_4_dma_init_in_0_2, 1);
 
-  /* Unit= 0 [STREAM_ENG_V2 0] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_8_subm_1 input ports=1 range=0[22464,22480] */
+  /* Unit= 7 [STREAM_ENG_V2 7] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_4 input ports=1 range=0[23600,23664] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_8_subm_1_dma_init_in_1_1 = {
-    /* 16x1x1x1(8 bits) */
+  static const LL_Streng_TensorInitTypeDef Conv2D_4_dma_init_in_1_2 = {
+    /* 16x1x1x4(8 bits) */
     .dir = 0,
     .raw = 1,
     .continuous = 1,
     .noblk = 0,
     .align_right = 1,
     .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Conv2D_8_weights_submask_0_0_0_6_16_1_1_1_68 */
-    .offset_start = 22464,
-    .offset_end = 22480,
-    .offset_limit = 22544,
+    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Conv2D_4_weights */
+    .offset_start = 23600,
+    .offset_end = 23664,
+    .offset_limit = 23728,
     .frame_count = 0,
     .fwidth = 0,
     .fheight = 0,
@@ -382,59 +668,28 @@ static void LL_ATON_Start_EpochBlock_1(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(0, &Conv2D_8_subm_1_dma_init_in_1_1, 1);
+  LL_Streng_TensorInit(7, &Conv2D_4_dma_init_in_1_2, 1);
 
 
   /* Dma input bandwidth from memory pools: */
-  /* npuRAM5 -> 112 */
-  /* npuRAM4 -> 512 */
+  /* npuRAM5 -> 400 */
+  /* npuRAM4 -> 1540 */
 
   /* Dma output units from cycle: */
-  /* Unit= 9 [STREAM_ENG_V2 9] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_8_subm_0 output ports=0 range=1[256,8448] */
+  /* Unit= 8 [STREAM_ENG_V2 8] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_11_subm_1 output ports=0 range=1[8976,17168] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_8_subm_0_dma_init_out_0_1 = {
-    /* to memory with batch=4 */
-    .dir = 1,
-    .raw = 1,
-    .noblk = 0,
-    .align_right = 0,
-    .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* ???_151 */
-    .offset_start = 256,
-    .offset_end = 2304,
-    .offset_limit = 8512,
-    .frame_count = 0,
-    .fwidth = 0,
-    .fheight = 0,
-    .batch_depth = 0,
-    .batch_offset = 0,
-    .frame_offset = 2048,
-    .line_offset = 0,
-    .loop_offset = 0,
-    .frame_loop_cnt = 0,
-    .frame_tot_cnt = 4,
-    .nbits_in = 16,
-    .nbits_out = 16,
-  };
-
-  /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(9, &Conv2D_8_subm_0_dma_init_out_0_1, 1);
-
-  /* Unit= 4 [STREAM_ENG_V2 4] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_8_subm_1 output ports=0 range=1[8448,16640] */
-
-  static const LL_Streng_TensorInitTypeDef Conv2D_8_subm_1_dma_init_out_0_1 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_11_subm_1_dma_init_out_0_2 = {
     /* to memory with batch=16 */
     .dir = 1,
     .raw = 1,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* ???_152 */
-    .offset_start = 8448,
-    .offset_end = 16640,
-    .offset_limit = 16704,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* ???_197 */
+    .offset_start = 8976,
+    .offset_end = 17168,
+    .offset_limit = 17232,
     .frame_count = 0,
     .fwidth = 0,
     .fheight = 0,
@@ -450,88 +705,166 @@ static void LL_ATON_Start_EpochBlock_1(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(4, &Conv2D_8_subm_1_dma_init_out_0_1, 1);
+  LL_Streng_TensorInit(8, &Conv2D_11_subm_1_dma_init_out_0_2, 1);
+
+  /* Unit= 4 [STREAM_ENG_V2 4] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_11_subm_0 output ports=0 range=1[784,8976] */
+
+  static const LL_Streng_TensorInitTypeDef Conv2D_11_subm_0_dma_init_out_0_2 = {
+    /* to memory with batch=4 */
+    .dir = 1,
+    .raw = 1,
+    .noblk = 0,
+    .align_right = 0,
+    .nbits_unsigned = 0,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* ???_196 */
+    .offset_start = 784,
+    .offset_end = 2832,
+    .offset_limit = 9040,
+    .frame_count = 0,
+    .fwidth = 0,
+    .fheight = 0,
+    .batch_depth = 0,
+    .batch_offset = 0,
+    .frame_offset = 2048,
+    .line_offset = 0,
+    .loop_offset = 0,
+    .frame_loop_cnt = 0,
+    .frame_tot_cnt = 4,
+    .nbits_in = 16,
+    .nbits_out = 16,
+  };
+
+  /* Unit=STREAM_ENG_V2 */
+  LL_Streng_TensorInit(4, &Conv2D_11_subm_0_dma_init_out_0_2, 1);
+
+  /* Unit= 6 [STREAM_ENG_V2 6] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_4_off_bias_6 output ports=0 range=1[19280,19360] */
+
+  static const LL_Streng_TensorInitTypeDef Conv2D_4_off_bias_6_dma_init_out_0_2 = {
+    /* to memory batch=80 from batch=16 */
+    .dir = 1,
+    .noblk = 0,
+    .align_right = 0,
+    .nbits_unsigned = 0,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_4_off_bias_out_7 */
+    .offset_start = 19280,
+    .offset_limit = 19424,
+    .frame_count = 0,
+    .fwidth = 1,
+    .fheight = 1,
+    .batch_depth = 16,
+    .batch_offset = 80,
+    .frame_offset = 16,
+    .line_offset = 0,
+    .loop_offset = 0,
+    .frame_loop_cnt = 0,
+    .frame_tot_cnt = 1,
+    .nbits_in = 8,
+    .nbits_out = 8,
+  };
+
+  /* Unit=STREAM_ENG_V2 */
+  LL_Streng_TensorInit(6, &Conv2D_4_off_bias_6_dma_init_out_0_2, 1);
 
 
   /* Dma output bandwidth to memory pools: */
-  /* npuRAM4 <- 8192 */
+  /* npuRAM4 <- 8208 */
 
-  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_1[] = {
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_subm_0 IN: in unit=CONV_ACC_V2 0 in port=0 out unit=STREAM_ENG_V2 2 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_subm_0 IN: in unit=CONV_ACC_V2 0 in port=1 out unit=STREAM_ENG_V2 7 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 9, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_subm_0 OUT: in unit=STREAM_ENG_V2 9 in port=0 out unit=CONV_ACC_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 8, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_subm_1 IN: in unit=CONV_ACC_V2 1 in port=0 out unit=STREAM_ENG_V2 8 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_subm_1 IN: in unit=CONV_ACC_V2 1 in port=1 out unit=STREAM_ENG_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_subm_1 OUT: in unit=STREAM_ENG_V2 4 in port=0 out unit=CONV_ACC_V2 1 out port=0 */
+  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_2[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 5, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_subm_1 IN: in unit=CONV_ACC_V2 0 in port=0 out unit=STREAM_ENG_V2 5 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 9, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_subm_1 IN: in unit=CONV_ACC_V2 0 in port=1 out unit=STREAM_ENG_V2 9 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 8, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_subm_1 OUT: in unit=STREAM_ENG_V2 8 in port=0 out unit=CONV_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_subm_0 IN: in unit=CONV_ACC_V2 1 in port=0 out unit=STREAM_ENG_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_subm_0 IN: in unit=CONV_ACC_V2 1 in port=1 out unit=STREAM_ENG_V2 3 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_subm_0 OUT: in unit=STREAM_ENG_V2 4 in port=0 out unit=CONV_ACC_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_4 IN: in unit=CONV_ACC_V2 2 in port=0 out unit=STREAM_ENG_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_4 IN: in unit=CONV_ACC_V2 2 in port=1 out unit=STREAM_ENG_V2 7 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_4_off_bias_6 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=CONV_ACC_V2 2 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_4_off_bias_6 OUT: in unit=STREAM_ENG_V2 6 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
   };
 
 
-  /* epoch=1 */
-  LL_Switch_Init(STREAM_SWITCH_0_init_in_1, 6);
+  /* epoch=2 */
+  LL_Switch_Init(STREAM_SWITCH_0_init_in_2, 10);
 
-  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_1_all_units[] = {
+  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_2_all_units[] = {
     { {STRENG, 4} }, /* STREAM_ENG_V2 */
-    { {STRENG, 9} }, /* STREAM_ENG_V2 */
+    { {STRENG, 6} }, /* STREAM_ENG_V2 */
+    { {STRENG, 8} }, /* STREAM_ENG_V2 */
     { {CONVACC, 0} }, /* CONV_ACC_V2 */
     { {CONVACC, 1} }, /* CONV_ACC_V2 */
+    { {CONVACC, 2} }, /* CONV_ACC_V2 */
+    { {ARITH, 0} }, /* ARITH_ACC_V2 */
     { {STRENG, 0} }, /* STREAM_ENG_V2 */
-    { {STRENG, 2} }, /* STREAM_ENG_V2 */
+    { {STRENG, 1} }, /* STREAM_ENG_V2 */
+    { {STRENG, 3} }, /* STREAM_ENG_V2 */
+    { {STRENG, 5} }, /* STREAM_ENG_V2 */
     { {STRENG, 7} }, /* STREAM_ENG_V2 */
-    { {STRENG, 8} }, /* STREAM_ENG_V2 */
+    { {STRENG, 9} }, /* STREAM_ENG_V2 */
   };
 
 
-  LL_ATON_EnableUnits_Init(Enable_epoch_1_all_units, 8);
+  LL_ATON_EnableUnits_Init(Enable_epoch_2_all_units, 13);
 
 
 }
 
-static void LL_ATON_End_EpochBlock_1(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+static void LL_ATON_End_EpochBlock_2(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
 {
   LL_ATON_LIB_UNUSED(epoch_block);
   LL_ATON_LIB_UNUSED(nn_instance);
 
-  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_1[] = {
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_subm_0 IN: in unit=CONV_ACC_V2 0 in port=0 out unit=STREAM_ENG_V2 2 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_subm_0 IN: in unit=CONV_ACC_V2 0 in port=1 out unit=STREAM_ENG_V2 7 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 9, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_subm_0 OUT: in unit=STREAM_ENG_V2 9 in port=0 out unit=CONV_ACC_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 8, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_subm_1 IN: in unit=CONV_ACC_V2 1 in port=0 out unit=STREAM_ENG_V2 8 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_subm_1 IN: in unit=CONV_ACC_V2 1 in port=1 out unit=STREAM_ENG_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_subm_1 OUT: in unit=STREAM_ENG_V2 4 in port=0 out unit=CONV_ACC_V2 1 out port=0 */
+  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_2[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 5, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_subm_1 IN: in unit=CONV_ACC_V2 0 in port=0 out unit=STREAM_ENG_V2 5 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 9, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_subm_1 IN: in unit=CONV_ACC_V2 0 in port=1 out unit=STREAM_ENG_V2 9 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 8, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_subm_1 OUT: in unit=STREAM_ENG_V2 8 in port=0 out unit=CONV_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_subm_0 IN: in unit=CONV_ACC_V2 1 in port=0 out unit=STREAM_ENG_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_subm_0 IN: in unit=CONV_ACC_V2 1 in port=1 out unit=STREAM_ENG_V2 3 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_subm_0 OUT: in unit=STREAM_ENG_V2 4 in port=0 out unit=CONV_ACC_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_4 IN: in unit=CONV_ACC_V2 2 in port=0 out unit=STREAM_ENG_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_4 IN: in unit=CONV_ACC_V2 2 in port=1 out unit=STREAM_ENG_V2 7 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_4_off_bias_6 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=CONV_ACC_V2 2 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_4_off_bias_6 OUT: in unit=STREAM_ENG_V2 6 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
   };
 
 
-  /* epoch=1 */
-  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_1, 6);
+  /* epoch=2 */
+  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_2, 10);
 
-  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_1_all_units[] = {
+  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_2_all_units[] = {
     { {STRENG, 4} }, /* STREAM_ENG_V2 */
-    { {STRENG, 9} }, /* STREAM_ENG_V2 */
+    { {STRENG, 6} }, /* STREAM_ENG_V2 */
+    { {STRENG, 8} }, /* STREAM_ENG_V2 */
     { {CONVACC, 0} }, /* CONV_ACC_V2 */
     { {CONVACC, 1} }, /* CONV_ACC_V2 */
+    { {CONVACC, 2} }, /* CONV_ACC_V2 */
+    { {ARITH, 0} }, /* ARITH_ACC_V2 */
     { {STRENG, 0} }, /* STREAM_ENG_V2 */
-    { {STRENG, 2} }, /* STREAM_ENG_V2 */
+    { {STRENG, 1} }, /* STREAM_ENG_V2 */
+    { {STRENG, 3} }, /* STREAM_ENG_V2 */
+    { {STRENG, 5} }, /* STREAM_ENG_V2 */
     { {STRENG, 7} }, /* STREAM_ENG_V2 */
-    { {STRENG, 8} }, /* STREAM_ENG_V2 */
+    { {STRENG, 9} }, /* STREAM_ENG_V2 */
   };
 
 
-  LL_ATON_DisableUnits_Init(Disable_epoch_1_all_units, 8);
+  LL_ATON_DisableUnits_Init(Disable_epoch_2_all_units, 13);
 
 
 }
 
-/* scheduling epoch=2    nodes=4   ------------------------------------------------------------------- */
+/* scheduling epoch=3    nodes=4   ------------------------------------------------------------------- */
 
 
-static void LL_ATON_Start_EpochBlock_2(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
 {
   LL_ATON_LIB_UNUSED(epoch_block);
   LL_ATON_LIB_UNUSED(nn_instance);
 
-  /* Unit= 18 [ARITH_ACC_V2 0] */
-  /* kind=Add node=Conv2D_8_add_0 */
-  static const LL_Arithacc_InitTypeDef Conv2D_8_add_0_init2 = {
+  /* Unit= 19 [ARITH_ACC_V2 1] */
+  /* kind=Add node=Conv2D_11_add_0 */
+  static const LL_Arithacc_InitTypeDef Conv2D_11_add_0_init3 = {
     .rounding_x = 0,
     .saturation_x = 0,
     .round_mode_x = 0,
@@ -575,12 +908,12 @@ static void LL_ATON_Start_EpochBlock_2(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=ARITH_ACC_V2 */
-  LL_Arithacc_Init(0, &Conv2D_8_add_0_init2);
+  LL_Arithacc_Init(1, &Conv2D_11_add_0_init3);
 
 
-  /* Unit= 19 [ARITH_ACC_V2 1] */
-  /* kind=Add node=Conv2D_8_off_bias_18 */
-  static const LL_Arithacc_InitTypeDef Conv2D_8_off_bias_18_init2 = {
+  /* Unit= 20 [ARITH_ACC_V2 2] */
+  /* kind=Add node=Conv2D_11_off_bias_15 */
+  static const LL_Arithacc_InitTypeDef Conv2D_11_off_bias_15_init3 = {
     .rounding_x = 0,
     .saturation_x = 0,
     .round_mode_x = 0,
@@ -600,7 +933,7 @@ static void LL_ATON_Start_EpochBlock_2(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .round_mode_o = 1,
     .relu_mode_o = 0,
     .outbytes_o = 1,
-    .shift_o = 19,
+    .shift_o = 18,
     .scalar = 0,
     .dualinput = 0,
     .operation = ARITH_AFFINE,
@@ -614,22 +947,22 @@ static void LL_ATON_Start_EpochBlock_2(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .batchDepth = 4,
     .clipmin = 0,
     .clipmax = 0,
-    .A_scalar = 22833,
+    .A_scalar = 0,
     .B_scalar = 0,
     .C_scalar = (short)0,
-    .A_vector = {0},
+    .A_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 23744))) /* Equivalent hex address = 0x342e5cc0UL */},
     .B_vector = {0},
-    .C_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 22400))) /* Equivalent hex address = 0x342e5780UL */},
+    .C_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 23408))) /* Equivalent hex address = 0x342e5b70UL */},
     .vec_precision = {16, 16, 32},
   };
 
   /* Unit=ARITH_ACC_V2 */
-  LL_Arithacc_Init(1, &Conv2D_8_off_bias_18_init2);
+  LL_Arithacc_Init(2, &Conv2D_11_off_bias_15_init3);
 
 
   /* Unit= 22 [POOL_ACC_V2 0] */
-  /* kind=MaxPool node=MaxPool_11 */
-  static const LL_Poolacc_InitTypeDef MaxPool_11_init2 = {
+  /* kind=MaxPool node=MaxPool_14 */
+  static const LL_Poolacc_InitTypeDef MaxPool_14_init3 = {
     .operation = POOL_MAX,
     .avgnopad = 0,
     .inputX = 256,
@@ -668,12 +1001,12 @@ static void LL_ATON_Start_EpochBlock_2(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=POOL_ACC_V2 */
-  LL_Poolacc_Init(0, &MaxPool_11_init2);
+  LL_Poolacc_Init(0, &MaxPool_14_init3);
 
 
-  /* Unit= 20 [ARITH_ACC_V2 2] */
-  /* kind=Sub node=Conv2D_14_suboff_21 */
-  static const LL_Arithacc_InitTypeDef Conv2D_14_suboff_21_init2 = {
+  /* Unit= 21 [ARITH_ACC_V2 3] */
+  /* kind=Sub node=Conv2D_20_suboff_18 */
+  static const LL_Arithacc_InitTypeDef Conv2D_20_suboff_18_init3 = {
     .rounding_x = 0,
     .saturation_x = 0,
     .round_mode_x = 0,
@@ -717,24 +1050,24 @@ static void LL_ATON_Start_EpochBlock_2(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=ARITH_ACC_V2 */
-  LL_Arithacc_Init(2, &Conv2D_14_suboff_21_init2);
+  LL_Arithacc_Init(3, &Conv2D_20_suboff_18_init3);
 
 
   /* Dma inputs units to cycle: */
-  /* Unit= 7 [STREAM_ENG_V2 7] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_8_add_0 input ports=0 range=1[256,8448] */
+  /* Unit= 9 [STREAM_ENG_V2 9] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_11_add_0 input ports=0 range=1[784,8976] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_8_add_0_dma_init_in_0_2 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_11_add_0_dma_init_in_0_3 = {
     /* from memory with batch=4 */
     .dir = 0,
     .raw = 1,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* ???_151 */
-    .offset_start = 256,
-    .offset_end = 2304,
-    .offset_limit = 8512,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* ???_196 */
+    .offset_start = 784,
+    .offset_end = 2832,
+    .offset_limit = 9040,
     .frame_count = 0,
     .fwidth = 0,
     .fheight = 0,
@@ -750,20 +1083,20 @@ static void LL_ATON_Start_EpochBlock_2(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(7, &Conv2D_8_add_0_dma_init_in_0_2, 1);
+  LL_Streng_TensorInit(9, &Conv2D_11_add_0_dma_init_in_0_3, 1);
 
-  /* Unit= 2 [STREAM_ENG_V2 2] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_8_add_0 input ports=1 range=1[8448,16640] */
+  /* Unit= 0 [STREAM_ENG_V2 0] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_11_add_0 input ports=1 range=1[8976,17168] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_8_add_0_dma_init_in_1_2 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_11_add_0_dma_init_in_1_3 = {
     /* memory canonical to batch=4 */
     .dir = 0,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* ???_152 */
-    .offset_start = 8448,
-    .offset_limit = 16704,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* ???_197 */
+    .offset_start = 8976,
+    .offset_limit = 17232,
     .frame_count = 0,
     .fwidth = 256,
     .fheight = 1,
@@ -779,25 +1112,25 @@ static void LL_ATON_Start_EpochBlock_2(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(2, &Conv2D_8_add_0_dma_init_in_1_2, 1);
+  LL_Streng_TensorInit(0, &Conv2D_11_add_0_dma_init_in_1_3, 1);
 
 
   /* Dma input bandwidth from memory pools: */
   /* npuRAM4 -> 16384 */
 
   /* Dma output units from cycle: */
-  /* Unit= 3 [STREAM_ENG_V2 3] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_14_suboff_21 output ports=0 range=1[16640,18688] */
+  /* Unit= 8 [STREAM_ENG_V2 8] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_20_suboff_18 output ports=0 range=1[17168,19216] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_14_suboff_21_dma_init_out_0_2 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_20_suboff_18_dma_init_out_0_3 = {
     /* to memory canonical from batch=4 */
     .dir = 1,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 1,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_14_zero_off_out_22 */
-    .offset_start = 16640,
-    .offset_limit = 18752,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_20_zero_off_out_19 */
+    .offset_start = 17168,
+    .offset_limit = 19280,
     .frame_count = 0,
     .fwidth = 128,
     .fheight = 1,
@@ -813,86 +1146,86 @@ static void LL_ATON_Start_EpochBlock_2(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(3, &Conv2D_14_suboff_21_dma_init_out_0_2, 1);
+  LL_Streng_TensorInit(8, &Conv2D_20_suboff_18_dma_init_out_0_3, 1);
 
 
   /* Dma output bandwidth to memory pools: */
   /* npuRAM4 <- 2048 */
 
-  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_2[] = {
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_add_0 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=STREAM_ENG_V2 7 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_add_0 IN: in unit=ARITH_ACC_V2 0 in port=1 out unit=STREAM_ENG_V2 2 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_off_bias_18 IN: in unit=ARITH_ACC_V2 1 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* MaxPool_11 IN: in unit=POOL_ACC_V2 0 in port=0 out unit=ARITH_ACC_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14_suboff_21 IN: in unit=ARITH_ACC_V2 2 in port=0 out unit=POOL_ACC_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14_suboff_21 OUT: in unit=STREAM_ENG_V2 3 in port=0 out unit=ARITH_ACC_V2 2 out port=0 */
+  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_3[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 9, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_add_0 IN: in unit=ARITH_ACC_V2 1 in port=0 out unit=STREAM_ENG_V2 9 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_add_0 IN: in unit=ARITH_ACC_V2 1 in port=1 out unit=STREAM_ENG_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_off_bias_15 IN: in unit=ARITH_ACC_V2 2 in port=0 out unit=ARITH_ACC_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* MaxPool_14 IN: in unit=POOL_ACC_V2 0 in port=0 out unit=ARITH_ACC_V2 2 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_suboff_18 IN: in unit=ARITH_ACC_V2 3 in port=0 out unit=POOL_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 8, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_suboff_18 OUT: in unit=STREAM_ENG_V2 8 in port=0 out unit=ARITH_ACC_V2 3 out port=0 */
   };
 
 
-  /* epoch=2 */
-  LL_Switch_Init(STREAM_SWITCH_0_init_in_2, 6);
+  /* epoch=3 */
+  LL_Switch_Init(STREAM_SWITCH_0_init_in_3, 6);
 
-  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_2_all_units[] = {
-    { {STRENG, 3} }, /* STREAM_ENG_V2 */
-    { {ARITH, 0} }, /* ARITH_ACC_V2 */
+  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_3_all_units[] = {
+    { {STRENG, 8} }, /* STREAM_ENG_V2 */
     { {ARITH, 1} }, /* ARITH_ACC_V2 */
     { {ARITH, 2} }, /* ARITH_ACC_V2 */
+    { {ARITH, 3} }, /* ARITH_ACC_V2 */
     { {POOL, 0} }, /* POOL_ACC_V2 */
-    { {STRENG, 2} }, /* STREAM_ENG_V2 */
-    { {STRENG, 7} }, /* STREAM_ENG_V2 */
+    { {STRENG, 0} }, /* STREAM_ENG_V2 */
+    { {STRENG, 9} }, /* STREAM_ENG_V2 */
   };
 
 
-  LL_ATON_EnableUnits_Init(Enable_epoch_2_all_units, 7);
+  LL_ATON_EnableUnits_Init(Enable_epoch_3_all_units, 7);
 
 
 }
 
-static void LL_ATON_End_EpochBlock_2(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+static void LL_ATON_End_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
 {
   LL_ATON_LIB_UNUSED(epoch_block);
   LL_ATON_LIB_UNUSED(nn_instance);
 
-  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_2[] = {
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_add_0 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=STREAM_ENG_V2 7 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_add_0 IN: in unit=ARITH_ACC_V2 0 in port=1 out unit=STREAM_ENG_V2 2 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_8_off_bias_18 IN: in unit=ARITH_ACC_V2 1 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* MaxPool_11 IN: in unit=POOL_ACC_V2 0 in port=0 out unit=ARITH_ACC_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14_suboff_21 IN: in unit=ARITH_ACC_V2 2 in port=0 out unit=POOL_ACC_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14_suboff_21 OUT: in unit=STREAM_ENG_V2 3 in port=0 out unit=ARITH_ACC_V2 2 out port=0 */
+  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_3[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 9, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_add_0 IN: in unit=ARITH_ACC_V2 1 in port=0 out unit=STREAM_ENG_V2 9 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_add_0 IN: in unit=ARITH_ACC_V2 1 in port=1 out unit=STREAM_ENG_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_11_off_bias_15 IN: in unit=ARITH_ACC_V2 2 in port=0 out unit=ARITH_ACC_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* MaxPool_14 IN: in unit=POOL_ACC_V2 0 in port=0 out unit=ARITH_ACC_V2 2 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_suboff_18 IN: in unit=ARITH_ACC_V2 3 in port=0 out unit=POOL_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 8, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_suboff_18 OUT: in unit=STREAM_ENG_V2 8 in port=0 out unit=ARITH_ACC_V2 3 out port=0 */
   };
 
 
-  /* epoch=2 */
-  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_2, 6);
+  /* epoch=3 */
+  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_3, 6);
 
-  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_2_all_units[] = {
-    { {STRENG, 3} }, /* STREAM_ENG_V2 */
-    { {ARITH, 0} }, /* ARITH_ACC_V2 */
+  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_3_all_units[] = {
+    { {STRENG, 8} }, /* STREAM_ENG_V2 */
     { {ARITH, 1} }, /* ARITH_ACC_V2 */
     { {ARITH, 2} }, /* ARITH_ACC_V2 */
+    { {ARITH, 3} }, /* ARITH_ACC_V2 */
     { {POOL, 0} }, /* POOL_ACC_V2 */
-    { {STRENG, 2} }, /* STREAM_ENG_V2 */
-    { {STRENG, 7} }, /* STREAM_ENG_V2 */
+    { {STRENG, 0} }, /* STREAM_ENG_V2 */
+    { {STRENG, 9} }, /* STREAM_ENG_V2 */
   };
 
 
-  LL_ATON_DisableUnits_Init(Disable_epoch_2_all_units, 7);
+  LL_ATON_DisableUnits_Init(Disable_epoch_3_all_units, 7);
 
 
 }
 
-/* scheduling epoch=3    nodes=5   ------------------------------------------------------------------- */
+/* scheduling epoch=4    nodes=5   ------------------------------------------------------------------- */
 
 
-static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
 {
   LL_ATON_LIB_UNUSED(epoch_block);
   LL_ATON_LIB_UNUSED(nn_instance);
 
-  /* Unit= 12 [CONV_ACC_V2 2] */
-  /* kind=Conv node=Conv2D_14 */
-  static const LL_Convacc_InitTypeDef Conv2D_14_init3 = {
+  /* Unit= 13 [CONV_ACC_V2 3] */
+  /* kind=Conv node=Conv2D_20 */
+  static const LL_Convacc_InitTypeDef Conv2D_20_init4 = {
     .simd = 1,
     .fsub = 0,
     .vshift = 0,
@@ -911,7 +1244,7 @@ static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .zfbias = 0,
     .inbytes_f = 1,
     .shift_f = 0,
-    .shift_a = 3,
+    .shift_a = 5,
     .rounding_o = 1,
     .saturation_o = 1,
     .round_mode_o = 1,
@@ -938,12 +1271,12 @@ static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=CONV_ACC_V2 */
-  LL_Convacc_Init(2, &Conv2D_14_init3);
+  LL_Convacc_Init(3, &Conv2D_20_init4);
 
 
-  /* Unit= 13 [CONV_ACC_V2 3] */
-  /* kind=Conv node=Conv2D_14_ca_pipe_1 */
-  static const LL_Convacc_InitTypeDef Conv2D_14_ca_pipe_1_init3 = {
+  /* Unit= 10 [CONV_ACC_V2 0] */
+  /* kind=Conv node=Conv2D_20_ca_pipe_1 */
+  static const LL_Convacc_InitTypeDef Conv2D_20_ca_pipe_1_init4 = {
     .simd = 1,
     .fsub = 0,
     .vshift = 0,
@@ -969,7 +1302,7 @@ static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .round_mode_o = 1,
     .relu_mode_o = 0,
     .outbytes_o = 2,
-    .shift_o = 3,
+    .shift_o = 5,
     .raw_o = 0,
     .fWidth = 128,
     .fHeight = 1,
@@ -990,12 +1323,12 @@ static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=CONV_ACC_V2 */
-  LL_Convacc_Init(3, &Conv2D_14_ca_pipe_1_init3);
+  LL_Convacc_Init(0, &Conv2D_20_ca_pipe_1_init4);
 
 
-  /* Unit= 21 [ARITH_ACC_V2 3] */
-  /* kind=Add node=Conv2D_14_off_bias_27 */
-  static const LL_Arithacc_InitTypeDef Conv2D_14_off_bias_27_init3 = {
+  /* Unit= 18 [ARITH_ACC_V2 0] */
+  /* kind=Add node=Conv2D_20_off_bias_24 */
+  static const LL_Arithacc_InitTypeDef Conv2D_20_off_bias_24_init4 = {
     .rounding_x = 0,
     .saturation_x = 0,
     .round_mode_x = 0,
@@ -1015,7 +1348,7 @@ static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .round_mode_o = 1,
     .relu_mode_o = 0,
     .outbytes_o = 1,
-    .shift_o = 19,
+    .shift_o = 17,
     .scalar = 0,
     .dualinput = 0,
     .operation = ARITH_AFFINE,
@@ -1029,22 +1362,22 @@ static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .batchDepth = 4,
     .clipmin = 0,
     .clipmax = 0,
-    .A_scalar = 18686,
+    .A_scalar = 0,
     .B_scalar = 0,
     .C_scalar = (short)0,
-    .A_vector = {0},
+    .A_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 23472))) /* Equivalent hex address = 0x342e5bb0UL */},
     .B_vector = {0},
-    .C_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 21968))) /* Equivalent hex address = 0x342e55d0UL */},
+    .C_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 22768))) /* Equivalent hex address = 0x342e58f0UL */},
     .vec_precision = {16, 16, 32},
   };
 
   /* Unit=ARITH_ACC_V2 */
-  LL_Arithacc_Init(3, &Conv2D_14_off_bias_27_init3);
+  LL_Arithacc_Init(0, &Conv2D_20_off_bias_24_init4);
 
 
   /* Unit= 23 [POOL_ACC_V2 1] */
-  /* kind=MaxPool node=MaxPool_17 */
-  static const LL_Poolacc_InitTypeDef MaxPool_17_init3 = {
+  /* kind=MaxPool node=MaxPool_23 */
+  static const LL_Poolacc_InitTypeDef MaxPool_23_init4 = {
     .operation = POOL_MAX,
     .avgnopad = 0,
     .inputX = 128,
@@ -1083,12 +1416,12 @@ static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=POOL_ACC_V2 */
-  LL_Poolacc_Init(1, &MaxPool_17_init3);
+  LL_Poolacc_Init(1, &MaxPool_23_init4);
 
 
-  /* Unit= 18 [ARITH_ACC_V2 0] */
-  /* kind=Sub node=Conv2D_20_suboff_30 */
-  static const LL_Arithacc_InitTypeDef Conv2D_20_suboff_30_init3 = {
+  /* Unit= 19 [ARITH_ACC_V2 1] */
+  /* kind=Sub node=Conv2D_29_suboff_27 */
+  static const LL_Arithacc_InitTypeDef Conv2D_29_suboff_27_init4 = {
     .rounding_x = 0,
     .saturation_x = 0,
     .round_mode_x = 0,
@@ -1132,21 +1465,21 @@ static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=ARITH_ACC_V2 */
-  LL_Arithacc_Init(0, &Conv2D_20_suboff_30_init3);
+  LL_Arithacc_Init(1, &Conv2D_29_suboff_27_init4);
 
 
   /* Dma inputs units to cycle: */
-  /* Unit= 5 [STREAM_ENG_V2 5] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_14 input ports=0 range=1[16640,18688] */
+  /* Unit= 3 [STREAM_ENG_V2 3] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_20 input ports=0 range=1[17168,19216] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_14_dma_init_in_0_3 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_20_dma_init_in_0_4 = {
     .dir = 0,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 1,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_14_zero_off_out_22 */
-    .offset_start = 16640,
-    .offset_limit = 18752,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_20_zero_off_out_19 */
+    .offset_start = 17168,
+    .offset_limit = 19280,
     .frame_count = 0,
     .fwidth = 128,
     .fheight = 1,
@@ -1162,12 +1495,12 @@ static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(5, &Conv2D_14_dma_init_in_0_3, 1);
+  LL_Streng_TensorInit(3, &Conv2D_20_dma_init_in_0_4, 1);
 
   /* Unit= 9 [STREAM_ENG_V2 9] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_14 input ports=1 range=0[16896,19456] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_20 input ports=1 range=0[19472,22032] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_14_dma_init_in_1_3 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_20_dma_init_in_1_4 = {
     /* 32x5x1x16(8 bits) */
     .dir = 0,
     .raw = 1,
@@ -1175,10 +1508,10 @@ static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Conv2D_14_weights */
-    .offset_start = 16896,
-    .offset_end = 19456,
-    .offset_limit = 19520,
+    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Conv2D_20_weights */
+    .offset_start = 19472,
+    .offset_end = 22032,
+    .offset_limit = 22096,
     .frame_count = 0,
     .fwidth = 0,
     .fheight = 0,
@@ -1194,19 +1527,19 @@ static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(9, &Conv2D_14_dma_init_in_1_3, 1);
+  LL_Streng_TensorInit(9, &Conv2D_20_dma_init_in_1_4, 1);
 
-  /* Unit= 0 [STREAM_ENG_V2 0] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_14_ca_pipe_1 input ports=0 range=1[16640,18688] */
+  /* Unit= 7 [STREAM_ENG_V2 7] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_20_ca_pipe_1 input ports=0 range=1[17168,19216] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_14_ca_pipe_1_dma_init_in_0_3 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_20_ca_pipe_1_dma_init_in_0_4 = {
     .dir = 0,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 1,
-    .addr_base = {(unsigned char *)ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_14_zero_off_out_22_copy_in_5 ca pipe offset=1 */
-    .offset_start = 16648,
-    .offset_limit = 18752,
+    .addr_base = {(unsigned char *)ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_20_zero_off_out_19_copy_in_5 ca pipe offset=1 */
+    .offset_start = 17176,
+    .offset_limit = 19280,
     .frame_count = 0,
     .fwidth = 128,
     .fheight = 1,
@@ -1222,7 +1555,7 @@ static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(0, &Conv2D_14_ca_pipe_1_dma_init_in_0_3, 1);
+  LL_Streng_TensorInit(7, &Conv2D_20_ca_pipe_1_dma_init_in_0_4, 1);
 
 
   /* Dma input bandwidth from memory pools: */
@@ -1231,15 +1564,15 @@ static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_
 
   /* Dma output units from cycle: */
   /* Unit= 4 [STREAM_ENG_V2 4] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_20_suboff_30 output ports=0 range=1[0,2048] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_29_suboff_27 output ports=0 range=1[0,2048] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_20_suboff_30_dma_init_out_0_3 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_29_suboff_27_dma_init_out_0_4 = {
     /* to memory canonical from batch=4 */
     .dir = 1,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 1,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_20_zero_off_out_31 */
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_29_zero_off_out_28 */
     .offset_start = 0,
     .offset_limit = 2112,
     .frame_count = 0,
@@ -1257,96 +1590,96 @@ static void LL_ATON_Start_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(4, &Conv2D_20_suboff_30_dma_init_out_0_3, 1);
+  LL_Streng_TensorInit(4, &Conv2D_29_suboff_27_dma_init_out_0_4, 1);
 
 
   /* Dma output bandwidth to memory pools: */
   /* npuRAM4 <- 2048 */
 
-  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_3[] = {
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 5, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14 IN: in unit=CONV_ACC_V2 2 in port=0 out unit=STREAM_ENG_V2 5 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 9, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14 IN: in unit=CONV_ACC_V2 2 in port=1 out unit=STREAM_ENG_V2 9 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14_ca_pipe_1 IN: in unit=CONV_ACC_V2 3 in port=0 out unit=STREAM_ENG_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 9, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14_ca_pipe_1 IN: in unit=CONV_ACC_V2 3 in port=1 out unit=STREAM_ENG_V2 9 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14_ca_pipe_1 IN: in unit=CONV_ACC_V2 3 in port=2 out unit=CONV_ACC_V2 2 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14_off_bias_27 IN: in unit=ARITH_ACC_V2 3 in port=0 out unit=CONV_ACC_V2 3 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* MaxPool_17 IN: in unit=POOL_ACC_V2 1 in port=0 out unit=ARITH_ACC_V2 3 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_suboff_30 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=POOL_ACC_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_suboff_30 OUT: in unit=STREAM_ENG_V2 4 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
+  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_4[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20 IN: in unit=CONV_ACC_V2 3 in port=0 out unit=STREAM_ENG_V2 3 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 9, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20 IN: in unit=CONV_ACC_V2 3 in port=1 out unit=STREAM_ENG_V2 9 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_ca_pipe_1 IN: in unit=CONV_ACC_V2 0 in port=0 out unit=STREAM_ENG_V2 7 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 9, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_ca_pipe_1 IN: in unit=CONV_ACC_V2 0 in port=1 out unit=STREAM_ENG_V2 9 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_ca_pipe_1 IN: in unit=CONV_ACC_V2 0 in port=2 out unit=CONV_ACC_V2 3 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_off_bias_24 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=CONV_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* MaxPool_23 IN: in unit=POOL_ACC_V2 1 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29_suboff_27 IN: in unit=ARITH_ACC_V2 1 in port=0 out unit=POOL_ACC_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29_suboff_27 OUT: in unit=STREAM_ENG_V2 4 in port=0 out unit=ARITH_ACC_V2 1 out port=0 */
   };
 
 
-  /* epoch=3 */
-  LL_Switch_Init(STREAM_SWITCH_0_init_in_3, 9);
+  /* epoch=4 */
+  LL_Switch_Init(STREAM_SWITCH_0_init_in_4, 9);
 
-  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_3_all_units[] = {
+  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_4_all_units[] = {
     { {STRENG, 4} }, /* STREAM_ENG_V2 */
-    { {CONVACC, 2} }, /* CONV_ACC_V2 */
+    { {CONVACC, 0} }, /* CONV_ACC_V2 */
     { {CONVACC, 3} }, /* CONV_ACC_V2 */
     { {ARITH, 0} }, /* ARITH_ACC_V2 */
-    { {ARITH, 3} }, /* ARITH_ACC_V2 */
+    { {ARITH, 1} }, /* ARITH_ACC_V2 */
     { {POOL, 1} }, /* POOL_ACC_V2 */
-    { {STRENG, 0} }, /* STREAM_ENG_V2 */
-    { {STRENG, 5} }, /* STREAM_ENG_V2 */
+    { {STRENG, 3} }, /* STREAM_ENG_V2 */
+    { {STRENG, 7} }, /* STREAM_ENG_V2 */
     { {STRENG, 9} }, /* STREAM_ENG_V2 */
   };
 
 
-  LL_ATON_EnableUnits_Init(Enable_epoch_3_all_units, 9);
+  LL_ATON_EnableUnits_Init(Enable_epoch_4_all_units, 9);
 
 
 }
 
-static void LL_ATON_End_EpochBlock_3(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+static void LL_ATON_End_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
 {
   LL_ATON_LIB_UNUSED(epoch_block);
   LL_ATON_LIB_UNUSED(nn_instance);
 
-  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_3[] = {
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 5, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14 IN: in unit=CONV_ACC_V2 2 in port=0 out unit=STREAM_ENG_V2 5 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 9, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14 IN: in unit=CONV_ACC_V2 2 in port=1 out unit=STREAM_ENG_V2 9 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14_ca_pipe_1 IN: in unit=CONV_ACC_V2 3 in port=0 out unit=STREAM_ENG_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 9, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14_ca_pipe_1 IN: in unit=CONV_ACC_V2 3 in port=1 out unit=STREAM_ENG_V2 9 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14_ca_pipe_1 IN: in unit=CONV_ACC_V2 3 in port=2 out unit=CONV_ACC_V2 2 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_14_off_bias_27 IN: in unit=ARITH_ACC_V2 3 in port=0 out unit=CONV_ACC_V2 3 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* MaxPool_17 IN: in unit=POOL_ACC_V2 1 in port=0 out unit=ARITH_ACC_V2 3 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_suboff_30 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=POOL_ACC_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_suboff_30 OUT: in unit=STREAM_ENG_V2 4 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
+  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_4[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20 IN: in unit=CONV_ACC_V2 3 in port=0 out unit=STREAM_ENG_V2 3 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 9, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20 IN: in unit=CONV_ACC_V2 3 in port=1 out unit=STREAM_ENG_V2 9 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_ca_pipe_1 IN: in unit=CONV_ACC_V2 0 in port=0 out unit=STREAM_ENG_V2 7 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 9, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_ca_pipe_1 IN: in unit=CONV_ACC_V2 0 in port=1 out unit=STREAM_ENG_V2 9 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_ca_pipe_1 IN: in unit=CONV_ACC_V2 0 in port=2 out unit=CONV_ACC_V2 3 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_off_bias_24 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=CONV_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* MaxPool_23 IN: in unit=POOL_ACC_V2 1 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29_suboff_27 IN: in unit=ARITH_ACC_V2 1 in port=0 out unit=POOL_ACC_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29_suboff_27 OUT: in unit=STREAM_ENG_V2 4 in port=0 out unit=ARITH_ACC_V2 1 out port=0 */
   };
 
 
-  /* epoch=3 */
-  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_3, 9);
+  /* epoch=4 */
+  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_4, 9);
 
-  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_3_all_units[] = {
+  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_4_all_units[] = {
     { {STRENG, 4} }, /* STREAM_ENG_V2 */
-    { {CONVACC, 2} }, /* CONV_ACC_V2 */
+    { {CONVACC, 0} }, /* CONV_ACC_V2 */
     { {CONVACC, 3} }, /* CONV_ACC_V2 */
     { {ARITH, 0} }, /* ARITH_ACC_V2 */
-    { {ARITH, 3} }, /* ARITH_ACC_V2 */
+    { {ARITH, 1} }, /* ARITH_ACC_V2 */
     { {POOL, 1} }, /* POOL_ACC_V2 */
-    { {STRENG, 0} }, /* STREAM_ENG_V2 */
-    { {STRENG, 5} }, /* STREAM_ENG_V2 */
+    { {STRENG, 3} }, /* STREAM_ENG_V2 */
+    { {STRENG, 7} }, /* STREAM_ENG_V2 */
     { {STRENG, 9} }, /* STREAM_ENG_V2 */
   };
 
 
-  LL_ATON_DisableUnits_Init(Disable_epoch_3_all_units, 9);
+  LL_ATON_DisableUnits_Init(Disable_epoch_4_all_units, 9);
 
 
 }
 
-/* scheduling epoch=4    nodes=5   ------------------------------------------------------------------- */
+/* scheduling epoch=5    nodes=5   ------------------------------------------------------------------- */
 
 
-static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+static void LL_ATON_Start_EpochBlock_5(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
 {
   LL_ATON_LIB_UNUSED(epoch_block);
   LL_ATON_LIB_UNUSED(nn_instance);
 
-  /* Unit= 10 [CONV_ACC_V2 0] */
-  /* kind=Conv node=Conv2D_20 */
-  static const LL_Convacc_InitTypeDef Conv2D_20_init4 = {
+  /* Unit= 11 [CONV_ACC_V2 1] */
+  /* kind=Conv node=Conv2D_29 */
+  static const LL_Convacc_InitTypeDef Conv2D_29_init5 = {
     .simd = 1,
     .fsub = 0,
     .vshift = 0,
@@ -1369,7 +1702,7 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .zfbias = 0,
     .inbytes_f = 1,
     .shift_f = 0,
-    .shift_a = 4,
+    .shift_a = 5,
     .rounding_o = 1,
     .saturation_o = 1,
     .round_mode_o = 1,
@@ -1396,12 +1729,12 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=CONV_ACC_V2 */
-  LL_Convacc_Init(0, &Conv2D_20_init4);
+  LL_Convacc_Init(1, &Conv2D_29_init5);
 
 
-  /* Unit= 11 [CONV_ACC_V2 1] */
-  /* kind=Conv node=Conv2D_20_ca_pipe_1 */
-  static const LL_Convacc_InitTypeDef Conv2D_20_ca_pipe_1_init4 = {
+  /* Unit= 12 [CONV_ACC_V2 2] */
+  /* kind=Conv node=Conv2D_29_ca_pipe_1 */
+  static const LL_Convacc_InitTypeDef Conv2D_29_ca_pipe_1_init5 = {
     .simd = 1,
     .fsub = 0,
     .vshift = 0,
@@ -1427,7 +1760,7 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .round_mode_o = 1,
     .relu_mode_o = 0,
     .outbytes_o = 2,
-    .shift_o = 4,
+    .shift_o = 5,
     .raw_o = 0,
     .fWidth = 64,
     .fHeight = 1,
@@ -1448,12 +1781,12 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=CONV_ACC_V2 */
-  LL_Convacc_Init(1, &Conv2D_20_ca_pipe_1_init4);
+  LL_Convacc_Init(2, &Conv2D_29_ca_pipe_1_init5);
 
 
-  /* Unit= 19 [ARITH_ACC_V2 1] */
-  /* kind=Add node=Conv2D_20_off_bias_36 */
-  static const LL_Arithacc_InitTypeDef Conv2D_20_off_bias_36_init4 = {
+  /* Unit= 20 [ARITH_ACC_V2 2] */
+  /* kind=Add node=Conv2D_29_off_bias_33 */
+  static const LL_Arithacc_InitTypeDef Conv2D_29_off_bias_33_init5 = {
     .rounding_x = 0,
     .saturation_x = 0,
     .round_mode_x = 0,
@@ -1473,7 +1806,7 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .round_mode_o = 1,
     .relu_mode_o = 0,
     .outbytes_o = 1,
-    .shift_o = 18,
+    .shift_o = 17,
     .scalar = 0,
     .dualinput = 0,
     .operation = ARITH_AFFINE,
@@ -1487,22 +1820,22 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .batchDepth = 6,
     .clipmin = 0,
     .clipmax = 0,
-    .A_scalar = 19656,
+    .A_scalar = 0,
     .B_scalar = 0,
     .C_scalar = (short)0,
-    .A_vector = {0},
+    .A_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 23152))) /* Equivalent hex address = 0x342e5a70UL */},
     .B_vector = {0},
-    .C_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 21776))) /* Equivalent hex address = 0x342e5510UL */},
+    .C_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 22576))) /* Equivalent hex address = 0x342e5830UL */},
     .vec_precision = {16, 16, 32},
   };
 
   /* Unit=ARITH_ACC_V2 */
-  LL_Arithacc_Init(1, &Conv2D_20_off_bias_36_init4);
+  LL_Arithacc_Init(2, &Conv2D_29_off_bias_33_init5);
 
 
   /* Unit= 22 [POOL_ACC_V2 0] */
-  /* kind=MaxPool node=MaxPool_23 */
-  static const LL_Poolacc_InitTypeDef MaxPool_23_init4 = {
+  /* kind=MaxPool node=MaxPool_32 */
+  static const LL_Poolacc_InitTypeDef MaxPool_32_init5 = {
     .operation = POOL_MAX,
     .avgnopad = 0,
     .inputX = 64,
@@ -1541,12 +1874,12 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=POOL_ACC_V2 */
-  LL_Poolacc_Init(0, &MaxPool_23_init4);
+  LL_Poolacc_Init(0, &MaxPool_32_init5);
 
 
-  /* Unit= 20 [ARITH_ACC_V2 2] */
-  /* kind=Sub node=Conv2D_26_suboff_39 */
-  static const LL_Arithacc_InitTypeDef Conv2D_26_suboff_39_init4 = {
+  /* Unit= 21 [ARITH_ACC_V2 3] */
+  /* kind=Sub node=Conv2D_38_suboff_36 */
+  static const LL_Arithacc_InitTypeDef Conv2D_38_suboff_36_init5 = {
     .rounding_x = 0,
     .saturation_x = 0,
     .round_mode_x = 0,
@@ -1590,19 +1923,19 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=ARITH_ACC_V2 */
-  LL_Arithacc_Init(2, &Conv2D_26_suboff_39_init4);
+  LL_Arithacc_Init(3, &Conv2D_38_suboff_36_init5);
 
 
   /* Dma inputs units to cycle: */
-  /* Unit= 6 [STREAM_ENG_V2 6] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_20 input ports=0 range=1[0,2048] */
+  /* Unit= 4 [STREAM_ENG_V2 4] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_29 input ports=0 range=1[0,2048] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_20_dma_init_in_0_4 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_29_dma_init_in_0_5 = {
     .dir = 0,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 1,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_20_zero_off_out_31 */
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_29_zero_off_out_28 */
     .offset_start = 0,
     .offset_limit = 2112,
     .frame_count = 0,
@@ -1620,12 +1953,12 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(6, &Conv2D_20_dma_init_in_0_4, 1);
+  LL_Streng_TensorInit(4, &Conv2D_29_dma_init_in_0_5, 1);
 
-  /* Unit= 4 [STREAM_ENG_V2 4] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_20 input ports=1 range=0[9216,16896] */
+  /* Unit= 7 [STREAM_ENG_V2 7] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_29 input ports=1 range=0[9216,16896] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_20_dma_init_in_1_4 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_29_dma_init_in_1_5 = {
     /* 48x5x1x32(8 bits) */
     .dir = 0,
     .raw = 1,
@@ -1633,7 +1966,7 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Conv2D_20_weights */
+    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Conv2D_29_weights */
     .offset_start = 9216,
     .offset_end = 16896,
     .offset_limit = 16960,
@@ -1652,12 +1985,12 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(4, &Conv2D_20_dma_init_in_1_4, 1);
+  LL_Streng_TensorInit(7, &Conv2D_29_dma_init_in_1_5, 1);
 
-  /* Unit= 7 [STREAM_ENG_V2 7] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_20 input ports=2 range=1[3584,4352] */
+  /* Unit= 2 [STREAM_ENG_V2 2] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_29 input ports=2 range=1[3584,4352] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_20_dma_init_in_2_4 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_29_dma_init_in_2_5 = {
     /* partial accumulator 768 (16 bits) */
     .dir = 0,
     .raw = 1,
@@ -1665,7 +1998,7 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .align_right = 1,
     .sync_with_other = 1,
     .nbits_unsigned = 0,
-    .sync_dma = 0,
+    .sync_dma = 8,
     .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* ATONN_ACCUMULATOR_PORT */
     .offset_start = 3584,
     .offset_end = 4352,
@@ -1685,17 +2018,17 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(7, &Conv2D_20_dma_init_in_2_4, 1);
+  LL_Streng_TensorInit(2, &Conv2D_29_dma_init_in_2_5, 1);
 
-  /* Unit= 2 [STREAM_ENG_V2 2] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_20_ca_pipe_1 input ports=0 range=1[0,2048] */
+  /* Unit= 5 [STREAM_ENG_V2 5] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_29_ca_pipe_1 input ports=0 range=1[0,2048] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_20_ca_pipe_1_dma_init_in_0_4 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_29_ca_pipe_1_dma_init_in_0_5 = {
     .dir = 0,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 1,
-    .addr_base = {(unsigned char *)ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_20_zero_off_out_31_copy_in_6 ca pipe offset=1 */
+    .addr_base = {(unsigned char *)ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_29_zero_off_out_28_copy_in_6 ca pipe offset=1 */
     .offset_start = 8,
     .offset_limit = 2112,
     .frame_count = 0,
@@ -1713,7 +2046,7 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(2, &Conv2D_20_ca_pipe_1_dma_init_in_0_4, 1);
+  LL_Streng_TensorInit(5, &Conv2D_29_ca_pipe_1_dma_init_in_0_5, 1);
 
 
   /* Dma input bandwidth from memory pools: */
@@ -1721,17 +2054,17 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
   /* npuRAM4 -> 14336 */
 
   /* Dma output units from cycle: */
-  /* Unit= 0 [STREAM_ENG_V2 0] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_20_ca_pipe_1 output ports=0 range=1[3584,4352] */
+  /* Unit= 8 [STREAM_ENG_V2 8] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_29_ca_pipe_1 output ports=0 range=1[3584,4352] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_20_ca_pipe_1_dma_init_out_0_4 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_29_ca_pipe_1_dma_init_out_0_5 = {
     /* partial accumulator 768 (16 bits) */
     .dir = 1,
     .raw = 1,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_20_out_0_cp_in_6 */
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_29_out_0_cp_in_6 */
     .offset_start = 3584,
     .offset_end = 4352,
     .offset_limit = 4416,
@@ -1750,18 +2083,18 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(0, &Conv2D_20_ca_pipe_1_dma_init_out_0_4, 1);
+  LL_Streng_TensorInit(8, &Conv2D_29_ca_pipe_1_dma_init_out_0_5, 1);
 
-  /* Unit= 1 [STREAM_ENG_V2 1] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_26_suboff_39 output ports=0 range=1[2048,3584] */
+  /* Unit= 6 [STREAM_ENG_V2 6] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_38_suboff_36 output ports=0 range=1[2048,3584] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_26_suboff_39_dma_init_out_0_4 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_38_suboff_36_dma_init_out_0_5 = {
     /* to memory canonical from batch=6 */
     .dir = 1,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 1,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_26_zero_off_out_40 */
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_38_zero_off_out_37 */
     .offset_start = 2048,
     .offset_limit = 3648,
     .frame_count = 0,
@@ -1779,104 +2112,104 @@ static void LL_ATON_Start_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(1, &Conv2D_26_suboff_39_dma_init_out_0_4, 1);
+  LL_Streng_TensorInit(6, &Conv2D_38_suboff_36_dma_init_out_0_5, 1);
 
 
   /* Dma output bandwidth to memory pools: */
   /* npuRAM4 <- 16896 */
 
-  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_4[] = {
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20 IN: in unit=CONV_ACC_V2 0 in port=0 out unit=STREAM_ENG_V2 6 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20 IN: in unit=CONV_ACC_V2 0 in port=1 out unit=STREAM_ENG_V2 4 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20 IN: in unit=CONV_ACC_V2 0 in port=2 out unit=STREAM_ENG_V2 7 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_ca_pipe_1 IN: in unit=CONV_ACC_V2 1 in port=0 out unit=STREAM_ENG_V2 2 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_ca_pipe_1 IN: in unit=CONV_ACC_V2 1 in port=1 out unit=STREAM_ENG_V2 4 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_ca_pipe_1 IN: in unit=CONV_ACC_V2 1 in port=2 out unit=CONV_ACC_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_ca_pipe_1 OUT: in unit=STREAM_ENG_V2 0 in port=0 out unit=CONV_ACC_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Context(0) = 0, LL_Switch_Init_Frames(0) = 1, LL_Switch_Init_Source(1) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Context(1) = 1, LL_Switch_Init_Frames(1) = 1, }, /* Conv2D_20_off_bias_36 IN: in unit=ARITH_ACC_V2 1 in port=0 out unit=CONV_ACC_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* MaxPool_23 IN: in unit=POOL_ACC_V2 0 in port=0 out unit=ARITH_ACC_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_26_suboff_39 IN: in unit=ARITH_ACC_V2 2 in port=0 out unit=POOL_ACC_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_26_suboff_39 OUT: in unit=STREAM_ENG_V2 1 in port=0 out unit=ARITH_ACC_V2 2 out port=0 */
+  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_5[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29 IN: in unit=CONV_ACC_V2 1 in port=0 out unit=STREAM_ENG_V2 4 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29 IN: in unit=CONV_ACC_V2 1 in port=1 out unit=STREAM_ENG_V2 7 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29 IN: in unit=CONV_ACC_V2 1 in port=2 out unit=STREAM_ENG_V2 2 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 5, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29_ca_pipe_1 IN: in unit=CONV_ACC_V2 2 in port=0 out unit=STREAM_ENG_V2 5 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29_ca_pipe_1 IN: in unit=CONV_ACC_V2 2 in port=1 out unit=STREAM_ENG_V2 7 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29_ca_pipe_1 IN: in unit=CONV_ACC_V2 2 in port=2 out unit=CONV_ACC_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 8, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29_ca_pipe_1 OUT: in unit=STREAM_ENG_V2 8 in port=0 out unit=CONV_ACC_V2 2 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(0) = 0, LL_Switch_Init_Frames(0) = 1, LL_Switch_Init_Source(1) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(1) = 1, LL_Switch_Init_Frames(1) = 1, }, /* Conv2D_29_off_bias_33 IN: in unit=ARITH_ACC_V2 2 in port=0 out unit=CONV_ACC_V2 2 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* MaxPool_32 IN: in unit=POOL_ACC_V2 0 in port=0 out unit=ARITH_ACC_V2 2 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_38_suboff_36 IN: in unit=ARITH_ACC_V2 3 in port=0 out unit=POOL_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_38_suboff_36 OUT: in unit=STREAM_ENG_V2 6 in port=0 out unit=ARITH_ACC_V2 3 out port=0 */
   };
 
 
-  /* epoch=4 */
-  LL_Switch_Init(STREAM_SWITCH_0_init_in_4, 11);
+  /* epoch=5 */
+  LL_Switch_Init(STREAM_SWITCH_0_init_in_5, 11);
 
-  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_4_all_units[] = {
-    { {STRENG, 0} }, /* STREAM_ENG_V2 */
-    { {STRENG, 1} }, /* STREAM_ENG_V2 */
-    { {CONVACC, 0} }, /* CONV_ACC_V2 */
+  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_5_all_units[] = {
+    { {STRENG, 6} }, /* STREAM_ENG_V2 */
+    { {STRENG, 8} }, /* STREAM_ENG_V2 */
     { {CONVACC, 1} }, /* CONV_ACC_V2 */
-    { {ARITH, 1} }, /* ARITH_ACC_V2 */
+    { {CONVACC, 2} }, /* CONV_ACC_V2 */
     { {ARITH, 2} }, /* ARITH_ACC_V2 */
+    { {ARITH, 3} }, /* ARITH_ACC_V2 */
     { {POOL, 0} }, /* POOL_ACC_V2 */
     { {STRENG, 2} }, /* STREAM_ENG_V2 */
     { {STRENG, 4} }, /* STREAM_ENG_V2 */
-    { {STRENG, 6} }, /* STREAM_ENG_V2 */
+    { {STRENG, 5} }, /* STREAM_ENG_V2 */
     { {STRENG, 7} }, /* STREAM_ENG_V2 */
   };
 
 
-  LL_ATON_EnableUnits_Init(Enable_epoch_4_all_units, 11);
+  LL_ATON_EnableUnits_Init(Enable_epoch_5_all_units, 11);
 
 
 }
 
-static void LL_ATON_End_EpochBlock_4(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+static void LL_ATON_End_EpochBlock_5(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
 {
   LL_ATON_LIB_UNUSED(epoch_block);
   LL_ATON_LIB_UNUSED(nn_instance);
 
-  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_4[] = {
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20 IN: in unit=CONV_ACC_V2 0 in port=0 out unit=STREAM_ENG_V2 6 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20 IN: in unit=CONV_ACC_V2 0 in port=1 out unit=STREAM_ENG_V2 4 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20 IN: in unit=CONV_ACC_V2 0 in port=2 out unit=STREAM_ENG_V2 7 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_ca_pipe_1 IN: in unit=CONV_ACC_V2 1 in port=0 out unit=STREAM_ENG_V2 2 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_ca_pipe_1 IN: in unit=CONV_ACC_V2 1 in port=1 out unit=STREAM_ENG_V2 4 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_ca_pipe_1 IN: in unit=CONV_ACC_V2 1 in port=2 out unit=CONV_ACC_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_20_ca_pipe_1 OUT: in unit=STREAM_ENG_V2 0 in port=0 out unit=CONV_ACC_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Context(0) = 0, LL_Switch_Init_Frames(0) = 1, LL_Switch_Init_Source(1) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Context(1) = 1, LL_Switch_Init_Frames(1) = 1, }, /* Conv2D_20_off_bias_36 IN: in unit=ARITH_ACC_V2 1 in port=0 out unit=CONV_ACC_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* MaxPool_23 IN: in unit=POOL_ACC_V2 0 in port=0 out unit=ARITH_ACC_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_26_suboff_39 IN: in unit=ARITH_ACC_V2 2 in port=0 out unit=POOL_ACC_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_26_suboff_39 OUT: in unit=STREAM_ENG_V2 1 in port=0 out unit=ARITH_ACC_V2 2 out port=0 */
+  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_5[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29 IN: in unit=CONV_ACC_V2 1 in port=0 out unit=STREAM_ENG_V2 4 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29 IN: in unit=CONV_ACC_V2 1 in port=1 out unit=STREAM_ENG_V2 7 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29 IN: in unit=CONV_ACC_V2 1 in port=2 out unit=STREAM_ENG_V2 2 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 5, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29_ca_pipe_1 IN: in unit=CONV_ACC_V2 2 in port=0 out unit=STREAM_ENG_V2 5 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29_ca_pipe_1 IN: in unit=CONV_ACC_V2 2 in port=1 out unit=STREAM_ENG_V2 7 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29_ca_pipe_1 IN: in unit=CONV_ACC_V2 2 in port=2 out unit=CONV_ACC_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 8, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_29_ca_pipe_1 OUT: in unit=STREAM_ENG_V2 8 in port=0 out unit=CONV_ACC_V2 2 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(0) = 0, LL_Switch_Init_Frames(0) = 1, LL_Switch_Init_Source(1) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(1) = 1, LL_Switch_Init_Frames(1) = 1, }, /* Conv2D_29_off_bias_33 IN: in unit=ARITH_ACC_V2 2 in port=0 out unit=CONV_ACC_V2 2 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* MaxPool_32 IN: in unit=POOL_ACC_V2 0 in port=0 out unit=ARITH_ACC_V2 2 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_38_suboff_36 IN: in unit=ARITH_ACC_V2 3 in port=0 out unit=POOL_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_38_suboff_36 OUT: in unit=STREAM_ENG_V2 6 in port=0 out unit=ARITH_ACC_V2 3 out port=0 */
   };
 
 
-  /* epoch=4 */
-  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_4, 11);
+  /* epoch=5 */
+  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_5, 11);
 
-  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_4_all_units[] = {
-    { {STRENG, 0} }, /* STREAM_ENG_V2 */
-    { {STRENG, 1} }, /* STREAM_ENG_V2 */
-    { {CONVACC, 0} }, /* CONV_ACC_V2 */
+  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_5_all_units[] = {
+    { {STRENG, 6} }, /* STREAM_ENG_V2 */
+    { {STRENG, 8} }, /* STREAM_ENG_V2 */
     { {CONVACC, 1} }, /* CONV_ACC_V2 */
-    { {ARITH, 1} }, /* ARITH_ACC_V2 */
+    { {CONVACC, 2} }, /* CONV_ACC_V2 */
     { {ARITH, 2} }, /* ARITH_ACC_V2 */
+    { {ARITH, 3} }, /* ARITH_ACC_V2 */
     { {POOL, 0} }, /* POOL_ACC_V2 */
     { {STRENG, 2} }, /* STREAM_ENG_V2 */
     { {STRENG, 4} }, /* STREAM_ENG_V2 */
-    { {STRENG, 6} }, /* STREAM_ENG_V2 */
+    { {STRENG, 5} }, /* STREAM_ENG_V2 */
     { {STRENG, 7} }, /* STREAM_ENG_V2 */
   };
 
 
-  LL_ATON_DisableUnits_Init(Disable_epoch_4_all_units, 11);
+  LL_ATON_DisableUnits_Init(Disable_epoch_5_all_units, 11);
 
 
 }
 
-/* scheduling epoch=5    nodes=4   ------------------------------------------------------------------- */
+/* scheduling epoch=6    nodes=4   ------------------------------------------------------------------- */
 
 
-static void LL_ATON_Start_EpochBlock_5(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+static void LL_ATON_Start_EpochBlock_6(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
 {
   LL_ATON_LIB_UNUSED(epoch_block);
   LL_ATON_LIB_UNUSED(nn_instance);
 
-  /* Unit= 12 [CONV_ACC_V2 2] */
-  /* kind=Conv node=Conv2D_26 */
-  static const LL_Convacc_InitTypeDef Conv2D_26_init5 = {
+  /* Unit= 10 [CONV_ACC_V2 0] */
+  /* kind=Conv node=Conv2D_38 */
+  static const LL_Convacc_InitTypeDef Conv2D_38_init6 = {
     .simd = 1,
     .fsub = 0,
     .vshift = 0,
@@ -1923,12 +2256,12 @@ static void LL_ATON_Start_EpochBlock_5(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=CONV_ACC_V2 */
-  LL_Convacc_Init(2, &Conv2D_26_init5);
+  LL_Convacc_Init(0, &Conv2D_38_init6);
 
 
   /* Unit= 18 [ARITH_ACC_V2 0] */
-  /* kind=Add node=Conv2D_26_off_bias_45 */
-  static const LL_Arithacc_InitTypeDef Conv2D_26_off_bias_45_init5 = {
+  /* kind=Add node=Conv2D_38_off_bias_42 */
+  static const LL_Arithacc_InitTypeDef Conv2D_38_off_bias_42_init6 = {
     .rounding_x = 0,
     .saturation_x = 0,
     .round_mode_x = 0,
@@ -1962,22 +2295,22 @@ static void LL_ATON_Start_EpochBlock_5(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .batchDepth = 8,
     .clipmin = 0,
     .clipmax = 0,
-    .A_scalar = 31342,
+    .A_scalar = 0,
     .B_scalar = 0,
     .C_scalar = (short)0,
-    .A_vector = {0},
+    .A_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 23024))) /* Equivalent hex address = 0x342e59f0UL */},
     .B_vector = {0},
-    .C_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 21520))) /* Equivalent hex address = 0x342e5410UL */},
+    .C_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 22320))) /* Equivalent hex address = 0x342e5730UL */},
     .vec_precision = {16, 16, 32},
   };
 
   /* Unit=ARITH_ACC_V2 */
-  LL_Arithacc_Init(0, &Conv2D_26_off_bias_45_init5);
+  LL_Arithacc_Init(0, &Conv2D_38_off_bias_42_init6);
 
 
   /* Unit= 23 [POOL_ACC_V2 1] */
-  /* kind=AveragePool node=AveragePool_29 */
-  static const LL_Poolacc_InitTypeDef AveragePool_29_init5 = {
+  /* kind=AveragePool node=AveragePool_41 */
+  static const LL_Poolacc_InitTypeDef AveragePool_41_init6 = {
     .operation = POOL_GAVG,
     .avgnopad = 0,
     .inputX = 32,
@@ -2016,12 +2349,306 @@ static void LL_ATON_Start_EpochBlock_5(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=POOL_ACC_V2 */
-  LL_Poolacc_Init(1, &AveragePool_29_init5);
+  LL_Poolacc_Init(1, &AveragePool_41_init6);
 
 
-  /* Unit= 21 [ARITH_ACC_V2 3] */
-  /* kind=Sub node=Gemm_35_conv_4_suboff_48 */
-  static const LL_Arithacc_InitTypeDef Gemm_35_conv_4_suboff_48_init5 = {
+  /* Unit= 19 [ARITH_ACC_V2 1] */
+  /* kind=Add node=RequantizeLinear_inserted_id170 */
+  static const LL_Arithacc_InitTypeDef RequantizeLinear_inserted_id170_init6 = {
+    .rounding_x = 0,
+    .saturation_x = 0,
+    .round_mode_x = 0,
+    .inbytes_x = 1,
+    .outbytes_x = 1,
+    .shift_x = 0,
+    .rounding_y = 0,
+    .saturation_y = 0,
+    .round_mode_y = 0,
+    .inbytes_y = 1,
+    .outbytes_y = 1,
+    .combinebc = 1,
+    .clipout = 0,
+    .shift_y = 0,
+    .rounding_o = 1,
+    .saturation_o = 1,
+    .round_mode_o = 1,
+    .relu_mode_o = 0,
+    .outbytes_o = 1,
+    .shift_o = 14,
+    .scalar = 1,
+    .dualinput = 0,
+    .operation = ARITH_AFFINE,
+    .bcast = ARITH_BCAST_SCALAR,
+    .Ax_shift = 0,
+    .By_shift = 0,
+    .C_shift = 0,
+    .fWidth = 1,
+    .fHeight = 1,
+    .fChannels = 64,
+    .batchDepth = 8,
+    .clipmin = 0,
+    .clipmax = 0,
+    .A_scalar = 19708,
+    .B_scalar = 6,
+    .C_scalar = (short)32254,
+    .A_vector = {0},
+    .B_vector = {0},
+    .C_vector = {0},
+    .vec_precision = {8, 8, 8},
+  };
+
+  /* Unit=ARITH_ACC_V2 */
+  LL_Arithacc_Init(1, &RequantizeLinear_inserted_id170_init6);
+
+
+  /* Dma inputs units to cycle: */
+  /* Unit= 6 [STREAM_ENG_V2 6] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_38 input ports=0 range=1[2048,3584] */
+
+  static const LL_Streng_TensorInitTypeDef Conv2D_38_dma_init_in_0_6 = {
+    .dir = 0,
+    .noblk = 0,
+    .align_right = 0,
+    .nbits_unsigned = 1,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_38_zero_off_out_37 */
+    .offset_start = 2048,
+    .offset_limit = 3648,
+    .frame_count = 0,
+    .fwidth = 32,
+    .fheight = 1,
+    .batch_depth = 16,
+    .batch_offset = 48,
+    .frame_offset = 16,
+    .line_offset = 0,
+    .loop_offset = 0,
+    .frame_loop_cnt = 3,
+    .frame_tot_cnt = 24,
+    .nbits_in = 8,
+    .nbits_out = 8,
+  };
+
+  /* Unit=STREAM_ENG_V2 */
+  LL_Streng_TensorInit(6, &Conv2D_38_dma_init_in_0_6, 1);
+
+  /* Unit= 5 [STREAM_ENG_V2 5] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_38 input ports=1 range=0[0,9216] */
+
+  static const LL_Streng_TensorInitTypeDef Conv2D_38_dma_init_in_1_6 = {
+    /* 64x3x1x48(8 bits) */
+    .dir = 0,
+    .raw = 1,
+    .continuous = 1,
+    .noblk = 0,
+    .align_right = 0,
+    .nbits_unsigned = 0,
+    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Conv2D_38_weights */
+    .offset_start = 0,
+    .offset_end = 9216,
+    .offset_limit = 9280,
+    .frame_count = 0,
+    .fwidth = 0,
+    .fheight = 0,
+    .batch_depth = 0,
+    .batch_offset = 0,
+    .frame_offset = 0,
+    .line_offset = 0,
+    .loop_offset = 0,
+    .frame_loop_cnt = 0,
+    .frame_tot_cnt = 1,
+    .nbits_in = 8,
+    .nbits_out = 8,
+  };
+
+  /* Unit=STREAM_ENG_V2 */
+  LL_Streng_TensorInit(5, &Conv2D_38_dma_init_in_1_6, 1);
+
+  /* Unit= 0 [STREAM_ENG_V2 0] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_38 input ports=2 range=1[0,512] */
+
+  static const LL_Streng_TensorInitTypeDef Conv2D_38_dma_init_in_2_6 = {
+    /* partial accumulator 512 (16 bits) */
+    .dir = 0,
+    .raw = 1,
+    .noblk = 0,
+    .align_right = 1,
+    .sync_with_other = 1,
+    .nbits_unsigned = 0,
+    .sync_dma = 7,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* ATONN_ACCUMULATOR_PORT */
+    .offset_start = 0,
+    .offset_end = 512,
+    .offset_limit = 576,
+    .frame_count = 0,
+    .fwidth = 0,
+    .fheight = 0,
+    .batch_depth = 0,
+    .batch_offset = 0,
+    .frame_offset = 0,
+    .line_offset = 0,
+    .loop_offset = 0,
+    .frame_loop_cnt = 0,
+    .frame_tot_cnt = 24,
+    .nbits_in = 16,
+    .nbits_out = 16,
+  };
+
+  /* Unit=STREAM_ENG_V2 */
+  LL_Streng_TensorInit(0, &Conv2D_38_dma_init_in_2_6, 1);
+
+
+  /* Dma input bandwidth from memory pools: */
+  /* npuRAM5 -> 9216 */
+  /* npuRAM4 -> 13824 */
+
+  /* Dma output units from cycle: */
+  /* Unit= 7 [STREAM_ENG_V2 7] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_38 output ports=0 range=1[0,512] */
+
+  static const LL_Streng_TensorInitTypeDef Conv2D_38_dma_init_out_0_6 = {
+    /* partial accumulator 512 (16 bits) */
+    .dir = 1,
+    .raw = 1,
+    .noblk = 0,
+    .align_right = 0,
+    .nbits_unsigned = 0,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_38_out_0 */
+    .offset_start = 0,
+    .offset_end = 512,
+    .offset_limit = 576,
+    .frame_count = 0,
+    .fwidth = 0,
+    .fheight = 0,
+    .batch_depth = 0,
+    .batch_offset = 0,
+    .frame_offset = 0,
+    .line_offset = 0,
+    .loop_offset = 0,
+    .frame_loop_cnt = 0,
+    .frame_tot_cnt = 24,
+    .nbits_in = 16,
+    .nbits_out = 16,
+  };
+
+  /* Unit=STREAM_ENG_V2 */
+  LL_Streng_TensorInit(7, &Conv2D_38_dma_init_out_0_6, 1);
+
+  /* Unit= 3 [STREAM_ENG_V2 3] */
+  /* Emit conf for STREAM_ENG_V2 node=RequantizeLinear_inserted_id170 output ports=0 range=1[19216,19296] */
+
+  static const LL_Streng_TensorInitTypeDef RequantizeLinear_inserted_id170_dma_init_out_0_6 = {
+    /* to memory batch=80 from batch=8 */
+    .dir = 1,
+    .noblk = 0,
+    .align_right = 0,
+    .nbits_unsigned = 0,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* AveragePool_41_out_0_inserted_out170 */
+    .offset_start = 19216,
+    .offset_limit = 19360,
+    .frame_count = 0,
+    .fwidth = 1,
+    .fheight = 1,
+    .batch_depth = 8,
+    .batch_offset = 80,
+    .frame_offset = 8,
+    .line_offset = 0,
+    .loop_offset = 80,
+    .frame_loop_cnt = 10,
+    .frame_tot_cnt = 8,
+    .nbits_in = 8,
+    .nbits_out = 8,
+  };
+
+  /* Unit=STREAM_ENG_V2 */
+  LL_Streng_TensorInit(3, &RequantizeLinear_inserted_id170_dma_init_out_0_6, 1);
+
+
+  /* Dma output bandwidth to memory pools: */
+  /* npuRAM4 <- 14400 */
+
+  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_6[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_38 IN: in unit=CONV_ACC_V2 0 in port=0 out unit=STREAM_ENG_V2 6 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 5, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_38 IN: in unit=CONV_ACC_V2 0 in port=1 out unit=STREAM_ENG_V2 5 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_38 IN: in unit=CONV_ACC_V2 0 in port=2 out unit=STREAM_ENG_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_38 OUT: in unit=STREAM_ENG_V2 7 in port=0 out unit=CONV_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(0) = 0, LL_Switch_Init_Frames(0) = 2, LL_Switch_Init_Source(1) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(1) = 1, LL_Switch_Init_Frames(1) = 1, }, /* Conv2D_38_off_bias_42 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=CONV_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* AveragePool_41 IN: in unit=POOL_ACC_V2 1 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* RequantizeLinear_inserted_id170 IN: in unit=ARITH_ACC_V2 1 in port=0 out unit=POOL_ACC_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* RequantizeLinear_inserted_id170 OUT: in unit=STREAM_ENG_V2 3 in port=0 out unit=ARITH_ACC_V2 1 out port=0 */
+  };
+
+
+  /* epoch=6 */
+  LL_Switch_Init(STREAM_SWITCH_0_init_in_6, 8);
+
+  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_6_all_units[] = {
+    { {STRENG, 3} }, /* STREAM_ENG_V2 */
+    { {STRENG, 7} }, /* STREAM_ENG_V2 */
+    { {CONVACC, 0} }, /* CONV_ACC_V2 */
+    { {ARITH, 0} }, /* ARITH_ACC_V2 */
+    { {ARITH, 1} }, /* ARITH_ACC_V2 */
+    { {POOL, 1} }, /* POOL_ACC_V2 */
+    { {STRENG, 0} }, /* STREAM_ENG_V2 */
+    { {STRENG, 5} }, /* STREAM_ENG_V2 */
+    { {STRENG, 6} }, /* STREAM_ENG_V2 */
+  };
+
+
+  LL_ATON_EnableUnits_Init(Enable_epoch_6_all_units, 9);
+
+
+}
+
+static void LL_ATON_End_EpochBlock_6(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+{
+  LL_ATON_LIB_UNUSED(epoch_block);
+  LL_ATON_LIB_UNUSED(nn_instance);
+
+  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_6[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_38 IN: in unit=CONV_ACC_V2 0 in port=0 out unit=STREAM_ENG_V2 6 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 5, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_38 IN: in unit=CONV_ACC_V2 0 in port=1 out unit=STREAM_ENG_V2 5 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_38 IN: in unit=CONV_ACC_V2 0 in port=2 out unit=STREAM_ENG_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_38 OUT: in unit=STREAM_ENG_V2 7 in port=0 out unit=CONV_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(0) = 0, LL_Switch_Init_Frames(0) = 2, LL_Switch_Init_Source(1) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(1) = 1, LL_Switch_Init_Frames(1) = 1, }, /* Conv2D_38_off_bias_42 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=CONV_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* AveragePool_41 IN: in unit=POOL_ACC_V2 1 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* RequantizeLinear_inserted_id170 IN: in unit=ARITH_ACC_V2 1 in port=0 out unit=POOL_ACC_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* RequantizeLinear_inserted_id170 OUT: in unit=STREAM_ENG_V2 3 in port=0 out unit=ARITH_ACC_V2 1 out port=0 */
+  };
+
+
+  /* epoch=6 */
+  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_6, 8);
+
+  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_6_all_units[] = {
+    { {STRENG, 3} }, /* STREAM_ENG_V2 */
+    { {STRENG, 7} }, /* STREAM_ENG_V2 */
+    { {CONVACC, 0} }, /* CONV_ACC_V2 */
+    { {ARITH, 0} }, /* ARITH_ACC_V2 */
+    { {ARITH, 1} }, /* ARITH_ACC_V2 */
+    { {POOL, 1} }, /* POOL_ACC_V2 */
+    { {STRENG, 0} }, /* STREAM_ENG_V2 */
+    { {STRENG, 5} }, /* STREAM_ENG_V2 */
+    { {STRENG, 6} }, /* STREAM_ENG_V2 */
+  };
+
+
+  LL_ATON_DisableUnits_Init(Disable_epoch_6_all_units, 9);
+
+
+}
+
+/* scheduling epoch=7    nodes=1   ------------------------------------------------------------------- */
+
+/* scheduling epoch=8    nodes=1   ------------------------------------------------------------------- */
+
+
+static void LL_ATON_Start_EpochBlock_8(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+{
+  LL_ATON_LIB_UNUSED(epoch_block);
+  LL_ATON_LIB_UNUSED(nn_instance);
+
+  /* Unit= 20 [ARITH_ACC_V2 2] */
+  /* kind=Sub node=Conv2D_47_suboff_45 */
+  static const LL_Arithacc_InitTypeDef Conv2D_47_suboff_45_init8 = {
     .rounding_x = 0,
     .saturation_x = 0,
     .round_mode_x = 0,
@@ -2051,8 +2678,8 @@ static void LL_ATON_Start_EpochBlock_5(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .C_shift = 0,
     .fWidth = 1,
     .fHeight = 1,
-    .fChannels = 64,
-    .batchDepth = 8,
+    .fChannels = 80,
+    .batchDepth = 80,
     .clipmin = 0,
     .clipmax = 0,
     .A_scalar = 16384,
@@ -2065,59 +2692,30 @@ static void LL_ATON_Start_EpochBlock_5(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=ARITH_ACC_V2 */
-  LL_Arithacc_Init(3, &Gemm_35_conv_4_suboff_48_init5);
+  LL_Arithacc_Init(2, &Conv2D_47_suboff_45_init8);
 
 
   /* Dma inputs units to cycle: */
-  /* Unit= 8 [STREAM_ENG_V2 8] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_26 input ports=0 range=1[2048,3584] */
+  /* Unit= 5 [STREAM_ENG_V2 5] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_47_suboff_45 input ports=0 range=1[19216,19296] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_26_dma_init_in_0_5 = {
-    .dir = 0,
-    .noblk = 0,
-    .align_right = 0,
-    .nbits_unsigned = 1,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_26_zero_off_out_40 */
-    .offset_start = 2048,
-    .offset_limit = 3648,
-    .frame_count = 0,
-    .fwidth = 32,
-    .fheight = 1,
-    .batch_depth = 16,
-    .batch_offset = 48,
-    .frame_offset = 16,
-    .line_offset = 0,
-    .loop_offset = 0,
-    .frame_loop_cnt = 3,
-    .frame_tot_cnt = 24,
-    .nbits_in = 8,
-    .nbits_out = 8,
-  };
-
-  /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(8, &Conv2D_26_dma_init_in_0_5, 1);
-
-  /* Unit= 6 [STREAM_ENG_V2 6] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_26 input ports=1 range=0[0,9216] */
-
-  static const LL_Streng_TensorInitTypeDef Conv2D_26_dma_init_in_1_5 = {
-    /* 64x3x1x48(8 bits) */
+  static const LL_Streng_TensorInitTypeDef Conv2D_47_suboff_45_dma_init_in_0_8 = {
+    /* from memory with batch=80 */
     .dir = 0,
     .raw = 1,
-    .continuous = 1,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Conv2D_26_weights */
-    .offset_start = 0,
-    .offset_end = 9216,
-    .offset_limit = 9280,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Concat_44_out_0 */
+    .offset_start = 19216,
+    .offset_end = 19296,
+    .offset_limit = 19360,
     .frame_count = 0,
     .fwidth = 0,
     .fheight = 0,
     .batch_depth = 0,
     .batch_offset = 0,
-    .frame_offset = 0,
+    .frame_offset = 80,
     .line_offset = 0,
     .loop_offset = 0,
     .frame_loop_cnt = 0,
@@ -2127,195 +2725,106 @@ static void LL_ATON_Start_EpochBlock_5(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(6, &Conv2D_26_dma_init_in_1_5, 1);
-
-  /* Unit= 4 [STREAM_ENG_V2 4] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_26 input ports=2 range=1[0,512] */
-
-  static const LL_Streng_TensorInitTypeDef Conv2D_26_dma_init_in_2_5 = {
-    /* partial accumulator 512 (16 bits) */
-    .dir = 0,
-    .raw = 1,
-    .noblk = 0,
-    .align_right = 1,
-    .sync_with_other = 1,
-    .nbits_unsigned = 0,
-    .sync_dma = 5,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* ATONN_ACCUMULATOR_PORT */
-    .offset_start = 0,
-    .offset_end = 512,
-    .offset_limit = 576,
-    .frame_count = 0,
-    .fwidth = 0,
-    .fheight = 0,
-    .batch_depth = 0,
-    .batch_offset = 0,
-    .frame_offset = 0,
-    .line_offset = 0,
-    .loop_offset = 0,
-    .frame_loop_cnt = 0,
-    .frame_tot_cnt = 24,
-    .nbits_in = 16,
-    .nbits_out = 16,
-  };
-
-  /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(4, &Conv2D_26_dma_init_in_2_5, 1);
+  LL_Streng_TensorInit(5, &Conv2D_47_suboff_45_dma_init_in_0_8, 1);
 
 
   /* Dma input bandwidth from memory pools: */
-  /* npuRAM5 -> 9216 */
-  /* npuRAM4 -> 13824 */
+  /* npuRAM4 -> 80 */
 
   /* Dma output units from cycle: */
-  /* Unit= 5 [STREAM_ENG_V2 5] */
-  /* Emit conf for STREAM_ENG_V2 node=Conv2D_26 output ports=0 range=1[0,512] */
+  /* Unit= 1 [STREAM_ENG_V2 1] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_47_suboff_45 output ports=0 range=1[0,80] */
 
-  static const LL_Streng_TensorInitTypeDef Conv2D_26_dma_init_out_0_5 = {
-    /* partial accumulator 512 (16 bits) */
-    .dir = 1,
-    .raw = 1,
-    .noblk = 0,
-    .align_right = 0,
-    .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_26_out_0 */
-    .offset_start = 0,
-    .offset_end = 512,
-    .offset_limit = 576,
-    .frame_count = 0,
-    .fwidth = 0,
-    .fheight = 0,
-    .batch_depth = 0,
-    .batch_offset = 0,
-    .frame_offset = 0,
-    .line_offset = 0,
-    .loop_offset = 0,
-    .frame_loop_cnt = 0,
-    .frame_tot_cnt = 24,
-    .nbits_in = 16,
-    .nbits_out = 16,
-  };
-
-  /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(5, &Conv2D_26_dma_init_out_0_5, 1);
-
-  /* Unit= 0 [STREAM_ENG_V2 0] */
-  /* Emit conf for STREAM_ENG_V2 node=Gemm_35_conv_4_suboff_48 output ports=0 range=1[512,576] */
-
-  static const LL_Streng_TensorInitTypeDef Gemm_35_conv_4_suboff_48_dma_init_out_0_5 = {
-    /* to memory with batch=8 */
+  static const LL_Streng_TensorInitTypeDef Conv2D_47_suboff_45_dma_init_out_0_8 = {
+    /* to memory with batch=80 */
     .dir = 1,
     .raw = 1,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 1,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Gemm_35_conv_4_zero_off_out_49 */
-    .offset_start = 512,
-    .offset_end = 520,
-    .offset_limit = 640,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_47_zero_off_out_46 */
+    .offset_start = 0,
+    .offset_end = 80,
+    .offset_limit = 144,
     .frame_count = 0,
     .fwidth = 0,
     .fheight = 0,
     .batch_depth = 0,
     .batch_offset = 0,
-    .frame_offset = 8,
+    .frame_offset = 80,
     .line_offset = 0,
     .loop_offset = 0,
     .frame_loop_cnt = 0,
-    .frame_tot_cnt = 8,
+    .frame_tot_cnt = 1,
     .nbits_in = 8,
     .nbits_out = 8,
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(0, &Gemm_35_conv_4_suboff_48_dma_init_out_0_5, 1);
+  LL_Streng_TensorInit(1, &Conv2D_47_suboff_45_dma_init_out_0_8, 1);
 
 
   /* Dma output bandwidth to memory pools: */
-  /* npuRAM4 <- 14400 */
+  /* npuRAM4 <- 80 */
 
-  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_5[] = {
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 8, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_26 IN: in unit=CONV_ACC_V2 2 in port=0 out unit=STREAM_ENG_V2 8 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_26 IN: in unit=CONV_ACC_V2 2 in port=1 out unit=STREAM_ENG_V2 6 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_26 IN: in unit=CONV_ACC_V2 2 in port=2 out unit=STREAM_ENG_V2 4 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 5, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_26 OUT: in unit=STREAM_ENG_V2 5 in port=0 out unit=CONV_ACC_V2 2 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(0) = 0, LL_Switch_Init_Frames(0) = 2, LL_Switch_Init_Source(1) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(1) = 1, LL_Switch_Init_Frames(1) = 1, }, /* Conv2D_26_off_bias_45 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=CONV_ACC_V2 2 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* AveragePool_29 IN: in unit=POOL_ACC_V2 1 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_35_conv_4_suboff_48 IN: in unit=ARITH_ACC_V2 3 in port=0 out unit=POOL_ACC_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_35_conv_4_suboff_48 OUT: in unit=STREAM_ENG_V2 0 in port=0 out unit=ARITH_ACC_V2 3 out port=0 */
+  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_8[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 5, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_47_suboff_45 IN: in unit=ARITH_ACC_V2 2 in port=0 out unit=STREAM_ENG_V2 5 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_47_suboff_45 OUT: in unit=STREAM_ENG_V2 1 in port=0 out unit=ARITH_ACC_V2 2 out port=0 */
   };
 
 
-  /* epoch=5 */
-  LL_Switch_Init(STREAM_SWITCH_0_init_in_5, 8);
+  /* epoch=8 */
+  LL_Switch_Init(STREAM_SWITCH_0_init_in_8, 2);
 
-  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_5_all_units[] = {
-    { {STRENG, 0} }, /* STREAM_ENG_V2 */
+  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_8_all_units[] = {
+    { {STRENG, 1} }, /* STREAM_ENG_V2 */
+    { {ARITH, 2} }, /* ARITH_ACC_V2 */
     { {STRENG, 5} }, /* STREAM_ENG_V2 */
-    { {CONVACC, 2} }, /* CONV_ACC_V2 */
-    { {ARITH, 0} }, /* ARITH_ACC_V2 */
-    { {ARITH, 3} }, /* ARITH_ACC_V2 */
-    { {POOL, 1} }, /* POOL_ACC_V2 */
-    { {STRENG, 4} }, /* STREAM_ENG_V2 */
-    { {STRENG, 6} }, /* STREAM_ENG_V2 */
-    { {STRENG, 8} }, /* STREAM_ENG_V2 */
   };
 
 
-  LL_ATON_EnableUnits_Init(Enable_epoch_5_all_units, 9);
+  LL_ATON_EnableUnits_Init(Enable_epoch_8_all_units, 3);
 
 
 }
 
-static void LL_ATON_End_EpochBlock_5(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+static void LL_ATON_End_EpochBlock_8(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
 {
   LL_ATON_LIB_UNUSED(epoch_block);
   LL_ATON_LIB_UNUSED(nn_instance);
 
-  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_5[] = {
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 8, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_26 IN: in unit=CONV_ACC_V2 2 in port=0 out unit=STREAM_ENG_V2 8 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_26 IN: in unit=CONV_ACC_V2 2 in port=1 out unit=STREAM_ENG_V2 6 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 2, 2), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 4, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_26 IN: in unit=CONV_ACC_V2 2 in port=2 out unit=STREAM_ENG_V2 4 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 5, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_26 OUT: in unit=STREAM_ENG_V2 5 in port=0 out unit=CONV_ACC_V2 2 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(0) = 0, LL_Switch_Init_Frames(0) = 2, LL_Switch_Init_Source(1) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 2, 0), LL_Switch_Init_Context(1) = 1, LL_Switch_Init_Frames(1) = 1, }, /* Conv2D_26_off_bias_45 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=CONV_ACC_V2 2 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* AveragePool_29 IN: in unit=POOL_ACC_V2 1 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, POOL, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_35_conv_4_suboff_48 IN: in unit=ARITH_ACC_V2 3 in port=0 out unit=POOL_ACC_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_35_conv_4_suboff_48 OUT: in unit=STREAM_ENG_V2 0 in port=0 out unit=ARITH_ACC_V2 3 out port=0 */
+  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_8[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 5, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_47_suboff_45 IN: in unit=ARITH_ACC_V2 2 in port=0 out unit=STREAM_ENG_V2 5 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_47_suboff_45 OUT: in unit=STREAM_ENG_V2 1 in port=0 out unit=ARITH_ACC_V2 2 out port=0 */
   };
 
 
-  /* epoch=5 */
-  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_5, 8);
+  /* epoch=8 */
+  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_8, 2);
 
-  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_5_all_units[] = {
-    { {STRENG, 0} }, /* STREAM_ENG_V2 */
+  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_8_all_units[] = {
+    { {STRENG, 1} }, /* STREAM_ENG_V2 */
+    { {ARITH, 2} }, /* ARITH_ACC_V2 */
     { {STRENG, 5} }, /* STREAM_ENG_V2 */
-    { {CONVACC, 2} }, /* CONV_ACC_V2 */
-    { {ARITH, 0} }, /* ARITH_ACC_V2 */
-    { {ARITH, 3} }, /* ARITH_ACC_V2 */
-    { {POOL, 1} }, /* POOL_ACC_V2 */
-    { {STRENG, 4} }, /* STREAM_ENG_V2 */
-    { {STRENG, 6} }, /* STREAM_ENG_V2 */
-    { {STRENG, 8} }, /* STREAM_ENG_V2 */
   };
 
 
-  LL_ATON_DisableUnits_Init(Disable_epoch_5_all_units, 9);
+  LL_ATON_DisableUnits_Init(Disable_epoch_8_all_units, 3);
 
 
 }
 
-/* scheduling epoch=6    nodes=3   ------------------------------------------------------------------- */
+/* scheduling epoch=9    nodes=3   ------------------------------------------------------------------- */
 
 
-static void LL_ATON_Start_EpochBlock_6(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+static void LL_ATON_Start_EpochBlock_9(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
 {
   LL_ATON_LIB_UNUSED(epoch_block);
   LL_ATON_LIB_UNUSED(nn_instance);
 
   /* Unit= 13 [CONV_ACC_V2 3] */
-  /* kind=Conv node=Gemm_35_conv_4 */
-  static const LL_Convacc_InitTypeDef Gemm_35_conv_4_init6 = {
+  /* kind=Conv node=Conv2D_47 */
+  static const LL_Convacc_InitTypeDef Conv2D_47_init9 = {
     .simd = 1,
     .fsub = 0,
     .vshift = 0,
@@ -2344,7 +2853,7 @@ static void LL_ATON_Start_EpochBlock_6(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .kernelWidth = 1,
     .kernelHeight = 1,
     .nKernels = 16,
-    .batchDepth = 64,
+    .batchDepth = 80,
     .hstride = 1,
     .vstride = 1,
     .left_padding = 0,
@@ -2358,12 +2867,12 @@ static void LL_ATON_Start_EpochBlock_6(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=CONV_ACC_V2 */
-  LL_Convacc_Init(3, &Gemm_35_conv_4_init6);
+  LL_Convacc_Init(3, &Conv2D_47_init9);
 
 
-  /* Unit= 19 [ARITH_ACC_V2 1] */
-  /* kind=Add node=Gemm_35_conv_4_off_bias_54 */
-  static const LL_Arithacc_InitTypeDef Gemm_35_conv_4_off_bias_54_init6 = {
+  /* Unit= 21 [ARITH_ACC_V2 3] */
+  /* kind=Add node=Conv2D_47_off_bias_51 */
+  static const LL_Arithacc_InitTypeDef Conv2D_47_off_bias_51_init9 = {
     .rounding_x = 0,
     .saturation_x = 0,
     .round_mode_x = 0,
@@ -2397,22 +2906,22 @@ static void LL_ATON_Start_EpochBlock_6(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .batchDepth = 16,
     .clipmin = 0,
     .clipmax = 0,
-    .A_scalar = 22755,
+    .A_scalar = 0,
     .B_scalar = 0,
     .C_scalar = (short)0,
-    .A_vector = {0},
+    .A_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 23536))) /* Equivalent hex address = 0x342e5bf0UL */},
     .B_vector = {0},
-    .C_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 22096))) /* Equivalent hex address = 0x342e5650UL */},
+    .C_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 22896))) /* Equivalent hex address = 0x342e5970UL */},
     .vec_precision = {16, 16, 32},
   };
 
   /* Unit=ARITH_ACC_V2 */
-  LL_Arithacc_Init(1, &Gemm_35_conv_4_off_bias_54_init6);
+  LL_Arithacc_Init(3, &Conv2D_47_off_bias_51_init9);
 
 
-  /* Unit= 20 [ARITH_ACC_V2 2] */
-  /* kind=Sub node=Gemm_38_conv_10_suboff_57 */
-  static const LL_Arithacc_InitTypeDef Gemm_38_conv_10_suboff_57_init6 = {
+  /* Unit= 18 [ARITH_ACC_V2 0] */
+  /* kind=Sub node=Conv2D_50_suboff_54 */
+  static const LL_Arithacc_InitTypeDef Conv2D_50_suboff_54_init9 = {
     .rounding_x = 0,
     .saturation_x = 0,
     .round_mode_x = 0,
@@ -2456,25 +2965,25 @@ static void LL_ATON_Start_EpochBlock_6(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=ARITH_ACC_V2 */
-  LL_Arithacc_Init(2, &Gemm_38_conv_10_suboff_57_init6);
+  LL_Arithacc_Init(0, &Conv2D_50_suboff_54_init9);
 
 
   /* Dma inputs units to cycle: */
-  /* Unit= 7 [STREAM_ENG_V2 7] */
-  /* Emit conf for STREAM_ENG_V2 node=Gemm_35_conv_4 input ports=0 range=1[512,576] */
+  /* Unit= 6 [STREAM_ENG_V2 6] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_47 input ports=0 range=1[0,80] */
 
-  static const LL_Streng_TensorInitTypeDef Gemm_35_conv_4_dma_init_in_0_6 = {
-    /* 1x1x64(8 bits) */
+  static const LL_Streng_TensorInitTypeDef Conv2D_47_dma_init_in_0_9 = {
+    /* 1x1x80(8 bits) */
     .dir = 0,
     .raw = 1,
     .raw_out = 1,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 1,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Gemm_35_conv_4_zero_off_out_49 */
-    .offset_start = 512,
-    .offset_end = 578,
-    .offset_limit = 640,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_47_zero_off_out_46 */
+    .offset_start = 0,
+    .offset_end = 81,
+    .offset_limit = 144,
     .frame_count = 0,
     .fwidth = 0,
     .fheight = 0,
@@ -2482,7 +2991,7 @@ static void LL_ATON_Start_EpochBlock_6(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .batch_offset = 0,
     .frame_offset = 0,
     .line_offset = 0,
-    .loop_offset = 64,
+    .loop_offset = 80,
     .frame_loop_cnt = 2,
     .frame_tot_cnt = 2,
     .nbits_in = 24,
@@ -2490,23 +2999,23 @@ static void LL_ATON_Start_EpochBlock_6(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(7, &Gemm_35_conv_4_dma_init_in_0_6, 1);
+  LL_Streng_TensorInit(6, &Conv2D_47_dma_init_in_0_9, 1);
 
-  /* Unit= 2 [STREAM_ENG_V2 2] */
-  /* Emit conf for STREAM_ENG_V2 node=Gemm_35_conv_4 input ports=1 range=0[19456,21508] */
+  /* Unit= 3 [STREAM_ENG_V2 3] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_47 input ports=1 range=0[16896,19458] */
 
-  static const LL_Streng_TensorInitTypeDef Gemm_35_conv_4_dma_init_in_1_6 = {
-    /* 32x1x1x64(8 bits) */
+  static const LL_Streng_TensorInitTypeDef Conv2D_47_dma_init_in_1_9 = {
+    /* 32x1x1x80(8 bits) */
     .dir = 0,
     .raw = 1,
     .continuous = 1,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Gemm_35_weights_transposed_3 */
-    .offset_start = 19456,
-    .offset_end = 21508,
-    .offset_limit = 21576,
+    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Conv2D_47_weights */
+    .offset_start = 16896,
+    .offset_end = 19458,
+    .offset_limit = 19528,
     .frame_count = 0,
     .fwidth = 0,
     .fheight = 0,
@@ -2522,28 +3031,28 @@ static void LL_ATON_Start_EpochBlock_6(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(2, &Gemm_35_conv_4_dma_init_in_1_6, 1);
+  LL_Streng_TensorInit(3, &Conv2D_47_dma_init_in_1_9, 1);
 
 
   /* Dma input bandwidth from memory pools: */
-  /* npuRAM5 -> 2048 */
-  /* npuRAM4 -> 128 */
+  /* npuRAM5 -> 2560 */
+  /* npuRAM4 -> 160 */
 
   /* Dma output units from cycle: */
-  /* Unit= 0 [STREAM_ENG_V2 0] */
-  /* Emit conf for STREAM_ENG_V2 node=Gemm_38_conv_10_suboff_57 output ports=0 range=1[576,608] */
+  /* Unit= 2 [STREAM_ENG_V2 2] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_50_suboff_54 output ports=0 range=1[80,112] */
 
-  static const LL_Streng_TensorInitTypeDef Gemm_38_conv_10_suboff_57_dma_init_out_0_6 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_50_suboff_54_dma_init_out_0_9 = {
     /* to memory with batch=16 */
     .dir = 1,
     .raw = 1,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 1,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Gemm_38_conv_10_zero_off_out_58 */
-    .offset_start = 576,
-    .offset_end = 592,
-    .offset_limit = 672,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_50_zero_off_out_55 */
+    .offset_start = 80,
+    .offset_end = 96,
+    .offset_limit = 176,
     .frame_count = 0,
     .fwidth = 0,
     .fheight = 0,
@@ -2559,82 +3068,82 @@ static void LL_ATON_Start_EpochBlock_6(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(0, &Gemm_38_conv_10_suboff_57_dma_init_out_0_6, 1);
+  LL_Streng_TensorInit(2, &Conv2D_50_suboff_54_dma_init_out_0_9, 1);
 
 
   /* Dma output bandwidth to memory pools: */
   /* npuRAM4 <- 32 */
 
-  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_6[] = {
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_35_conv_4 IN: in unit=CONV_ACC_V2 3 in port=0 out unit=STREAM_ENG_V2 7 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_35_conv_4 IN: in unit=CONV_ACC_V2 3 in port=1 out unit=STREAM_ENG_V2 2 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_35_conv_4_off_bias_54 IN: in unit=ARITH_ACC_V2 1 in port=0 out unit=CONV_ACC_V2 3 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_38_conv_10_suboff_57 IN: in unit=ARITH_ACC_V2 2 in port=0 out unit=ARITH_ACC_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_38_conv_10_suboff_57 OUT: in unit=STREAM_ENG_V2 0 in port=0 out unit=ARITH_ACC_V2 2 out port=0 */
+  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_9[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_47 IN: in unit=CONV_ACC_V2 3 in port=0 out unit=STREAM_ENG_V2 6 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_47 IN: in unit=CONV_ACC_V2 3 in port=1 out unit=STREAM_ENG_V2 3 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_47_off_bias_51 IN: in unit=ARITH_ACC_V2 3 in port=0 out unit=CONV_ACC_V2 3 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_50_suboff_54 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=ARITH_ACC_V2 3 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_50_suboff_54 OUT: in unit=STREAM_ENG_V2 2 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
   };
 
 
-  /* epoch=6 */
-  LL_Switch_Init(STREAM_SWITCH_0_init_in_6, 5);
+  /* epoch=9 */
+  LL_Switch_Init(STREAM_SWITCH_0_init_in_9, 5);
 
-  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_6_all_units[] = {
-    { {STRENG, 0} }, /* STREAM_ENG_V2 */
-    { {CONVACC, 3} }, /* CONV_ACC_V2 */
-    { {ARITH, 1} }, /* ARITH_ACC_V2 */
-    { {ARITH, 2} }, /* ARITH_ACC_V2 */
+  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_9_all_units[] = {
     { {STRENG, 2} }, /* STREAM_ENG_V2 */
-    { {STRENG, 7} }, /* STREAM_ENG_V2 */
+    { {CONVACC, 3} }, /* CONV_ACC_V2 */
+    { {ARITH, 0} }, /* ARITH_ACC_V2 */
+    { {ARITH, 3} }, /* ARITH_ACC_V2 */
+    { {STRENG, 3} }, /* STREAM_ENG_V2 */
+    { {STRENG, 6} }, /* STREAM_ENG_V2 */
   };
 
 
-  LL_ATON_EnableUnits_Init(Enable_epoch_6_all_units, 6);
+  LL_ATON_EnableUnits_Init(Enable_epoch_9_all_units, 6);
 
 
 }
 
-static void LL_ATON_End_EpochBlock_6(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+static void LL_ATON_End_EpochBlock_9(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
 {
   LL_ATON_LIB_UNUSED(epoch_block);
   LL_ATON_LIB_UNUSED(nn_instance);
 
-  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_6[] = {
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_35_conv_4 IN: in unit=CONV_ACC_V2 3 in port=0 out unit=STREAM_ENG_V2 7 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_35_conv_4 IN: in unit=CONV_ACC_V2 3 in port=1 out unit=STREAM_ENG_V2 2 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_35_conv_4_off_bias_54 IN: in unit=ARITH_ACC_V2 1 in port=0 out unit=CONV_ACC_V2 3 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_38_conv_10_suboff_57 IN: in unit=ARITH_ACC_V2 2 in port=0 out unit=ARITH_ACC_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 2, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_38_conv_10_suboff_57 OUT: in unit=STREAM_ENG_V2 0 in port=0 out unit=ARITH_ACC_V2 2 out port=0 */
+  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_9[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_47 IN: in unit=CONV_ACC_V2 3 in port=0 out unit=STREAM_ENG_V2 6 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 3, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_47 IN: in unit=CONV_ACC_V2 3 in port=1 out unit=STREAM_ENG_V2 3 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_47_off_bias_51 IN: in unit=ARITH_ACC_V2 3 in port=0 out unit=CONV_ACC_V2 3 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 3, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_50_suboff_54 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=ARITH_ACC_V2 3 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 2, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_50_suboff_54 OUT: in unit=STREAM_ENG_V2 2 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
   };
 
 
-  /* epoch=6 */
-  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_6, 5);
+  /* epoch=9 */
+  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_9, 5);
 
-  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_6_all_units[] = {
-    { {STRENG, 0} }, /* STREAM_ENG_V2 */
-    { {CONVACC, 3} }, /* CONV_ACC_V2 */
-    { {ARITH, 1} }, /* ARITH_ACC_V2 */
-    { {ARITH, 2} }, /* ARITH_ACC_V2 */
+  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_9_all_units[] = {
     { {STRENG, 2} }, /* STREAM_ENG_V2 */
-    { {STRENG, 7} }, /* STREAM_ENG_V2 */
+    { {CONVACC, 3} }, /* CONV_ACC_V2 */
+    { {ARITH, 0} }, /* ARITH_ACC_V2 */
+    { {ARITH, 3} }, /* ARITH_ACC_V2 */
+    { {STRENG, 3} }, /* STREAM_ENG_V2 */
+    { {STRENG, 6} }, /* STREAM_ENG_V2 */
   };
 
 
-  LL_ATON_DisableUnits_Init(Disable_epoch_6_all_units, 6);
+  LL_ATON_DisableUnits_Init(Disable_epoch_9_all_units, 6);
 
 
 }
 
-/* scheduling epoch=7    nodes=3   ------------------------------------------------------------------- */
+/* scheduling epoch=10   nodes=3   ------------------------------------------------------------------- */
 
 
-static void LL_ATON_Start_EpochBlock_7(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+static void LL_ATON_Start_EpochBlock_10(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
 {
   LL_ATON_LIB_UNUSED(epoch_block);
   LL_ATON_LIB_UNUSED(nn_instance);
 
-  /* Unit= 10 [CONV_ACC_V2 0] */
-  /* kind=Conv node=Gemm_38_conv_10 */
-  static const LL_Convacc_InitTypeDef Gemm_38_conv_10_init7 = {
+  /* Unit= 11 [CONV_ACC_V2 1] */
+  /* kind=Conv node=Conv2D_50 */
+  static const LL_Convacc_InitTypeDef Conv2D_50_init10 = {
     .simd = 1,
     .fsub = 0,
     .vshift = 0,
@@ -2650,19 +3159,19 @@ static void LL_ATON_Start_EpochBlock_7(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .zfbias = 0,
     .inbytes_f = 3,
     .shift_f = 0,
-    .shift_a = 3,
+    .shift_a = 2,
     .rounding_o = 1,
     .saturation_o = 1,
     .round_mode_o = 1,
     .relu_mode_o = 0,
     .outbytes_o = 2,
-    .shift_o = 3,
+    .shift_o = 2,
     .raw_o = 0,
     .fWidth = 1,
     .fHeight = 1,
     .kernelWidth = 1,
     .kernelHeight = 1,
-    .nKernels = 2,
+    .nKernels = 3,
     .batchDepth = 32,
     .hstride = 1,
     .vstride = 1,
@@ -2677,12 +3186,12 @@ static void LL_ATON_Start_EpochBlock_7(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=CONV_ACC_V2 */
-  LL_Convacc_Init(0, &Gemm_38_conv_10_init7);
+  LL_Convacc_Init(1, &Conv2D_50_init10);
 
 
-  /* Unit= 18 [ARITH_ACC_V2 0] */
-  /* kind=Add node=Gemm_38_conv_10_off_bias_63 */
-  static const LL_Arithacc_InitTypeDef Gemm_38_conv_10_off_bias_63_init7 = {
+  /* Unit= 19 [ARITH_ACC_V2 1] */
+  /* kind=Add node=Conv2D_50_off_bias_60 */
+  static const LL_Arithacc_InitTypeDef Conv2D_50_off_bias_60_init10 = {
     .rounding_x = 0,
     .saturation_x = 0,
     .round_mode_x = 0,
@@ -2702,7 +3211,7 @@ static void LL_ATON_Start_EpochBlock_7(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .round_mode_o = 1,
     .relu_mode_o = 0,
     .outbytes_o = 1,
-    .shift_o = 21,
+    .shift_o = 22,
     .scalar = 0,
     .dualinput = 0,
     .operation = ARITH_AFFINE,
@@ -2712,28 +3221,28 @@ static void LL_ATON_Start_EpochBlock_7(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .C_shift = 0,
     .fWidth = 1,
     .fHeight = 1,
-    .fChannels = 2,
-    .batchDepth = 2,
+    .fChannels = 3,
+    .batchDepth = 3,
     .clipmin = 0,
     .clipmax = 0,
-    .A_scalar = 19377,
+    .A_scalar = 0,
     .B_scalar = 0,
     .C_scalar = (short)0,
-    .A_vector = {0},
+    .A_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 23792))) /* Equivalent hex address = 0x342e5cf0UL */},
     .B_vector = {0},
-    .C_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 22480))) /* Equivalent hex address = 0x342e57d0UL */},
+    .C_vector = {((unsigned char *)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x342e0000UL + 23776))) /* Equivalent hex address = 0x342e5ce0UL */},
     .vec_precision = {16, 16, 32},
   };
 
   /* Unit=ARITH_ACC_V2 */
-  LL_Arithacc_Init(0, &Gemm_38_conv_10_off_bias_63_init7);
+  LL_Arithacc_Init(1, &Conv2D_50_off_bias_60_init10);
 
 
   /* Dma inputs units to cycle: */
   /* Unit= 1 [STREAM_ENG_V2 1] */
-  /* Emit conf for STREAM_ENG_V2 node=Gemm_38_conv_10 input ports=0 range=1[576,608] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_50 input ports=0 range=1[80,112] */
 
-  static const LL_Streng_TensorInitTypeDef Gemm_38_conv_10_dma_init_in_0_7 = {
+  static const LL_Streng_TensorInitTypeDef Conv2D_50_dma_init_in_0_10 = {
     /* 1x1x32(8 bits) */
     .dir = 0,
     .raw = 1,
@@ -2741,10 +3250,10 @@ static void LL_ATON_Start_EpochBlock_7(const LL_ATON_RT_EpochBlockItem_t *epoch_
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 1,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Gemm_38_conv_10_zero_off_out_58 */
-    .offset_start = 576,
-    .offset_end = 609,
-    .offset_limit = 672,
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_50_zero_off_out_55 */
+    .offset_start = 80,
+    .offset_end = 113,
+    .offset_limit = 176,
     .frame_count = 0,
     .fwidth = 0,
     .fheight = 0,
@@ -2760,23 +3269,23 @@ static void LL_ATON_Start_EpochBlock_7(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(1, &Gemm_38_conv_10_dma_init_in_0_7, 1);
+  LL_Streng_TensorInit(1, &Conv2D_50_dma_init_in_0_10, 1);
 
-  /* Unit= 6 [STREAM_ENG_V2 6] */
-  /* Emit conf for STREAM_ENG_V2 node=Gemm_38_conv_10 input ports=1 range=0[22320,22386] */
+  /* Unit= 7 [STREAM_ENG_V2 7] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_50 input ports=1 range=0[23248,23344] */
 
-  static const LL_Streng_TensorInitTypeDef Gemm_38_conv_10_dma_init_in_1_7 = {
-    /* 2x1x1x32(8 bits) */
+  static const LL_Streng_TensorInitTypeDef Conv2D_50_dma_init_in_1_10 = {
+    /* 3x1x1x32(8 bits) */
     .dir = 0,
     .raw = 1,
     .continuous = 1,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Gemm_38_weights_transposed_9 */
-    .offset_start = 22320,
-    .offset_end = 22386,
-    .offset_limit = 22456,
+    .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */}, /* Conv2D_50_weights */
+    .offset_start = 23248,
+    .offset_end = 23344,
+    .offset_limit = 23408,
     .frame_count = 0,
     .fwidth = 0,
     .fheight = 0,
@@ -2792,34 +3301,34 @@ static void LL_ATON_Start_EpochBlock_7(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(6, &Gemm_38_conv_10_dma_init_in_1_7, 1);
+  LL_Streng_TensorInit(7, &Conv2D_50_dma_init_in_1_10, 1);
 
 
   /* Dma input bandwidth from memory pools: */
-  /* npuRAM5 -> 64 */
+  /* npuRAM5 -> 96 */
   /* npuRAM4 -> 32 */
 
   /* Dma output units from cycle: */
-  /* Unit= 7 [STREAM_ENG_V2 7] */
-  /* Emit conf for STREAM_ENG_V2 node=Gemm_38_conv_10_off_bias_63 output ports=0 range=1[0,2] */
+  /* Unit= 5 [STREAM_ENG_V2 5] */
+  /* Emit conf for STREAM_ENG_V2 node=Conv2D_50_off_bias_60 output ports=0 range=1[0,3] */
 
-  static const LL_Streng_TensorInitTypeDef Gemm_38_conv_10_off_bias_63_dma_init_out_0_7 = {
-    /* to memory with batch=2 */
+  static const LL_Streng_TensorInitTypeDef Conv2D_50_off_bias_60_dma_init_out_0_10 = {
+    /* to memory with batch=3 */
     .dir = 1,
     .raw = 1,
     .noblk = 0,
     .align_right = 0,
     .nbits_unsigned = 0,
-    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Gemm_38_conv_10_off_bias_out_64 */
+    .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */}, /* Conv2D_50_off_bias_out_61 */
     .offset_start = 0,
-    .offset_end = 2,
+    .offset_end = 3,
     .offset_limit = 72,
     .frame_count = 0,
     .fwidth = 0,
     .fheight = 0,
     .batch_depth = 0,
     .batch_offset = 0,
-    .frame_offset = 2,
+    .frame_offset = 3,
     .line_offset = 0,
     .loop_offset = 0,
     .frame_loop_cnt = 0,
@@ -2829,22 +3338,22 @@ static void LL_ATON_Start_EpochBlock_7(const LL_ATON_RT_EpochBlockItem_t *epoch_
   };
 
   /* Unit=STREAM_ENG_V2 */
-  LL_Streng_TensorInit(7, &Gemm_38_conv_10_off_bias_63_dma_init_out_0_7, 1);
+  LL_Streng_TensorInit(5, &Conv2D_50_off_bias_60_dma_init_out_0_10, 1);
 
 
   /* Dma output bandwidth to memory pools: */
-  /* npuRAM4 <- 2 */
+  /* npuRAM4 <- 3 */
 
-  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_7[] = {
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_38_conv_10 IN: in unit=CONV_ACC_V2 0 in port=0 out unit=STREAM_ENG_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_38_conv_10 IN: in unit=CONV_ACC_V2 0 in port=1 out unit=STREAM_ENG_V2 6 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_38_conv_10_off_bias_63 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=CONV_ACC_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_38_conv_10_off_bias_63 OUT: in unit=STREAM_ENG_V2 7 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
+  static const LL_Switch_InitTypeDef STREAM_SWITCH_0_init_in_10[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_50 IN: in unit=CONV_ACC_V2 1 in port=0 out unit=STREAM_ENG_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_50 IN: in unit=CONV_ACC_V2 1 in port=1 out unit=STREAM_ENG_V2 7 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_50_off_bias_60 IN: in unit=ARITH_ACC_V2 1 in port=0 out unit=CONV_ACC_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 5, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_50_off_bias_60 OUT: in unit=STREAM_ENG_V2 5 in port=0 out unit=ARITH_ACC_V2 1 out port=0 */
   };
 
 
-  /* epoch=7 */
-  LL_Switch_Init(STREAM_SWITCH_0_init_in_7, 4);
+  /* epoch=10 */
+  LL_Switch_Init(STREAM_SWITCH_0_init_in_10, 4);
 
   /* *** MCU cache invalidate (only) operation (HW, whole range) *** */
   /*     memory pool: 1 */
@@ -2852,51 +3361,51 @@ static void LL_ATON_Start_EpochBlock_7(const LL_ATON_RT_EpochBlockItem_t *epoch_
   /*     end:   ((uintptr_t)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x34270000UL + 32))) */
   LL_ATON_Cache_MCU_Invalidate_Range(((uintptr_t)(ATON_LIB_PHYSICAL_TO_VIRTUAL_ADDR(0x34270000UL + 0))) /* Equivalent hex address = 0x34270000UL */, 32);
 
-  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_7_all_units[] = {
-    { {STRENG, 7} }, /* STREAM_ENG_V2 */
-    { {CONVACC, 0} }, /* CONV_ACC_V2 */
-    { {ARITH, 0} }, /* ARITH_ACC_V2 */
+  static const LL_ATON_EnableUnits_InitTypeDef Enable_epoch_10_all_units[] = {
+    { {STRENG, 5} }, /* STREAM_ENG_V2 */
+    { {CONVACC, 1} }, /* CONV_ACC_V2 */
+    { {ARITH, 1} }, /* ARITH_ACC_V2 */
     { {STRENG, 1} }, /* STREAM_ENG_V2 */
-    { {STRENG, 6} }, /* STREAM_ENG_V2 */
+    { {STRENG, 7} }, /* STREAM_ENG_V2 */
   };
 
 
-  LL_ATON_EnableUnits_Init(Enable_epoch_7_all_units, 5);
+  LL_ATON_EnableUnits_Init(Enable_epoch_10_all_units, 5);
 
 
 }
 
-static void LL_ATON_End_EpochBlock_7(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
+static void LL_ATON_End_EpochBlock_10(const LL_ATON_RT_EpochBlockItem_t *epoch_block, const NN_Instance_TypeDef *nn_instance)
 {
   LL_ATON_LIB_UNUSED(epoch_block);
   LL_ATON_LIB_UNUSED(nn_instance);
 
-  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_7[] = {
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_38_conv_10 IN: in unit=CONV_ACC_V2 0 in port=0 out unit=STREAM_ENG_V2 1 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 0, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 6, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_38_conv_10 IN: in unit=CONV_ACC_V2 0 in port=1 out unit=STREAM_ENG_V2 6 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_38_conv_10_off_bias_63 IN: in unit=ARITH_ACC_V2 0 in port=0 out unit=CONV_ACC_V2 0 out port=0 */
-    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 0, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Gemm_38_conv_10_off_bias_63 OUT: in unit=STREAM_ENG_V2 7 in port=0 out unit=ARITH_ACC_V2 0 out port=0 */
+  static const LL_Switch_DeinitTypeDef STREAM_SWITCH_0_deinit_in_10[] = {
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_50 IN: in unit=CONV_ACC_V2 1 in port=0 out unit=STREAM_ENG_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, CONVACC, 1, 1), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, STRENG, 7, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_50 IN: in unit=CONV_ACC_V2 1 in port=1 out unit=STREAM_ENG_V2 7 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, CONVACC, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_50_off_bias_60 IN: in unit=ARITH_ACC_V2 1 in port=0 out unit=CONV_ACC_V2 1 out port=0 */
+    { LL_Switch_Init_Dest() = ATONN_DSTPORT(STRSWITCH, 0, STRENG, 5, 0), LL_Switch_Init_Source(0) = ATONN_SRCPORT(STRSWITCH, 0, ARITH, 1, 0), LL_Switch_Init_Context(0) = 1, LL_Switch_Init_Frames(0) = 0, }, /* Conv2D_50_off_bias_60 OUT: in unit=STREAM_ENG_V2 5 in port=0 out unit=ARITH_ACC_V2 1 out port=0 */
   };
 
 
-  /* epoch=7 */
-  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_7, 4);
+  /* epoch=10 */
+  LL_Switch_Deinit(STREAM_SWITCH_0_deinit_in_10, 4);
 
-  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_7_all_units[] = {
-    { {STRENG, 7} }, /* STREAM_ENG_V2 */
-    { {CONVACC, 0} }, /* CONV_ACC_V2 */
-    { {ARITH, 0} }, /* ARITH_ACC_V2 */
+  static const LL_ATON_DisableUnits_InitTypeDef Disable_epoch_10_all_units[] = {
+    { {STRENG, 5} }, /* STREAM_ENG_V2 */
+    { {CONVACC, 1} }, /* CONV_ACC_V2 */
+    { {ARITH, 1} }, /* ARITH_ACC_V2 */
     { {STRENG, 1} }, /* STREAM_ENG_V2 */
-    { {STRENG, 6} }, /* STREAM_ENG_V2 */
+    { {STRENG, 7} }, /* STREAM_ENG_V2 */
   };
 
 
-  LL_ATON_DisableUnits_Init(Disable_epoch_7_all_units, 5);
+  LL_ATON_DisableUnits_Init(Disable_epoch_10_all_units, 5);
 
 
 }
 
-/* scheduling epoch=8    nodes=1   ------------------------------------------------------------------- */
+/* scheduling epoch=11   nodes=1   ------------------------------------------------------------------- */
 
 /* scheduling DONE                 ------------------------------------------------------------------- */
 
@@ -2906,27 +3415,27 @@ const LL_ATON_RT_EpochBlockItem_t *LL_ATON_EpochBlockItems_network(void) {
     {
       .start_epoch_block = LL_ATON_Start_EpochBlock_1,
       .end_epoch_block = LL_ATON_End_EpochBlock_1,
-      .wait_mask = 0x00000210,
+      .wait_mask = 0x00000040,
       .flags = EpochBlock_Flags_epoch_start | EpochBlock_Flags_epoch_end | EpochBlock_Flags_pure_hw,
       .epoch_num = 1,
 #ifdef LL_ATON_EB_DBG_INFO
       .last_epoch_num = 1,
-      .in_streng_mask = 0x00000185,
-      .out_streng_mask = 0x00000210,
-      .estimated_npu_cycles = 4096,
-      .estimated_tot_cycles = 4096,
+      .in_streng_mask = 0x00000008,
+      .out_streng_mask = 0x00000040,
+      .estimated_npu_cycles = 0,
+      .estimated_tot_cycles = 960,
 #endif // LL_ATON_EB_DBG_INFO
     },
     {
       .start_epoch_block = LL_ATON_Start_EpochBlock_2,
       .end_epoch_block = LL_ATON_End_EpochBlock_2,
-      .wait_mask = 0x00000008,
+      .wait_mask = 0x00000150,
       .flags = EpochBlock_Flags_epoch_start | EpochBlock_Flags_epoch_end | EpochBlock_Flags_pure_hw,
       .epoch_num = 2,
 #ifdef LL_ATON_EB_DBG_INFO
       .last_epoch_num = 2,
-      .in_streng_mask = 0x00000084,
-      .out_streng_mask = 0x00000008,
+      .in_streng_mask = 0x000002ab,
+      .out_streng_mask = 0x00000150,
       .estimated_npu_cycles = 4096,
       .estimated_tot_cycles = 4096,
 #endif // LL_ATON_EB_DBG_INFO
@@ -2934,13 +3443,13 @@ const LL_ATON_RT_EpochBlockItem_t *LL_ATON_EpochBlockItems_network(void) {
     {
       .start_epoch_block = LL_ATON_Start_EpochBlock_3,
       .end_epoch_block = LL_ATON_End_EpochBlock_3,
-      .wait_mask = 0x00000010,
+      .wait_mask = 0x00000100,
       .flags = EpochBlock_Flags_epoch_start | EpochBlock_Flags_epoch_end | EpochBlock_Flags_pure_hw,
       .epoch_num = 3,
 #ifdef LL_ATON_EB_DBG_INFO
       .last_epoch_num = 3,
-      .in_streng_mask = 0x00000221,
-      .out_streng_mask = 0x00000010,
+      .in_streng_mask = 0x00000201,
+      .out_streng_mask = 0x00000100,
       .estimated_npu_cycles = 4096,
       .estimated_tot_cycles = 4096,
 #endif // LL_ATON_EB_DBG_INFO
@@ -2948,57 +3457,85 @@ const LL_ATON_RT_EpochBlockItem_t *LL_ATON_EpochBlockItems_network(void) {
     {
       .start_epoch_block = LL_ATON_Start_EpochBlock_4,
       .end_epoch_block = LL_ATON_End_EpochBlock_4,
-      .wait_mask = 0x00000003,
+      .wait_mask = 0x00000010,
       .flags = EpochBlock_Flags_epoch_start | EpochBlock_Flags_epoch_end | EpochBlock_Flags_pure_hw,
       .epoch_num = 4,
 #ifdef LL_ATON_EB_DBG_INFO
       .last_epoch_num = 4,
-      .in_streng_mask = 0x000000d4,
-      .out_streng_mask = 0x00000003,
-      .estimated_npu_cycles = 7680,
-      .estimated_tot_cycles = 7680,
+      .in_streng_mask = 0x00000288,
+      .out_streng_mask = 0x00000010,
+      .estimated_npu_cycles = 4096,
+      .estimated_tot_cycles = 4096,
 #endif // LL_ATON_EB_DBG_INFO
     },
     {
       .start_epoch_block = LL_ATON_Start_EpochBlock_5,
       .end_epoch_block = LL_ATON_End_EpochBlock_5,
-      .wait_mask = 0x00000021,
+      .wait_mask = 0x00000140,
       .flags = EpochBlock_Flags_epoch_start | EpochBlock_Flags_epoch_end | EpochBlock_Flags_pure_hw,
       .epoch_num = 5,
 #ifdef LL_ATON_EB_DBG_INFO
       .last_epoch_num = 5,
-      .in_streng_mask = 0x00000150,
-      .out_streng_mask = 0x00000021,
-      .estimated_npu_cycles = 9216,
-      .estimated_tot_cycles = 9216,
+      .in_streng_mask = 0x000000b4,
+      .out_streng_mask = 0x00000140,
+      .estimated_npu_cycles = 7680,
+      .estimated_tot_cycles = 7680,
 #endif // LL_ATON_EB_DBG_INFO
     },
     {
       .start_epoch_block = LL_ATON_Start_EpochBlock_6,
       .end_epoch_block = LL_ATON_End_EpochBlock_6,
-      .wait_mask = 0x00000001,
+      .wait_mask = 0x00000088,
       .flags = EpochBlock_Flags_epoch_start | EpochBlock_Flags_epoch_end | EpochBlock_Flags_pure_hw,
       .epoch_num = 6,
 #ifdef LL_ATON_EB_DBG_INFO
       .last_epoch_num = 6,
-      .in_streng_mask = 0x00000084,
-      .out_streng_mask = 0x00000001,
-      .estimated_npu_cycles = 683,
-      .estimated_tot_cycles = 683,
+      .in_streng_mask = 0x00000061,
+      .out_streng_mask = 0x00000088,
+      .estimated_npu_cycles = 9216,
+      .estimated_tot_cycles = 9216,
 #endif // LL_ATON_EB_DBG_INFO
     },
     {
-      .start_epoch_block = LL_ATON_Start_EpochBlock_7,
-      .end_epoch_block = LL_ATON_End_EpochBlock_7,
-      .wait_mask = 0x00000080,
+      .start_epoch_block = LL_ATON_Start_EpochBlock_8,
+      .end_epoch_block = LL_ATON_End_EpochBlock_8,
+      .wait_mask = 0x00000002,
       .flags = EpochBlock_Flags_epoch_start | EpochBlock_Flags_epoch_end | EpochBlock_Flags_pure_hw,
-      .epoch_num = 7,
+      .epoch_num = 8,
 #ifdef LL_ATON_EB_DBG_INFO
-      .last_epoch_num = 7,
-      .in_streng_mask = 0x00000042,
-      .out_streng_mask = 0x00000080,
-      .estimated_npu_cycles = 22,
-      .estimated_tot_cycles = 22,
+      .last_epoch_num = 8,
+      .in_streng_mask = 0x00000020,
+      .out_streng_mask = 0x00000002,
+      .estimated_npu_cycles = 80,
+      .estimated_tot_cycles = 80,
+#endif // LL_ATON_EB_DBG_INFO
+    },
+    {
+      .start_epoch_block = LL_ATON_Start_EpochBlock_9,
+      .end_epoch_block = LL_ATON_End_EpochBlock_9,
+      .wait_mask = 0x00000004,
+      .flags = EpochBlock_Flags_epoch_start | EpochBlock_Flags_epoch_end | EpochBlock_Flags_pure_hw,
+      .epoch_num = 9,
+#ifdef LL_ATON_EB_DBG_INFO
+      .last_epoch_num = 9,
+      .in_streng_mask = 0x00000048,
+      .out_streng_mask = 0x00000004,
+      .estimated_npu_cycles = 854,
+      .estimated_tot_cycles = 854,
+#endif // LL_ATON_EB_DBG_INFO
+    },
+    {
+      .start_epoch_block = LL_ATON_Start_EpochBlock_10,
+      .end_epoch_block = LL_ATON_End_EpochBlock_10,
+      .wait_mask = 0x00000020,
+      .flags = EpochBlock_Flags_epoch_start | EpochBlock_Flags_epoch_end | EpochBlock_Flags_pure_hw,
+      .epoch_num = 10,
+#ifdef LL_ATON_EB_DBG_INFO
+      .last_epoch_num = 10,
+      .in_streng_mask = 0x00000082,
+      .out_streng_mask = 0x00000020,
+      .estimated_npu_cycles = 32,
+      .estimated_tot_cycles = 32,
 #endif // LL_ATON_EB_DBG_INFO
     },
     {
@@ -3012,75 +3549,89 @@ const LL_ATON_RT_EpochBlockItem_t *LL_ATON_EpochBlockItems_network(void) {
 
 const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
 {
-  static const uint32_t buff_info__shape_1_1_1_256[] = { 1, 1, 256, 1 };
-  static const uint32_t buff_info__mem_shape_F_1_1_1_256[] = { 1, 1, 1, 256 };
-  static const float buff_info_Input_4_out_0_quant_scale[] = { 0.0460612960159779 };
-  static const int16_t buff_info_Input_4_out_0_quant_offset[] = { -19 };
+  static const uint32_t buff_info__shape_1_3_1_256[] = { 1, 1, 256, 3 };
+  static const uint32_t buff_info__mem_shape_F_1_3_1_256[] = { 1, 3, 1, 256 };
+  static const float buff_info_Input_7_out_0_quant_scale[] = { 0.0448637865483761 };
+  static const int16_t buff_info_Input_7_out_0_quant_offset[] = { -23 };
+  static const uint32_t buff_info__shape_1_4_1_1[] = { 1, 1, 1, 4 };
+  static const uint32_t buff_info__mem_shape_F_1_4_1_1[] = { 1, 4, 1, 1 };
+  static const float buff_info_Input_0_out_0_quant_scale[] = { 0.0311202835291624 };
+  static const int16_t buff_info_Input_0_out_0_quant_offset[] = { -55 };
 #if LL_ATON_DBG_BUFFER_INFO_EXCLUDED == 0
+  static const uint32_t buff_info__shape_16_4_1_1[] = { 16, 1, 1, 4 };
+  static const uint32_t buff_info__mem_shape_F_16_4_1_1[] = { 16, 4, 1, 1 };
+  static const float buff_info_Conv2D_4_weights_quant_scale[] = { 0.0243687350302935, 0.0123850246891379, 0.0139548163861036, 0.00826068036258221, 0.00793839618563652, 0.00747680617496371, 0.0374872609972954, 0.0197916813194752, 0.00918958801776171, 0.0103630619123578, 0.0111200930550694, 0.00858713034540415, 0.0075843189842999, 0.0183017831295729, 0.00700113689526916, 0.00677186530083418 };
+  static const int16_t buff_info_Conv2D_4_weights_quant_offset[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
   static const uint32_t buff_info__shape_32_16_1_5[] = { 32, 1, 5, 16 };
   static const uint32_t buff_info__mem_shape_M8_32_16_1_5[] = { 32, 2, 1, 5, 8 };
-  static const float buff_info_Conv2D_14_weights_quant_scale[] = { 0.0050131818279624 };
-  static const int16_t buff_info_Conv2D_14_weights_quant_offset[] = { 0 };
+  static const float buff_info_Conv2D_20_weights_quant_scale[] = { 0.00227766088210046, 0.00255556451156735, 0.00310158543288708, 0.0027861325070262, 0.00323995435610414, 0.00618630461394787, 0.00255084550008178, 0.00227422709576786, 0.0042338389903307, 0.00247773504815996, 0.00311039458028972, 0.00148773810360581, 0.00288977497257292, 0.00393929565325379, 0.00163952994626015, 0.00214304868131876, 0.00280733243562281, 0.00201424164697528, 0.00416125869378448, 0.00161404407117516, 0.00172380020376295, 0.00286124157719314, 0.00177562038879842, 0.00325663201510906, 0.00189778569620103, 0.00379579444415867, 0.00342447659932077, 0.00173876492772251, 0.001825533923693, 0.00368057703599334, 0.00265396921895444, 0.00258590118028224 };
+  static const int16_t buff_info_Conv2D_20_weights_quant_offset[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
   static const uint32_t buff_info__shape_48_32_1_5[] = { 48, 1, 5, 32 };
   static const uint32_t buff_info__mem_shape_M8_48_32_1_5[] = { 48, 4, 1, 5, 8 };
-  static const float buff_info_Conv2D_20_weights_quant_scale[] = { 0.00330607034265995 };
-  static const int16_t buff_info_Conv2D_20_weights_quant_offset[] = { 0 };
+  static const float buff_info_Conv2D_29_weights_quant_scale[] = { 0.00216841790825129, 0.00240483554080129, 0.00225934153422713, 0.00202665524557233, 0.00134454388171434, 0.00254512671381235, 0.00280128186568618, 0.00165874627418816, 0.00167645700275898, 0.00176993361674249, 0.00187575875315815, 0.00182448583655059, 0.00199995539151132, 0.00131650106050074, 0.00132794410455972, 0.00128309277351946, 0.00240413867868483, 0.00205182144418359, 0.00156813254579902, 0.00217836536467075, 0.00248736795037985, 0.00142861274071038, 0.00227894703857601, 0.00177953054662794, 0.00159206427633762, 0.0021551491227001, 0.00190644070971757, 0.00230177701450884, 0.00219503720290959, 0.00181646354030818, 0.00163066480308771, 0.00326804188080132, 0.0022372251842171, 0.00247915834188461, 0.00192120694555342, 0.0025374386459589, 0.00208640703931451, 0.00194356043357402, 0.00244125095196068, 0.00277416571043432, 0.00145039381459355, 0.0019155868794769, 0.00172440276946872, 0.0023651011288166, 0.00133958784863353, 0.00181075849104673, 0.00128003233112395, 0.0016955656465143 };
+  static const int16_t buff_info_Conv2D_29_weights_quant_offset[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
   static const uint32_t buff_info__shape_64_48_1_3[] = { 64, 1, 3, 48 };
   static const uint32_t buff_info__mem_shape_M16_64_48_1_3[] = { 64, 3, 1, 3, 16 };
-  static const float buff_info_Conv2D_26_weights_quant_scale[] = { 0.00459533603861928 };
-  static const int16_t buff_info_Conv2D_26_weights_quant_offset[] = { 0 };
-  static const uint32_t buff_info__shape_32_64_1_1[] = { 32, 1, 1, 64 };
-  static const uint32_t buff_info__mem_shape_F_32_64_1_1[] = { 32, 64, 1, 1 };
-  static const float buff_info_Gemm_35_weights_transposed_3_quant_scale[] = { 0.00224382220767438 };
-  static const int16_t buff_info_Gemm_35_weights_transposed_3_quant_offset[] = { 0 };
-  static const uint32_t buff_info__shape_2_32_1_1[] = { 2, 1, 1, 32 };
-  static const uint32_t buff_info__mem_shape_F_2_32_1_1[] = { 2, 32, 1, 1 };
-  static const float buff_info_Gemm_38_weights_transposed_9_quant_scale[] = { 0.00299674435518682 };
-  static const int16_t buff_info_Gemm_38_weights_transposed_9_quant_offset[] = { 0 };
+  static const float buff_info_Conv2D_38_weights_quant_scale[] = { 0.00405791215598583, 0.00529195461422205, 0.00541771529242396, 0.00483301421627402, 0.00413402263075113, 0.00339090381748974, 0.00307715847156942, 0.00393529096618295, 0.00496581336483359, 0.00585592957213521, 0.00482723955065012, 0.00353210745379329, 0.00322313490323722, 0.00344586442224681, 0.00470414524897933, 0.00430434988811612, 0.00282690371386707, 0.00473117874935269, 0.00452494528144598, 0.0044295871630311, 0.00420448696240783, 0.00407413905486465, 0.00406969990581274, 0.00429590884596109, 0.00480616977438331, 0.00384738016873598, 0.00404527597129345, 0.00414171209558845, 0.00331994472071528, 0.00409034499898553, 0.00530168740078807, 0.0039872145280242, 0.00352795864455402, 0.00462651392444968, 0.00321470759809017, 0.00489062489941716, 0.00382054294459522, 0.00350377359427512, 0.00383100169710815, 0.00495508452877402, 0.00506943138316274, 0.004177400842309, 0.00314445560798049, 0.00562007678672671, 0.00497350282967091, 0.00443456741049886, 0.00468078115954995, 0.00385484425351024, 0.00518075423315167, 0.0042170574888587, 0.00464039109647274, 0.00501118833199143, 0.00569575373083353, 0.00487640593200922, 0.00547658791765571, 0.00428809970617294, 0.00442150607705116, 0.00411656266078353, 0.0037551261484623, 0.00495990179479122, 0.00503360899165273, 0.00492441141977906, 0.00521402386948466, 0.00460451887920499 };
+  static const int16_t buff_info_Conv2D_38_weights_quant_offset[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+  static const uint32_t buff_info__shape_32_80_1_1[] = { 32, 1, 1, 80 };
+  static const uint32_t buff_info__mem_shape_F_32_80_1_1[] = { 32, 80, 1, 1 };
+  static const float buff_info_Conv2D_47_weights_quant_scale[] = { 0.00195464910939336, 0.00254000816494226, 0.00403061881661415, 0.00193687237333506, 0.00210975296795368, 0.00214795116335154, 0.00199177372269332, 0.00178309879265726, 0.00180728384293616, 0.00157693598885089, 0.00306021445430815, 0.0017568675102666, 0.00200546276755631, 0.00221863598562777, 0.00204655737616122, 0.00225239712744951, 0.00279378285631537, 0.00225244020111859, 0.00160829070955515, 0.0018011478241533, 0.00263106892816722, 0.00206684926524758, 0.00249581760726869, 0.00232759746722877, 0.00238860817626119, 0.00265029235742986, 0.00235399324446917, 0.00272538024000823, 0.00191029463894665, 0.00183318031486124, 0.0023725563660264, 0.00226122653111815 };
+  static const int16_t buff_info_Conv2D_47_weights_quant_offset[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+  static const uint32_t buff_info__shape_3_32_1_1[] = { 3, 1, 1, 32 };
+  static const uint32_t buff_info__mem_shape_F_3_32_1_1[] = { 3, 32, 1, 1 };
+  static const float buff_info_Conv2D_50_weights_quant_scale[] = { 0.00309174414724112, 0.00338149908930063, 0.00341437617316842 };
+  static const int16_t buff_info_Conv2D_50_weights_quant_offset[] = { 0, 0, 0 };
   static const uint32_t buff_info__shape_16_1_1[] = { 1, 1, 1, 16 };
+  static const uint32_t buff_info__mem_shape_F_16_1_1[] = { 16, 1, 1 };
   static const uint32_t buff_info__mem_shape_M4_16_1_1[] = { 4, 1, 1, 4 };
   static const uint32_t buff_info__shape_1[] = { 1, 1, 1, 1 };
   static const uint32_t buff_info__mem_shape_U_1[] = { 1 };
-  static const float buff_info_Conv2D_14_zero_off_23_quant_scale[] = { 0.0377659574151039 };
-  static const int16_t buff_info_Conv2D_14_zero_off_23_quant_offset[] = { 0 };
+  static const float buff_info_Conv2D_20_zero_off_20_quant_scale[] = { 0.0513104870915413 };
+  static const int16_t buff_info_Conv2D_20_zero_off_20_quant_offset[] = { 0 };
   static const uint32_t buff_info__shape_32_1_1[] = { 1, 1, 1, 32 };
   static const uint32_t buff_info__mem_shape_M4_32_1_1[] = { 8, 1, 1, 4 };
-  static const float buff_info_Conv2D_20_zero_off_32_quant_scale[] = { 0.042497094720602 };
-  static const int16_t buff_info_Conv2D_20_zero_off_32_quant_offset[] = { 0 };
+  static const float buff_info_Conv2D_29_zero_off_29_quant_scale[] = { 0.0453843548893929 };
+  static const int16_t buff_info_Conv2D_29_zero_off_29_quant_offset[] = { 0 };
   static const uint32_t buff_info__shape_48_1_1[] = { 1, 1, 1, 48 };
   static const uint32_t buff_info__mem_shape_M6_48_1_1[] = { 8, 1, 1, 6 };
-  static const float buff_info_Conv2D_26_zero_off_41_quant_scale[] = { 0.0299799628555775 };
-  static const int16_t buff_info_Conv2D_26_zero_off_41_quant_offset[] = { 0 };
+  static const float buff_info_Conv2D_38_zero_off_38_quant_scale[] = { 0.0291509293019772 };
+  static const int16_t buff_info_Conv2D_38_zero_off_38_quant_offset[] = { 0 };
   static const uint32_t buff_info__shape_64_1_1[] = { 1, 1, 1, 64 };
   static const uint32_t buff_info__mem_shape_M8_64_1_1[] = { 8, 1, 1, 8 };
-  static const float buff_info_Gemm_35_conv_4_zero_off_50_quant_scale[] = { 0.0368735902011395 };
-  static const int16_t buff_info_Gemm_35_conv_4_zero_off_50_quant_offset[] = { 0 };
+  static const float buff_info_Conv2D_47_zero_off_47_quant_scale[] = { 0.0435750298202038 };
+  static const int16_t buff_info_Conv2D_47_zero_off_47_quant_offset[] = { 0 };
   static const uint32_t buff_info__mem_shape_M16_32_1_1[] = { 2, 1, 1, 16 };
-  static const float buff_info_Gemm_38_conv_10_zero_off_59_quant_scale[] = { 0.0152503624558449 };
-  static const int16_t buff_info_Gemm_38_conv_10_zero_off_59_quant_offset[] = { 0 };
-  static const uint32_t buff_info__shape_2_1_1[] = { 1, 1, 1, 2 };
-  static const uint32_t buff_info__mem_shape_F_2_1_1[] = { 2, 1, 1 };
-  static const uint32_t buff_info__shape_16_1_1_6[] = { 16, 1, 6, 1 };
-  static const uint32_t buff_info__mem_shape_F_16_1_1_6[] = { 16, 1, 1, 6 };
-  static const float buff_info_Conv2D_8_weights_submask_0_0_0_0_16_1_1_6_67_quant_scale[] = { 0.0357070378959179 };
-  static const int16_t buff_info_Conv2D_8_weights_submask_0_0_0_0_16_1_1_6_67_quant_offset[] = { 0 };
-  static const uint32_t buff_info__shape_16_1_1_1[] = { 16, 1, 1, 1 };
-  static const uint32_t buff_info__mem_shape_F_16_1_1_1[] = { 16, 1, 1, 1 };
-  static const float buff_info_Conv2D_8_weights_submask_0_0_0_6_16_1_1_1_68_quant_scale[] = { 0.0357070378959179 };
-  static const int16_t buff_info_Conv2D_8_weights_submask_0_0_0_6_16_1_1_1_68_quant_offset[] = { 0 };
+  static const float buff_info_Conv2D_50_zero_off_56_quant_scale[] = { 0.0263157617300749 };
+  static const int16_t buff_info_Conv2D_50_zero_off_56_quant_offset[] = { 0 };
+  static const uint32_t buff_info__shape_3_1_1[] = { 1, 1, 1, 3 };
+  static const uint32_t buff_info__mem_shape_F_3_1_1[] = { 3, 1, 1 };
+  static const uint32_t buff_info__shape_16_3_1_6[] = { 16, 1, 6, 3 };
+  static const uint32_t buff_info__mem_shape_L_16_3_1_6[] = { 16, 1, 6, 3 };
+  static const float buff_info_Conv2D_11_weights_submask_0_0_0_0_16_3_1_6_63_quant_scale[] = { 0.00267899734899402, 0.00277713756076992, 0.00831129867583513, 0.00258082337677479, 0.00290586287155747, 0.000945030828006566, 0.00268009188584983, 0.00220197904855013, 0.00474688876420259, 0.00384190864861012, 0.00396117195487022, 0.00316042150370777, 0.00490925600752234, 0.00236467085778713, 0.0036617589648813, 0.00294406525790691 };
+  static const int16_t buff_info_Conv2D_11_weights_submask_0_0_0_0_16_3_1_6_63_quant_offset[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+  static const uint32_t buff_info__shape_16_3_1_1[] = { 16, 1, 1, 3 };
+  static const uint32_t buff_info__mem_shape_F_16_3_1_1[] = { 16, 3, 1, 1 };
+  static const float buff_info_Conv2D_11_weights_submask_0_0_0_6_16_3_1_1_64_quant_scale[] = { 0.00267899734899402, 0.00277713756076992, 0.00831129867583513, 0.00258082337677479, 0.00290586287155747, 0.000945030828006566, 0.00268009188584983, 0.00220197904855013, 0.00474688876420259, 0.00384190864861012, 0.00396117195487022, 0.00316042150370777, 0.00490925600752234, 0.00236467085778713, 0.0036617589648813, 0.00294406525790691 };
+  static const int16_t buff_info_Conv2D_11_weights_submask_0_0_0_6_16_3_1_1_64_quant_offset[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+  static const uint32_t buff_info__shape_1_1_1_1[] = { 1, 1, 1, 1 };
+  static const uint32_t buff_info__mem_shape_F_1_1_1_1[] = { 1, 1, 1, 1 };
+  static const uint32_t buff_info__mem_shape_F_32_1_1[] = { 32, 1, 1 };
+  static const uint32_t buff_info__mem_shape_F_48_1_1[] = { 48, 1, 1 };
+  static const uint32_t buff_info__mem_shape_F_64_1_1[] = { 64, 1, 1 };
 #endif // LL_ATON_DBG_BUFFER_INFO_EXCLUDED == 0
   static const LL_Buffer_InfoTypeDef buff_info[] = {
     {
-      .name = "Input_4_out_0",
+      .name = "Input_7_out_0",
       .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
       .offset_start = 0,
-      .offset_end = 256,
-      .offset_limit = 320,
+      .offset_end = 768,
+      .offset_limit = 832,
       .is_user_allocated = 0,
       .is_param = 0,
       .epoch = 0,
       .batch = 1,
-      .mem_shape = buff_info__mem_shape_F_1_1_1_256,
+      .mem_shape = buff_info__mem_shape_F_1_3_1_256,
       .mem_ndims = 4,
       .chpos = CHPos_First,
       .Qm = 7,
@@ -3089,18 +3640,66 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
       .type = DataType_INT8,
       .nbits = 8,
       .ndims = 4,
-      .shape = buff_info__shape_1_1_1_256,
+      .shape = buff_info__shape_1_3_1_256,
       .per_channel = 0,
-      .scale = buff_info_Input_4_out_0_quant_scale,
-      .offset = buff_info_Input_4_out_0_quant_offset,
+      .scale = buff_info_Input_7_out_0_quant_scale,
+      .offset = buff_info_Input_7_out_0_quant_offset,
+    },
+    {
+      .name = "Input_0_out_0",
+      .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
+      .offset_start = 768,
+      .offset_end = 772,
+      .offset_limit = 840,
+      .is_user_allocated = 0,
+      .is_param = 0,
+      .epoch = 0,
+      .batch = 1,
+      .mem_shape = buff_info__mem_shape_F_1_4_1_1,
+      .mem_ndims = 4,
+      .chpos = CHPos_First,
+      .Qm = 7,
+      .Qn = 0,
+      .Qunsigned = 0,
+      .type = DataType_INT8,
+      .nbits = 8,
+      .ndims = 4,
+      .shape = buff_info__shape_1_4_1_1,
+      .per_channel = 0,
+      .scale = buff_info_Input_0_out_0_quant_scale,
+      .offset = buff_info_Input_0_out_0_quant_offset,
     },
 #if LL_ATON_DBG_BUFFER_INFO_EXCLUDED == 0
     {
-      .name = "Conv2D_14_weights",
+      .name = "Conv2D_4_weights",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 16896,
-      .offset_end = 19456,
-      .offset_limit = 19520,
+      .offset_start = 23600,
+      .offset_end = 23664,
+      .offset_limit = 23728,
+      .is_user_allocated = 0,
+      .is_param = 1,
+      .epoch = 0,
+      .batch = 4,
+      .mem_shape = buff_info__mem_shape_F_16_4_1_1,
+      .mem_ndims = 4,
+      .chpos = CHPos_First,
+      .Qm = 7,
+      .Qn = 0,
+      .Qunsigned = 0,
+      .type = DataType_INT8,
+      .nbits = 8,
+      .ndims = 4,
+      .shape = buff_info__shape_16_4_1_1,
+      .per_channel = 1,
+      .scale = buff_info_Conv2D_4_weights_quant_scale,
+      .offset = buff_info_Conv2D_4_weights_quant_offset,
+    },
+    {
+      .name = "Conv2D_20_weights",
+      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
+      .offset_start = 19472,
+      .offset_end = 22032,
+      .offset_limit = 22096,
       .is_user_allocated = 0,
       .is_param = 1,
       .epoch = 0,
@@ -3115,12 +3714,12 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
       .nbits = 8,
       .ndims = 4,
       .shape = buff_info__shape_32_16_1_5,
-      .per_channel = 0,
-      .scale = buff_info_Conv2D_14_weights_quant_scale,
-      .offset = buff_info_Conv2D_14_weights_quant_offset,
+      .per_channel = 1,
+      .scale = buff_info_Conv2D_20_weights_quant_scale,
+      .offset = buff_info_Conv2D_20_weights_quant_offset,
     },
     {
-      .name = "Conv2D_20_weights",
+      .name = "Conv2D_29_weights",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
       .offset_start = 9216,
       .offset_end = 16896,
@@ -3139,12 +3738,12 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
       .nbits = 8,
       .ndims = 4,
       .shape = buff_info__shape_48_32_1_5,
-      .per_channel = 0,
-      .scale = buff_info_Conv2D_20_weights_quant_scale,
-      .offset = buff_info_Conv2D_20_weights_quant_offset,
+      .per_channel = 1,
+      .scale = buff_info_Conv2D_29_weights_quant_scale,
+      .offset = buff_info_Conv2D_29_weights_quant_offset,
     },
     {
-      .name = "Conv2D_26_weights",
+      .name = "Conv2D_38_weights",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
       .offset_start = 0,
       .offset_end = 9216,
@@ -3163,21 +3762,21 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
       .nbits = 8,
       .ndims = 4,
       .shape = buff_info__shape_64_48_1_3,
-      .per_channel = 0,
-      .scale = buff_info_Conv2D_26_weights_quant_scale,
-      .offset = buff_info_Conv2D_26_weights_quant_offset,
+      .per_channel = 1,
+      .scale = buff_info_Conv2D_38_weights_quant_scale,
+      .offset = buff_info_Conv2D_38_weights_quant_offset,
     },
     {
-      .name = "Gemm_35_weights_transposed_3",
+      .name = "Conv2D_47_weights",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 19456,
-      .offset_end = 21508,
-      .offset_limit = 21576,
+      .offset_start = 16896,
+      .offset_end = 19458,
+      .offset_limit = 19528,
       .is_user_allocated = 0,
       .is_param = 1,
       .epoch = 0,
-      .batch = 64,
-      .mem_shape = buff_info__mem_shape_F_32_64_1_1,
+      .batch = 80,
+      .mem_shape = buff_info__mem_shape_F_32_80_1_1,
       .mem_ndims = 4,
       .chpos = CHPos_First,
       .Qm = 7,
@@ -3186,22 +3785,22 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
       .type = DataType_INT8,
       .nbits = 8,
       .ndims = 4,
-      .shape = buff_info__shape_32_64_1_1,
-      .per_channel = 0,
-      .scale = buff_info_Gemm_35_weights_transposed_3_quant_scale,
-      .offset = buff_info_Gemm_35_weights_transposed_3_quant_offset,
+      .shape = buff_info__shape_32_80_1_1,
+      .per_channel = 1,
+      .scale = buff_info_Conv2D_47_weights_quant_scale,
+      .offset = buff_info_Conv2D_47_weights_quant_offset,
     },
     {
-      .name = "Gemm_38_weights_transposed_9",
+      .name = "Conv2D_50_weights",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 22320,
-      .offset_end = 22386,
-      .offset_limit = 22456,
+      .offset_start = 23248,
+      .offset_end = 23344,
+      .offset_limit = 23408,
       .is_user_allocated = 0,
       .is_param = 1,
       .epoch = 0,
       .batch = 32,
-      .mem_shape = buff_info__mem_shape_F_2_32_1_1,
+      .mem_shape = buff_info__mem_shape_F_3_32_1_1,
       .mem_ndims = 4,
       .chpos = CHPos_First,
       .Qm = 7,
@@ -3210,26 +3809,26 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
       .type = DataType_INT8,
       .nbits = 8,
       .ndims = 4,
-      .shape = buff_info__shape_2_32_1_1,
-      .per_channel = 0,
-      .scale = buff_info_Gemm_38_weights_transposed_9_quant_scale,
-      .offset = buff_info_Gemm_38_weights_transposed_9_quant_offset,
+      .shape = buff_info__shape_3_32_1_1,
+      .per_channel = 1,
+      .scale = buff_info_Conv2D_50_weights_quant_scale,
+      .offset = buff_info_Conv2D_50_weights_quant_offset,
     },
     {
-      .name = "Conv2D_8_off_bias_20",
+      .name = "Conv2D_4_off_bias_8",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 22400,
-      .offset_end = 22464,
-      .offset_limit = 22528,
+      .offset_start = 23344,
+      .offset_end = 23408,
+      .offset_limit = 23472,
       .is_user_allocated = 0,
       .is_param = 1,
       .epoch = 0,
-      .batch = 4,
-      .mem_shape = buff_info__mem_shape_M4_16_1_1,
-      .mem_ndims = 4,
-      .chpos = CHPos_Mixed,
-      .Qm = 12,
-      .Qn = 19,
+      .batch = 16,
+      .mem_shape = buff_info__mem_shape_F_16_1_1,
+      .mem_ndims = 3,
+      .chpos = CHPos_First,
+      .Qm = 13,
+      .Qn = 18,
       .Qunsigned = 0,
       .type = DataType_FXP,
       .nbits = 32,
@@ -3237,85 +3836,16 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
       .shape = buff_info__shape_16_1_1,
     },
     {
-      .name = "Conv2D_14_zero_off_23",
+      .name = "Conv2D_11_off_bias_17",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 22496,
-      .offset_end = 22497,
-      .offset_limit = 22568,
-      .is_user_allocated = 0,
-      .is_param = 1,
-      .epoch = 0,
-      .batch = 1,
-      .mem_shape = buff_info__mem_shape_U_1,
-      .mem_ndims = 1,
-      .chpos = CHPos_UNDEFINED,
-      .Qm = 7,
-      .Qn = 0,
-      .Qunsigned = 0,
-      .type = DataType_INT8,
-      .nbits = 8,
-      .ndims = 4,
-      .shape = buff_info__shape_1,
-      .per_channel = 0,
-      .scale = buff_info_Conv2D_14_zero_off_23_quant_scale,
-      .offset = buff_info_Conv2D_14_zero_off_23_quant_offset,
-    },
-    {
-      .name = "Conv2D_14_off_bias_29",
-      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 21968,
-      .offset_end = 22096,
-      .offset_limit = 22160,
+      .offset_start = 23408,
+      .offset_end = 23472,
+      .offset_limit = 23536,
       .is_user_allocated = 0,
       .is_param = 1,
       .epoch = 0,
       .batch = 4,
-      .mem_shape = buff_info__mem_shape_M4_32_1_1,
-      .mem_ndims = 4,
-      .chpos = CHPos_Mixed,
-      .Qm = 12,
-      .Qn = 19,
-      .Qunsigned = 0,
-      .type = DataType_FXP,
-      .nbits = 32,
-      .ndims = 4,
-      .shape = buff_info__shape_32_1_1,
-    },
-    {
-      .name = "Conv2D_20_zero_off_32",
-      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 22512,
-      .offset_end = 22513,
-      .offset_limit = 22584,
-      .is_user_allocated = 0,
-      .is_param = 1,
-      .epoch = 0,
-      .batch = 1,
-      .mem_shape = buff_info__mem_shape_U_1,
-      .mem_ndims = 1,
-      .chpos = CHPos_UNDEFINED,
-      .Qm = 7,
-      .Qn = 0,
-      .Qunsigned = 0,
-      .type = DataType_INT8,
-      .nbits = 8,
-      .ndims = 4,
-      .shape = buff_info__shape_1,
-      .per_channel = 0,
-      .scale = buff_info_Conv2D_20_zero_off_32_quant_scale,
-      .offset = buff_info_Conv2D_20_zero_off_32_quant_offset,
-    },
-    {
-      .name = "Conv2D_20_off_bias_38",
-      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 21776,
-      .offset_end = 21968,
-      .offset_limit = 22032,
-      .is_user_allocated = 0,
-      .is_param = 1,
-      .epoch = 0,
-      .batch = 6,
-      .mem_shape = buff_info__mem_shape_M6_48_1_1,
+      .mem_shape = buff_info__mem_shape_M4_16_1_1,
       .mem_ndims = 4,
       .chpos = CHPos_Mixed,
       .Qm = 13,
@@ -3324,14 +3854,14 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
       .type = DataType_FXP,
       .nbits = 32,
       .ndims = 4,
-      .shape = buff_info__shape_48_1_1,
+      .shape = buff_info__shape_16_1_1,
     },
     {
-      .name = "Conv2D_26_zero_off_41",
+      .name = "Conv2D_20_zero_off_20",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 22528,
-      .offset_end = 22529,
-      .offset_limit = 22600,
+      .offset_start = 23808,
+      .offset_end = 23809,
+      .offset_limit = 23880,
       .is_user_allocated = 0,
       .is_param = 1,
       .epoch = 0,
@@ -3347,15 +3877,105 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
       .ndims = 4,
       .shape = buff_info__shape_1,
       .per_channel = 0,
-      .scale = buff_info_Conv2D_26_zero_off_41_quant_scale,
-      .offset = buff_info_Conv2D_26_zero_off_41_quant_offset,
+      .scale = buff_info_Conv2D_20_zero_off_20_quant_scale,
+      .offset = buff_info_Conv2D_20_zero_off_20_quant_offset,
     },
     {
-      .name = "Conv2D_26_off_bias_47",
+      .name = "Conv2D_20_off_bias_26",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 21520,
-      .offset_end = 21776,
-      .offset_limit = 21840,
+      .offset_start = 22768,
+      .offset_end = 22896,
+      .offset_limit = 22960,
+      .is_user_allocated = 0,
+      .is_param = 1,
+      .epoch = 0,
+      .batch = 4,
+      .mem_shape = buff_info__mem_shape_M4_32_1_1,
+      .mem_ndims = 4,
+      .chpos = CHPos_Mixed,
+      .Qm = 14,
+      .Qn = 17,
+      .Qunsigned = 0,
+      .type = DataType_FXP,
+      .nbits = 32,
+      .ndims = 4,
+      .shape = buff_info__shape_32_1_1,
+    },
+    {
+      .name = "Conv2D_29_zero_off_29",
+      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
+      .offset_start = 23824,
+      .offset_end = 23825,
+      .offset_limit = 23896,
+      .is_user_allocated = 0,
+      .is_param = 1,
+      .epoch = 0,
+      .batch = 1,
+      .mem_shape = buff_info__mem_shape_U_1,
+      .mem_ndims = 1,
+      .chpos = CHPos_UNDEFINED,
+      .Qm = 7,
+      .Qn = 0,
+      .Qunsigned = 0,
+      .type = DataType_INT8,
+      .nbits = 8,
+      .ndims = 4,
+      .shape = buff_info__shape_1,
+      .per_channel = 0,
+      .scale = buff_info_Conv2D_29_zero_off_29_quant_scale,
+      .offset = buff_info_Conv2D_29_zero_off_29_quant_offset,
+    },
+    {
+      .name = "Conv2D_29_off_bias_35",
+      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
+      .offset_start = 22576,
+      .offset_end = 22768,
+      .offset_limit = 22832,
+      .is_user_allocated = 0,
+      .is_param = 1,
+      .epoch = 0,
+      .batch = 6,
+      .mem_shape = buff_info__mem_shape_M6_48_1_1,
+      .mem_ndims = 4,
+      .chpos = CHPos_Mixed,
+      .Qm = 14,
+      .Qn = 17,
+      .Qunsigned = 0,
+      .type = DataType_FXP,
+      .nbits = 32,
+      .ndims = 4,
+      .shape = buff_info__shape_48_1_1,
+    },
+    {
+      .name = "Conv2D_38_zero_off_38",
+      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
+      .offset_start = 23840,
+      .offset_end = 23841,
+      .offset_limit = 23912,
+      .is_user_allocated = 0,
+      .is_param = 1,
+      .epoch = 0,
+      .batch = 1,
+      .mem_shape = buff_info__mem_shape_U_1,
+      .mem_ndims = 1,
+      .chpos = CHPos_UNDEFINED,
+      .Qm = 7,
+      .Qn = 0,
+      .Qunsigned = 0,
+      .type = DataType_INT8,
+      .nbits = 8,
+      .ndims = 4,
+      .shape = buff_info__shape_1,
+      .per_channel = 0,
+      .scale = buff_info_Conv2D_38_zero_off_38_quant_scale,
+      .offset = buff_info_Conv2D_38_zero_off_38_quant_offset,
+    },
+    {
+      .name = "Conv2D_38_off_bias_44",
+      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
+      .offset_start = 22320,
+      .offset_end = 22576,
+      .offset_limit = 22640,
       .is_user_allocated = 0,
       .is_param = 1,
       .epoch = 0,
@@ -3372,11 +3992,11 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
       .shape = buff_info__shape_64_1_1,
     },
     {
-      .name = "Gemm_35_conv_4_zero_off_50",
+      .name = "Conv2D_47_zero_off_47",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 22544,
-      .offset_end = 22545,
-      .offset_limit = 22616,
+      .offset_start = 23856,
+      .offset_end = 23857,
+      .offset_limit = 23928,
       .is_user_allocated = 0,
       .is_param = 1,
       .epoch = 0,
@@ -3392,15 +4012,15 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
       .ndims = 4,
       .shape = buff_info__shape_1,
       .per_channel = 0,
-      .scale = buff_info_Gemm_35_conv_4_zero_off_50_quant_scale,
-      .offset = buff_info_Gemm_35_conv_4_zero_off_50_quant_offset,
+      .scale = buff_info_Conv2D_47_zero_off_47_quant_scale,
+      .offset = buff_info_Conv2D_47_zero_off_47_quant_offset,
     },
     {
-      .name = "Gemm_35_conv_4_off_bias_56",
+      .name = "Conv2D_47_off_bias_53",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 22096,
-      .offset_end = 22224,
-      .offset_limit = 22288,
+      .offset_start = 22896,
+      .offset_end = 23024,
+      .offset_limit = 23088,
       .is_user_allocated = 0,
       .is_param = 1,
       .epoch = 0,
@@ -3417,11 +4037,11 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
       .shape = buff_info__shape_32_1_1,
     },
     {
-      .name = "Gemm_38_conv_10_zero_off_59",
+      .name = "Conv2D_50_zero_off_56",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 22560,
-      .offset_end = 22561,
-      .offset_limit = 22632,
+      .offset_start = 23872,
+      .offset_end = 23873,
+      .offset_limit = 23944,
       .is_user_allocated = 0,
       .is_param = 1,
       .epoch = 0,
@@ -3437,41 +4057,65 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
       .ndims = 4,
       .shape = buff_info__shape_1,
       .per_channel = 0,
-      .scale = buff_info_Gemm_38_conv_10_zero_off_59_quant_scale,
-      .offset = buff_info_Gemm_38_conv_10_zero_off_59_quant_offset,
+      .scale = buff_info_Conv2D_50_zero_off_56_quant_scale,
+      .offset = buff_info_Conv2D_50_zero_off_56_quant_offset,
     },
     {
-      .name = "Gemm_38_conv_10_off_bias_65",
+      .name = "Conv2D_50_off_bias_62",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 22480,
-      .offset_end = 22488,
-      .offset_limit = 22552,
+      .offset_start = 23776,
+      .offset_end = 23788,
+      .offset_limit = 23856,
       .is_user_allocated = 0,
       .is_param = 1,
       .epoch = 0,
-      .batch = 2,
-      .mem_shape = buff_info__mem_shape_F_2_1_1,
+      .batch = 3,
+      .mem_shape = buff_info__mem_shape_F_3_1_1,
       .mem_ndims = 3,
       .chpos = CHPos_First,
-      .Qm = 10,
-      .Qn = 21,
+      .Qm = 9,
+      .Qn = 22,
       .Qunsigned = 0,
       .type = DataType_FXP,
       .nbits = 32,
       .ndims = 4,
-      .shape = buff_info__shape_2_1_1,
+      .shape = buff_info__shape_3_1_1,
     },
     {
-      .name = "Conv2D_8_weights_submask_0_0_0_0_16_1_1_6_67",
+      .name = "Conv2D_11_weights_submask_0_0_0_0_16_3_1_6_63",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 22224,
+      .offset_start = 22032,
       .offset_end = 22320,
       .offset_limit = 22384,
       .is_user_allocated = 0,
       .is_param = 1,
       .epoch = 0,
-      .batch = 1,
-      .mem_shape = buff_info__mem_shape_F_16_1_1_6,
+      .batch = 3,
+      .mem_shape = buff_info__mem_shape_L_16_3_1_6,
+      .mem_ndims = 4,
+      .chpos = CHPos_Last,
+      .Qm = 7,
+      .Qn = 0,
+      .Qunsigned = 0,
+      .type = DataType_INT8,
+      .nbits = 8,
+      .ndims = 4,
+      .shape = buff_info__shape_16_3_1_6,
+      .per_channel = 1,
+      .scale = buff_info_Conv2D_11_weights_submask_0_0_0_0_16_3_1_6_63_quant_scale,
+      .offset = buff_info_Conv2D_11_weights_submask_0_0_0_0_16_3_1_6_63_quant_offset,
+    },
+    {
+      .name = "Conv2D_11_weights_submask_0_0_0_6_16_3_1_1_64",
+      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
+      .offset_start = 23664,
+      .offset_end = 23712,
+      .offset_limit = 23776,
+      .is_user_allocated = 0,
+      .is_param = 1,
+      .epoch = 0,
+      .batch = 3,
+      .mem_shape = buff_info__mem_shape_F_16_3_1_1,
       .mem_ndims = 4,
       .chpos = CHPos_First,
       .Qm = 7,
@@ -3480,34 +4124,178 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
       .type = DataType_INT8,
       .nbits = 8,
       .ndims = 4,
-      .shape = buff_info__shape_16_1_1_6,
-      .per_channel = 0,
-      .scale = buff_info_Conv2D_8_weights_submask_0_0_0_0_16_1_1_6_67_quant_scale,
-      .offset = buff_info_Conv2D_8_weights_submask_0_0_0_0_16_1_1_6_67_quant_offset,
+      .shape = buff_info__shape_16_3_1_1,
+      .per_channel = 1,
+      .scale = buff_info_Conv2D_11_weights_submask_0_0_0_6_16_3_1_1_64_quant_scale,
+      .offset = buff_info_Conv2D_11_weights_submask_0_0_0_6_16_3_1_1_64_quant_offset,
     },
     {
-      .name = "Conv2D_8_weights_submask_0_0_0_6_16_1_1_1_68",
+      .name = "RequantizeLinear_inserted_id170_172_requantize_zero",
       .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
-      .offset_start = 22464,
-      .offset_end = 22480,
-      .offset_limit = 22544,
+      .offset_start = 23888,
+      .offset_end = 23889,
+      .offset_limit = 23960,
       .is_user_allocated = 0,
       .is_param = 1,
       .epoch = 0,
       .batch = 1,
-      .mem_shape = buff_info__mem_shape_F_16_1_1_1,
+      .mem_shape = buff_info__mem_shape_F_1_1_1_1,
       .mem_ndims = 4,
       .chpos = CHPos_First,
       .Qm = 7,
       .Qn = 0,
       .Qunsigned = 0,
-      .type = DataType_INT8,
+      .type = DataType_FXP,
       .nbits = 8,
       .ndims = 4,
-      .shape = buff_info__shape_16_1_1_1,
-      .per_channel = 0,
-      .scale = buff_info_Conv2D_8_weights_submask_0_0_0_6_16_1_1_1_68_quant_scale,
-      .offset = buff_info_Conv2D_8_weights_submask_0_0_0_6_16_1_1_1_68_quant_offset,
+      .shape = buff_info__shape_1_1_1_1,
+    },
+    {
+      .name = "Conv2D_4_off_bias_6_A_16_174",
+      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
+      .offset_start = 23712,
+      .offset_end = 23744,
+      .offset_limit = 23808,
+      .is_user_allocated = 0,
+      .is_param = 1,
+      .epoch = 0,
+      .batch = 16,
+      .mem_shape = buff_info__mem_shape_F_16_1_1,
+      .mem_ndims = 3,
+      .chpos = CHPos_First,
+      .Qm = -3,
+      .Qn = 18,
+      .Qunsigned = 0,
+      .type = DataType_FXP,
+      .nbits = 16,
+      .ndims = 4,
+      .shape = buff_info__shape_16_1_1,
+    },
+    {
+      .name = "Conv2D_11_off_bias_15_A_16_176",
+      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
+      .offset_start = 23744,
+      .offset_end = 23776,
+      .offset_limit = 23840,
+      .is_user_allocated = 0,
+      .is_param = 1,
+      .epoch = 0,
+      .batch = 16,
+      .mem_shape = buff_info__mem_shape_F_16_1_1,
+      .mem_ndims = 3,
+      .chpos = CHPos_First,
+      .Qm = -3,
+      .Qn = 18,
+      .Qunsigned = 0,
+      .type = DataType_FXP,
+      .nbits = 16,
+      .ndims = 4,
+      .shape = buff_info__shape_16_1_1,
+    },
+    {
+      .name = "Conv2D_20_off_bias_24_A_16_178",
+      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
+      .offset_start = 23472,
+      .offset_end = 23536,
+      .offset_limit = 23600,
+      .is_user_allocated = 0,
+      .is_param = 1,
+      .epoch = 0,
+      .batch = 32,
+      .mem_shape = buff_info__mem_shape_F_32_1_1,
+      .mem_ndims = 3,
+      .chpos = CHPos_First,
+      .Qm = -2,
+      .Qn = 17,
+      .Qunsigned = 0,
+      .type = DataType_FXP,
+      .nbits = 16,
+      .ndims = 4,
+      .shape = buff_info__shape_32_1_1,
+    },
+    {
+      .name = "Conv2D_29_off_bias_33_A_16_180",
+      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
+      .offset_start = 23152,
+      .offset_end = 23248,
+      .offset_limit = 23312,
+      .is_user_allocated = 0,
+      .is_param = 1,
+      .epoch = 0,
+      .batch = 48,
+      .mem_shape = buff_info__mem_shape_F_48_1_1,
+      .mem_ndims = 3,
+      .chpos = CHPos_First,
+      .Qm = -2,
+      .Qn = 17,
+      .Qunsigned = 0,
+      .type = DataType_FXP,
+      .nbits = 16,
+      .ndims = 4,
+      .shape = buff_info__shape_48_1_1,
+    },
+    {
+      .name = "Conv2D_38_off_bias_42_A_16_182",
+      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
+      .offset_start = 23024,
+      .offset_end = 23152,
+      .offset_limit = 23216,
+      .is_user_allocated = 0,
+      .is_param = 1,
+      .epoch = 0,
+      .batch = 64,
+      .mem_shape = buff_info__mem_shape_F_64_1_1,
+      .mem_ndims = 3,
+      .chpos = CHPos_First,
+      .Qm = -4,
+      .Qn = 19,
+      .Qunsigned = 0,
+      .type = DataType_FXP,
+      .nbits = 16,
+      .ndims = 4,
+      .shape = buff_info__shape_64_1_1,
+    },
+    {
+      .name = "Conv2D_47_off_bias_51_A_16_184",
+      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
+      .offset_start = 23536,
+      .offset_end = 23600,
+      .offset_limit = 23664,
+      .is_user_allocated = 0,
+      .is_param = 1,
+      .epoch = 0,
+      .batch = 32,
+      .mem_shape = buff_info__mem_shape_F_32_1_1,
+      .mem_ndims = 3,
+      .chpos = CHPos_First,
+      .Qm = -2,
+      .Qn = 17,
+      .Qunsigned = 0,
+      .type = DataType_FXP,
+      .nbits = 16,
+      .ndims = 4,
+      .shape = buff_info__shape_32_1_1,
+    },
+    {
+      .name = "Conv2D_50_off_bias_60_A_16_186",
+      .addr_base = {(unsigned char *)(0x342e0000UL) /* Equivalent hex address = 0x342e0000UL */},
+      .offset_start = 23792,
+      .offset_end = 23798,
+      .offset_limit = 23864,
+      .is_user_allocated = 0,
+      .is_param = 1,
+      .epoch = 0,
+      .batch = 3,
+      .mem_shape = buff_info__mem_shape_F_3_1_1,
+      .mem_ndims = 3,
+      .chpos = CHPos_First,
+      .Qm = -7,
+      .Qn = 22,
+      .Qunsigned = 0,
+      .type = DataType_FXP,
+      .nbits = 16,
+      .ndims = 4,
+      .shape = buff_info__shape_3_1_1,
     },
 #endif // LL_ATON_DBG_BUFFER_INFO_EXCLUDED == 0
     {
@@ -3520,22 +4308,22 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Input_Buffers_Info_network(void)
 
 const LL_Buffer_InfoTypeDef *LL_ATON_Output_Buffers_Info_network(void)
 {
-  static const uint32_t buff_info__shape_1_2[] = { 1, 1, 2, 1 };
-  static const uint32_t buff_info__mem_shape_U_1_2[] = { 1, 2 };
-  static const float buff_info_Quantize_39_out_0_quant_scale[] = { 0.0395691394805908 };
-  static const int16_t buff_info_Quantize_39_out_0_quant_offset[] = { -13 };
+  static const uint32_t buff_info__shape_1_3[] = { 1, 1, 3, 1 };
+  static const uint32_t buff_info__mem_shape_U_1_3[] = { 1, 3 };
+  static const float buff_info_Quantize_54_out_0_quant_scale[] = { 0.0767729580402374 };
+  static const int16_t buff_info_Quantize_54_out_0_quant_offset[] = { -20 };
   static const LL_Buffer_InfoTypeDef buff_info[] = {
     {
-      .name = "Quantize_39_out_0",
+      .name = "Quantize_54_out_0",
       .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
       .offset_start = 0,
-      .offset_end = 2,
+      .offset_end = 3,
       .offset_limit = 72,
       .is_user_allocated = 0,
       .is_param = 0,
-      .epoch = 7,
+      .epoch = 10,
       .batch = 1,
-      .mem_shape = buff_info__mem_shape_U_1_2,
+      .mem_shape = buff_info__mem_shape_U_1_3,
       .mem_ndims = 2,
       .chpos = CHPos_UNDEFINED,
       .Qm = 7,
@@ -3544,10 +4332,10 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Output_Buffers_Info_network(void)
       .type = DataType_INT8,
       .nbits = 8,
       .ndims = 4,
-      .shape = buff_info__shape_1_2,
+      .shape = buff_info__shape_1_3,
       .per_channel = 0,
-      .scale = buff_info_Quantize_39_out_0_quant_scale,
-      .offset = buff_info_Quantize_39_out_0_quant_offset,
+      .scale = buff_info_Quantize_54_out_0_quant_scale,
+      .offset = buff_info_Quantize_54_out_0_quant_offset,
     },
     {
       .name = NULL,
@@ -3559,74 +4347,119 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Output_Buffers_Info_network(void)
 
 const LL_Buffer_InfoTypeDef *LL_ATON_Internal_Buffers_Info_network(void)
 {
+  static const uint32_t buff_info__shape_1_3_1_256[] = { 1, 1, 256, 3 };
+  static const uint32_t buff_info__mem_shape_L_1_3_1_256[] = { 1, 1, 256, 3 };
+  static const float buff_info_Input_7_out_0_inserted_out164_quant_scale[] = { 0.0448637865483761 };
+  static const int16_t buff_info_Input_7_out_0_inserted_out164_quant_offset[] = { -23 };
+  static const uint32_t buff_info__shape_1_4_1_1[] = { 1, 1, 1, 4 };
+  static const uint32_t buff_info__mem_shape_F_1_4_1_1[] = { 1, 4, 1, 1 };
+  static const float buff_info_Input_0_out_0_inserted_out160_quant_scale[] = { 0.0311202835291624 };
+  static const int16_t buff_info_Input_0_out_0_inserted_out160_quant_offset[] = { -55 };
   static const uint32_t buff_info__shape_1_16_1_256[] = { 1, 1, 256, 16 };
-  static const uint32_t buff_info__mem_shape_M4_1_16_1_256[] = { 1, 4, 1, 256, 4 };
   static const uint32_t buff_info__mem_shape_L_1_16_1_256[] = { 1, 1, 256, 16 };
+  static const uint32_t buff_info__mem_shape_M4_1_16_1_256[] = { 1, 4, 1, 256, 4 };
+  static const uint32_t buff_info__shape_1_16_1_1[] = { 1, 1, 1, 16 };
+  static const uint32_t buff_info__mem_shape_S_1_16_1_1[] = { 1, 16, 1, 1 };
+  static const float buff_info_Conv2D_4_off_bias_out_7_quant_scale[] = { 0.0435750298202038 };
+  static const int16_t buff_info_Conv2D_4_off_bias_out_7_quant_offset[] = { -128 };
   static const uint32_t buff_info__shape_1_16_1_128[] = { 1, 1, 128, 16 };
   static const uint32_t buff_info__mem_shape_L_1_16_1_128[] = { 1, 1, 128, 16 };
-  static const float buff_info_Conv2D_14_zero_off_out_22_quant_scale[] = { 0.0377659574151039 };
-  static const int16_t buff_info_Conv2D_14_zero_off_out_22_quant_offset[] = { 0 };
+  static const float buff_info_Conv2D_20_zero_off_out_19_quant_scale[] = { 0.0513104870915413 };
+  static const int16_t buff_info_Conv2D_20_zero_off_out_19_quant_offset[] = { 0 };
   static const uint32_t buff_info__shape_1_32_1_64[] = { 1, 1, 64, 32 };
   static const uint32_t buff_info__mem_shape_L_1_32_1_64[] = { 1, 1, 64, 32 };
-  static const float buff_info_Conv2D_20_zero_off_out_31_quant_scale[] = { 0.042497094720602 };
-  static const int16_t buff_info_Conv2D_20_zero_off_out_31_quant_offset[] = { 0 };
+  static const float buff_info_Conv2D_29_zero_off_out_28_quant_scale[] = { 0.0453843548893929 };
+  static const int16_t buff_info_Conv2D_29_zero_off_out_28_quant_offset[] = { 0 };
   static const uint32_t buff_info__shape_1_48_1_64[] = { 1, 1, 64, 48 };
   static const uint32_t buff_info__mem_shape_M6_1_48_1_64[] = { 1, 8, 1, 64, 6 };
   static const uint32_t buff_info__shape_1_48_1_32[] = { 1, 1, 32, 48 };
   static const uint32_t buff_info__mem_shape_L_1_48_1_32[] = { 1, 1, 32, 48 };
-  static const float buff_info_Conv2D_26_zero_off_out_40_quant_scale[] = { 0.0299799628555775 };
-  static const int16_t buff_info_Conv2D_26_zero_off_out_40_quant_offset[] = { 0 };
+  static const float buff_info_Conv2D_38_zero_off_out_37_quant_scale[] = { 0.0291509293019772 };
+  static const int16_t buff_info_Conv2D_38_zero_off_out_37_quant_offset[] = { 0 };
   static const uint32_t buff_info__shape_1_64_1_32[] = { 1, 1, 32, 64 };
   static const uint32_t buff_info__mem_shape_M8_1_64_1_32[] = { 1, 8, 1, 32, 8 };
   static const uint32_t buff_info__shape_1_64_1_1[] = { 1, 1, 1, 64 };
-  static const uint32_t buff_info__mem_shape_F_1_64_1_1[] = { 1, 64, 1, 1 };
-  static const float buff_info_Gemm_35_conv_4_zero_off_out_49_quant_scale[] = { 0.0368735902011395 };
-  static const int16_t buff_info_Gemm_35_conv_4_zero_off_out_49_quant_offset[] = { 0 };
+  static const uint32_t buff_info__mem_shape_M80_1_64_1_1[] = { 1, 0, 1, 1, 80 };
+  static const float buff_info_AveragePool_41_out_0_inserted_out170_quant_scale[] = { 0.0435750298202038 };
+  static const int16_t buff_info_AveragePool_41_out_0_inserted_out170_quant_offset[] = { -128 };
+  static const uint32_t buff_info__shape_1_80_1_1[] = { 1, 1, 1, 80 };
+  static const uint32_t buff_info__mem_shape_F_1_80_1_1[] = { 1, 80, 1, 1 };
+  static const float buff_info_Concat_44_out_0_quant_scale[] = { 0.0435750298202038 };
+  static const int16_t buff_info_Concat_44_out_0_quant_offset[] = { -128 };
+  static const float buff_info_Conv2D_47_zero_off_out_46_quant_scale[] = { 0.0435750298202038 };
+  static const int16_t buff_info_Conv2D_47_zero_off_out_46_quant_offset[] = { 0 };
   static const uint32_t buff_info__shape_1_32_1_1[] = { 1, 1, 1, 32 };
   static const uint32_t buff_info__mem_shape_F_1_32_1_1[] = { 1, 32, 1, 1 };
-  static const float buff_info_Gemm_38_conv_10_zero_off_out_58_quant_scale[] = { 0.0152503624558449 };
-  static const int16_t buff_info_Gemm_38_conv_10_zero_off_out_58_quant_offset[] = { 0 };
-  static const uint32_t buff_info__shape_1_2_1_1[] = { 1, 1, 1, 2 };
-  static const uint32_t buff_info__mem_shape_F_1_2_1_1[] = { 1, 2, 1, 1 };
-  static const float buff_info_Gemm_38_conv_10_off_bias_out_64_quant_scale[] = { 0.0395691394805908 };
-  static const int16_t buff_info_Gemm_38_conv_10_off_bias_out_64_quant_offset[] = { -13 };
+  static const float buff_info_Conv2D_50_zero_off_out_55_quant_scale[] = { 0.0263157617300749 };
+  static const int16_t buff_info_Conv2D_50_zero_off_out_55_quant_offset[] = { 0 };
+  static const uint32_t buff_info__shape_1_3_1_1[] = { 1, 1, 1, 3 };
+  static const uint32_t buff_info__mem_shape_F_1_3_1_1[] = { 1, 3, 1, 1 };
+  static const float buff_info_Conv2D_50_off_bias_out_61_quant_scale[] = { 0.0767729580402374 };
+  static const int16_t buff_info_Conv2D_50_off_bias_out_61_quant_offset[] = { -20 };
   static const LL_Buffer_InfoTypeDef buff_info[] = {
     {
-      .name = "____151",
+      .name = "Input_7_out_0_inserted_out164",
       .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
-      .offset_start = 256,
-      .offset_end = 8448,
-      .offset_limit = 8512,
+      .offset_start = 17168,
+      .offset_end = 17936,
+      .offset_limit = 18000,
+      .is_user_allocated = 0,
+      .is_param = 0,
+      .epoch = 1,
+      .batch = 3,
+      .mem_shape = buff_info__mem_shape_L_1_3_1_256,
+      .mem_ndims = 4,
+      .chpos = CHPos_Last,
+      .Qm = 7,
+      .Qn = 0,
+      .Qunsigned = 0,
+      .type = DataType_INT8,
+      .nbits = 8,
+      .ndims = 4,
+      .shape = buff_info__shape_1_3_1_256,
+      .per_channel = 0,
+      .scale = buff_info_Input_7_out_0_inserted_out164_quant_scale,
+      .offset = buff_info_Input_7_out_0_inserted_out164_quant_offset,
+    },
+    {
+      .name = "Input_0_out_0_inserted_out160",
+      .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
+      .offset_start = 768,
+      .offset_end = 772,
+      .offset_limit = 840,
       .is_user_allocated = 0,
       .is_param = 0,
       .epoch = 1,
       .batch = 4,
-      .mem_shape = buff_info__mem_shape_M4_1_16_1_256,
-      .mem_ndims = 5,
-      .chpos = CHPos_Mixed,
-      .Qm = 15,
+      .mem_shape = buff_info__mem_shape_F_1_4_1_1,
+      .mem_ndims = 4,
+      .chpos = CHPos_First,
+      .Qm = 7,
       .Qn = 0,
       .Qunsigned = 0,
-      .type = DataType_FXP,
-      .nbits = 16,
+      .type = DataType_INT8,
+      .nbits = 8,
       .ndims = 4,
-      .shape = buff_info__shape_1_16_1_256,
+      .shape = buff_info__shape_1_4_1_1,
+      .per_channel = 0,
+      .scale = buff_info_Input_0_out_0_inserted_out160_quant_scale,
+      .offset = buff_info_Input_0_out_0_inserted_out160_quant_offset,
     },
     {
-      .name = "____152",
+      .name = "____197",
       .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
-      .offset_start = 8448,
-      .offset_end = 16640,
-      .offset_limit = 16704,
+      .offset_start = 8976,
+      .offset_end = 17168,
+      .offset_limit = 17232,
       .is_user_allocated = 0,
       .is_param = 0,
-      .epoch = 1,
+      .epoch = 2,
       .batch = 16,
       .mem_shape = buff_info__mem_shape_L_1_16_1_256,
       .mem_ndims = 4,
       .chpos = CHPos_Last,
-      .Qm = 15,
-      .Qn = 0,
+      .Qm = 19,
+      .Qn = -4,
       .Qunsigned = 0,
       .type = DataType_FXP,
       .nbits = 16,
@@ -3634,14 +4467,59 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Internal_Buffers_Info_network(void)
       .shape = buff_info__shape_1_16_1_256,
     },
     {
-      .name = "Conv2D_14_zero_off_out_22",
+      .name = "____196",
       .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
-      .offset_start = 16640,
-      .offset_end = 18688,
-      .offset_limit = 18752,
+      .offset_start = 784,
+      .offset_end = 8976,
+      .offset_limit = 9040,
       .is_user_allocated = 0,
       .is_param = 0,
       .epoch = 2,
+      .batch = 4,
+      .mem_shape = buff_info__mem_shape_M4_1_16_1_256,
+      .mem_ndims = 5,
+      .chpos = CHPos_Mixed,
+      .Qm = 19,
+      .Qn = -4,
+      .Qunsigned = 0,
+      .type = DataType_FXP,
+      .nbits = 16,
+      .ndims = 4,
+      .shape = buff_info__shape_1_16_1_256,
+    },
+    {
+      .name = "Conv2D_4_off_bias_out_7",
+      .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
+      .offset_start = 19280,
+      .offset_end = 19296,
+      .offset_limit = 19360,
+      .is_user_allocated = 0,
+      .is_param = 0,
+      .epoch = 2,
+      .batch = 80,
+      .mem_shape = buff_info__mem_shape_S_1_16_1_1,
+      .mem_ndims = 4,
+      .chpos = CHPos_Mixed,
+      .Qm = 7,
+      .Qn = 0,
+      .Qunsigned = 0,
+      .type = DataType_INT8,
+      .nbits = 8,
+      .ndims = 4,
+      .shape = buff_info__shape_1_16_1_1,
+      .per_channel = 0,
+      .scale = buff_info_Conv2D_4_off_bias_out_7_quant_scale,
+      .offset = buff_info_Conv2D_4_off_bias_out_7_quant_offset,
+    },
+    {
+      .name = "Conv2D_20_zero_off_out_19",
+      .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
+      .offset_start = 17168,
+      .offset_end = 19216,
+      .offset_limit = 19280,
+      .is_user_allocated = 0,
+      .is_param = 0,
+      .epoch = 3,
       .batch = 16,
       .mem_shape = buff_info__mem_shape_L_1_16_1_128,
       .mem_ndims = 4,
@@ -3654,18 +4532,18 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Internal_Buffers_Info_network(void)
       .ndims = 4,
       .shape = buff_info__shape_1_16_1_128,
       .per_channel = 0,
-      .scale = buff_info_Conv2D_14_zero_off_out_22_quant_scale,
-      .offset = buff_info_Conv2D_14_zero_off_out_22_quant_offset,
+      .scale = buff_info_Conv2D_20_zero_off_out_19_quant_scale,
+      .offset = buff_info_Conv2D_20_zero_off_out_19_quant_offset,
     },
     {
-      .name = "Conv2D_20_zero_off_out_31",
+      .name = "Conv2D_29_zero_off_out_28",
       .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
       .offset_start = 0,
       .offset_end = 2048,
       .offset_limit = 2112,
       .is_user_allocated = 0,
       .is_param = 0,
-      .epoch = 3,
+      .epoch = 4,
       .batch = 32,
       .mem_shape = buff_info__mem_shape_L_1_32_1_64,
       .mem_ndims = 4,
@@ -3678,24 +4556,24 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Internal_Buffers_Info_network(void)
       .ndims = 4,
       .shape = buff_info__shape_1_32_1_64,
       .per_channel = 0,
-      .scale = buff_info_Conv2D_20_zero_off_out_31_quant_scale,
-      .offset = buff_info_Conv2D_20_zero_off_out_31_quant_offset,
+      .scale = buff_info_Conv2D_29_zero_off_out_28_quant_scale,
+      .offset = buff_info_Conv2D_29_zero_off_out_28_quant_offset,
     },
     {
-      .name = "Conv2D_20_out_0_cp_in_6",
+      .name = "Conv2D_29_out_0_cp_in_6",
       .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
       .offset_start = 3584,
       .offset_end = 4352,
       .offset_limit = 4416,
       .is_user_allocated = 0,
       .is_param = 0,
-      .epoch = 4,
+      .epoch = 5,
       .batch = 6,
       .mem_shape = buff_info__mem_shape_M6_1_48_1_64,
       .mem_ndims = 5,
       .chpos = CHPos_Mixed,
-      .Qm = 19,
-      .Qn = -4,
+      .Qm = 20,
+      .Qn = -5,
       .Qunsigned = 0,
       .type = DataType_FXP,
       .nbits = 16,
@@ -3703,14 +4581,14 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Internal_Buffers_Info_network(void)
       .shape = buff_info__shape_1_48_1_64,
     },
     {
-      .name = "Conv2D_26_zero_off_out_40",
+      .name = "Conv2D_38_zero_off_out_37",
       .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
       .offset_start = 2048,
       .offset_end = 3584,
       .offset_limit = 3648,
       .is_user_allocated = 0,
       .is_param = 0,
-      .epoch = 4,
+      .epoch = 5,
       .batch = 48,
       .mem_shape = buff_info__mem_shape_L_1_48_1_32,
       .mem_ndims = 4,
@@ -3723,18 +4601,18 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Internal_Buffers_Info_network(void)
       .ndims = 4,
       .shape = buff_info__shape_1_48_1_32,
       .per_channel = 0,
-      .scale = buff_info_Conv2D_26_zero_off_out_40_quant_scale,
-      .offset = buff_info_Conv2D_26_zero_off_out_40_quant_offset,
+      .scale = buff_info_Conv2D_38_zero_off_out_37_quant_scale,
+      .offset = buff_info_Conv2D_38_zero_off_out_37_quant_offset,
     },
     {
-      .name = "Conv2D_26_out_0",
+      .name = "Conv2D_38_out_0",
       .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
       .offset_start = 0,
       .offset_end = 512,
       .offset_limit = 576,
       .is_user_allocated = 0,
       .is_param = 0,
-      .epoch = 5,
+      .epoch = 6,
       .batch = 8,
       .mem_shape = buff_info__mem_shape_M8_1_64_1_32,
       .mem_ndims = 5,
@@ -3748,16 +4626,64 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Internal_Buffers_Info_network(void)
       .shape = buff_info__shape_1_64_1_32,
     },
     {
-      .name = "Gemm_35_conv_4_zero_off_out_49",
+      .name = "AveragePool_41_out_0_inserted_out170",
       .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
-      .offset_start = 512,
-      .offset_end = 576,
-      .offset_limit = 640,
+      .offset_start = 19216,
+      .offset_end = 19280,
+      .offset_limit = 19344,
       .is_user_allocated = 0,
       .is_param = 0,
-      .epoch = 5,
-      .batch = 64,
-      .mem_shape = buff_info__mem_shape_F_1_64_1_1,
+      .epoch = 6,
+      .batch = 80,
+      .mem_shape = buff_info__mem_shape_M80_1_64_1_1,
+      .mem_ndims = 5,
+      .chpos = CHPos_Mixed,
+      .Qm = 7,
+      .Qn = 0,
+      .Qunsigned = 0,
+      .type = DataType_INT8,
+      .nbits = 8,
+      .ndims = 4,
+      .shape = buff_info__shape_1_64_1_1,
+      .per_channel = 0,
+      .scale = buff_info_AveragePool_41_out_0_inserted_out170_quant_scale,
+      .offset = buff_info_AveragePool_41_out_0_inserted_out170_quant_offset,
+    },
+    {
+      .name = "Concat_44_out_0",
+      .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
+      .offset_start = 19216,
+      .offset_end = 19296,
+      .offset_limit = 19360,
+      .is_user_allocated = 0,
+      .is_param = 0,
+      .epoch = 7,
+      .batch = 80,
+      .mem_shape = buff_info__mem_shape_F_1_80_1_1,
+      .mem_ndims = 4,
+      .chpos = CHPos_First,
+      .Qm = 7,
+      .Qn = 0,
+      .Qunsigned = 0,
+      .type = DataType_INT8,
+      .nbits = 8,
+      .ndims = 4,
+      .shape = buff_info__shape_1_80_1_1,
+      .per_channel = 0,
+      .scale = buff_info_Concat_44_out_0_quant_scale,
+      .offset = buff_info_Concat_44_out_0_quant_offset,
+    },
+    {
+      .name = "Conv2D_47_zero_off_out_46",
+      .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
+      .offset_start = 0,
+      .offset_end = 80,
+      .offset_limit = 144,
+      .is_user_allocated = 0,
+      .is_param = 0,
+      .epoch = 8,
+      .batch = 80,
+      .mem_shape = buff_info__mem_shape_F_1_80_1_1,
       .mem_ndims = 4,
       .chpos = CHPos_First,
       .Qm = 8,
@@ -3766,20 +4692,20 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Internal_Buffers_Info_network(void)
       .type = DataType_UINT8,
       .nbits = 8,
       .ndims = 4,
-      .shape = buff_info__shape_1_64_1_1,
+      .shape = buff_info__shape_1_80_1_1,
       .per_channel = 0,
-      .scale = buff_info_Gemm_35_conv_4_zero_off_out_49_quant_scale,
-      .offset = buff_info_Gemm_35_conv_4_zero_off_out_49_quant_offset,
+      .scale = buff_info_Conv2D_47_zero_off_out_46_quant_scale,
+      .offset = buff_info_Conv2D_47_zero_off_out_46_quant_offset,
     },
     {
-      .name = "Gemm_38_conv_10_zero_off_out_58",
+      .name = "Conv2D_50_zero_off_out_55",
       .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
-      .offset_start = 576,
-      .offset_end = 608,
-      .offset_limit = 672,
+      .offset_start = 80,
+      .offset_end = 112,
+      .offset_limit = 176,
       .is_user_allocated = 0,
       .is_param = 0,
-      .epoch = 6,
+      .epoch = 9,
       .batch = 32,
       .mem_shape = buff_info__mem_shape_F_1_32_1_1,
       .mem_ndims = 4,
@@ -3792,20 +4718,20 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Internal_Buffers_Info_network(void)
       .ndims = 4,
       .shape = buff_info__shape_1_32_1_1,
       .per_channel = 0,
-      .scale = buff_info_Gemm_38_conv_10_zero_off_out_58_quant_scale,
-      .offset = buff_info_Gemm_38_conv_10_zero_off_out_58_quant_offset,
+      .scale = buff_info_Conv2D_50_zero_off_out_55_quant_scale,
+      .offset = buff_info_Conv2D_50_zero_off_out_55_quant_offset,
     },
     {
-      .name = "Gemm_38_conv_10_off_bias_out_64",
+      .name = "Conv2D_50_off_bias_out_61",
       .addr_base = {(unsigned char *)(0x34270000UL) /* Equivalent hex address = 0x34270000UL */},
       .offset_start = 0,
-      .offset_end = 2,
+      .offset_end = 3,
       .offset_limit = 72,
       .is_user_allocated = 0,
       .is_param = 0,
-      .epoch = 7,
-      .batch = 2,
-      .mem_shape = buff_info__mem_shape_F_1_2_1_1,
+      .epoch = 10,
+      .batch = 3,
+      .mem_shape = buff_info__mem_shape_F_1_3_1_1,
       .mem_ndims = 4,
       .chpos = CHPos_First,
       .Qm = 7,
@@ -3814,10 +4740,10 @@ const LL_Buffer_InfoTypeDef *LL_ATON_Internal_Buffers_Info_network(void)
       .type = DataType_INT8,
       .nbits = 8,
       .ndims = 4,
-      .shape = buff_info__shape_1_2_1_1,
+      .shape = buff_info__shape_1_3_1_1,
       .per_channel = 0,
-      .scale = buff_info_Gemm_38_conv_10_off_bias_out_64_quant_scale,
-      .offset = buff_info_Gemm_38_conv_10_off_bias_out_64_quant_offset,
+      .scale = buff_info_Conv2D_50_off_bias_out_61_quant_scale,
+      .offset = buff_info_Conv2D_50_off_bias_out_61_quant_offset,
     },
     {
       .name = NULL,
